@@ -178,7 +178,6 @@
     .angle-34 .photo-bottle-img { transform: translateX(-38.95%); }
     .angle-side .photo-bottle-img { transform: translateX(-62.15%); }
     .photo-card .svg-fallback-bottle { height: 230px; margin-bottom: 36px; z-index: 3; position: relative; }
-    .scene-prop { position: absolute; z-index: 4; pointer-events: none; }
     .photo-tag { position: absolute; top: 14px; left: 14px; z-index: 5; background: rgba(255,255,255,0.92); padding: 6px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; color: var(--ink); }
     .photo-caption { padding: 4px 8px 10px; }
     .photo-caption h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 6px; }
@@ -386,9 +385,8 @@
             <div class="drag-hint">↔ Glissez pour pivoter</div>
             <div class="floating-spec">Acier Inox 18/8 • Sans BPA</div>
             <div class="bottle-viewport">
-              <img src="input_file_0.jpeg" alt="Bouteille 4 vues" class="bottle-sprite sync-bottle-src" id="bottleSprite">
+              <img src="input_file_0.jpeg.webp" alt="Bouteille 4 vues" class="bottle-sprite sync-bottle-src" id="bottleSprite">
             </div>
-            <!-- Bouteille vectorielle de secours si image absente -->
             <svg class="svg-fallback-bottle" viewBox="0 0 220 460" fill="none">
               <path d="M40 124 C40 30, 180 30, 180 124" stroke="#4A4A4A" stroke-width="12" stroke-linecap="round"/>
               <rect x="88" y="84" width="44" height="22" rx="8" fill="#F3E1D3" stroke="#4A4A4A" stroke-width="2.5"/>
@@ -405,8 +403,8 @@
             </div>
           </div>
           <div class="upload-helper">
-            <span>Vous utilisez CodePen ou un autre dossier ?</span>
-            <label for="manualImgInput">Importer votre photo ici</label>
+            <span>Changer l'image en direct ?</span>
+            <label for="manualImgInput">Importer une autre photo</label>
             <input type="file" id="manualImgInput" accept="image/*" hidden>
           </div>
         </div>
@@ -443,7 +441,7 @@
           <div class="photo-frame scene-office">
             <span class="photo-tag">☕️ 08:30 • Bureau & Café</span>
             <div class="sun-blinds"></div><div class="photo-arch"></div><div class="photo-desk"></div><div class="photo-shadow"></div>
-            <div class="photo-bottle-crop angle-34"><img src="input_file_0.jpeg" alt="Bureau" class="photo-bottle-img sync-bottle-src"></div>
+            <div class="photo-bottle-crop angle-34"><img src="input_file_0.jpeg.webp" alt="Bureau" class="photo-bottle-img sync-bottle-src"></div>
             <svg class="svg-fallback-bottle" viewBox="0 0 220 460" fill="none"><path d="M40 124 C40 30, 180 30, 180 124" stroke="#4A4A4A" stroke-width="12" stroke-linecap="round"/><rect x="42" y="102" width="136" height="48" rx="14" fill="#F3E1D3"/><path d="M46 154 C36 168, 30 184, 30 206 L30 412 C30 432, 46 444, 66 444 L154 444 C174 444, 190 432, 190 412 L190 206 C190 184, 184 168, 174 154 Z" fill="#F3E1D3"/><path d="M190 208 C145 204, 118 242, 112 292 C105 344, 72 374, 48 442 L154 442 C174 442, 190 430, 190 410 Z" fill="#4A4A4A"/><rect x="130" y="405" width="32" height="9" rx="4.5" fill="#EE6C52"/></svg>
           </div>
           <div class="photo-caption"><h3>Café brûlant jusqu'à midi</h3><p>Posez-la près de votre ordinateur sans aucune condensation.</p></div>
@@ -452,7 +450,7 @@
           <div class="photo-frame scene-sport">
             <span class="photo-tag">⚡ 18:15 • Sport & Studio</span>
             <div class="photo-arch"></div><div class="photo-desk"></div><div class="photo-shadow"></div>
-            <div class="photo-bottle-crop angle-face"><img src="input_file_0.jpeg" alt="Sport" class="photo-bottle-img sync-bottle-src" style="filter: hue-rotate(115deg) saturate(1.1);"></div>
+            <div class="photo-bottle-crop angle-face"><img src="input_file_0.jpeg.webp" alt="Sport" class="photo-bottle-img sync-bottle-src" style="filter: hue-rotate(115deg) saturate(1.1);"></div>
             <svg class="svg-fallback-bottle" viewBox="0 0 220 460" fill="none"><path d="M40 124 C40 30, 180 30, 180 124" stroke="#4A4A4A" stroke-width="12" stroke-linecap="round"/><rect x="42" y="102" width="136" height="48" rx="14" fill="#BEEAD7"/><path d="M46 154 C36 168, 30 184, 30 206 L30 412 C30 432, 46 444, 66 444 L154 444 C174 444, 190 432, 190 412 L190 206 C190 184, 184 168, 174 154 Z" fill="#BEEAD7"/><path d="M190 208 C145 204, 118 242, 112 292 C105 344, 72 374, 48 442 L154 442 C174 442, 190 430, 190 410 Z" fill="#4A4A4A"/><rect x="130" y="405" width="32" height="9" rx="4.5" fill="#1B9C73"/></svg>
           </div>
           <div class="photo-caption"><h3>Prise en main immédiate</h3><p>Ouverture à une main et grip strié anti-glisse pendant l'effort.</p></div>
@@ -461,7 +459,7 @@
           <div class="photo-frame scene-city">
             <span class="photo-tag">🚆 Week-end • City Trip</span>
             <div class="photo-arch"></div><div class="photo-desk"></div><div class="photo-shadow"></div>
-            <div class="photo-bottle-crop angle-side"><img src="input_file_0.jpeg" alt="City" class="photo-bottle-img sync-bottle-src"></div>
+            <div class="photo-bottle-crop angle-side"><img src="input_file_0.jpeg.webp" alt="City" class="photo-bottle-img sync-bottle-src"></div>
             <svg class="svg-fallback-bottle" viewBox="0 0 220 460" fill="none"><path d="M40 124 C40 30, 180 30, 180 124" stroke="#4A4A4A" stroke-width="12" stroke-linecap="round"/><rect x="42" y="102" width="136" height="48" rx="14" fill="#F3E1D3"/><path d="M46 154 C36 168, 30 184, 30 206 L30 412 C30 432, 46 444, 66 444 L154 444 C174 444, 190 432, 190 412 L190 206 C190 184, 184 168, 174 154 Z" fill="#F3E1D3"/><path d="M190 208 C145 204, 118 242, 112 292 C105 344, 72 374, 48 442 L154 442 C174 442, 190 430, 190 410 Z" fill="#4A4A4A"/><rect x="130" y="405" width="32" height="9" rx="4.5" fill="#EE6C52"/></svg>
           </div>
           <div class="photo-caption"><h3>Toujours prête à partir</h3><p>Anse arquée pratique et base compatible porte-gobelet de voiture.</p></div>
@@ -480,7 +478,7 @@
       </div>
       <div class="anatomy-grid">
         <div class="anatomy-photo-box" id="anatomyBox">
-          <div class="anatomy-bottle-crop"><img src="input_file_0.jpeg" alt="Détails" class="sync-bottle-src"></div>
+          <div class="anatomy-bottle-crop"><img src="input_file_0.jpeg.webp" alt="Détails" class="sync-bottle-src"></div>
           <svg class="svg-fallback-bottle" viewBox="0 0 220 460" fill="none"><path d="M40 124 C40 30, 180 30, 180 124" stroke="#4A4A4A" stroke-width="12" stroke-linecap="round"/><rect x="42" y="102" width="136" height="48" rx="14" fill="#F3E1D3"/><path d="M46 154 C36 168, 30 184, 30 206 L30 412 C30 432, 46 444, 66 444 L154 444 C174 444, 190 432, 190 412 L190 206 C190 184, 184 168, 174 154 Z" fill="#F3E1D3"/><path d="M190 208 C145 204, 118 242, 112 292 C105 344, 72 374, 48 442 L154 442 C174 442, 190 430, 190 410 Z" fill="#4A4A4A"/><rect x="130" y="405" width="32" height="9" rx="4.5" fill="#EE6C52"/></svg>
           <button class="hotspot hs-1 active" data-spec="0">1</button>
           <button class="hotspot hs-2" data-spec="1">2</button>
@@ -576,7 +574,6 @@
       }
     }
 
-    // PRELOADER SÉCURISÉ (Fonctionne avec ou sans GSAP)
     const preloader = document.getElementById('preloader');
     const liquidGroup = document.getElementById('liquidGroup');
     const percentEl = document.getElementById('loaderPercent');
@@ -628,7 +625,6 @@
     setTimeout(() => { if (document.body.classList.contains('is-loading')) finishLoader(); }, 4000);
     document.getElementById('replayIntroBtn').addEventListener('click', playIntroLoader);
 
-    // IMAGE PRODUIT & FALLBACK SUR TOUTES LES SCÈNES
     const angleCenters = [14.54, 38.95, 62.15, 85.34];
     let currentAngle = 0;
     const sprite = document.getElementById('bottleSprite');
@@ -641,7 +637,16 @@
       document.querySelectorAll('.photo-frame').forEach(f => f.classList.toggle('no-img', missing));
     }
 
-    sprite.addEventListener('error', () => setFallbackMode(true));
+    let triedJpeg = false;
+    sprite.addEventListener('error', () => {
+      if (!triedJpeg) {
+        triedJpeg = true;
+        document.querySelectorAll('.sync-bottle-src').forEach(img => { img.src = 'input_file_0.jpeg'; });
+      } else {
+        setFallbackMode(true);
+      }
+    });
+
     document.getElementById('manualImgInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -665,7 +670,6 @@
     window.addEventListener('pointermove', (e) => { if (isDragging) setAngle(startAngle + Math.round((e.clientX - startX) / 55)); });
     window.addEventListener('pointerup', () => { isDragging = false; });
 
-    // COLORIS
     let activeFlavor = "Vanille & Basalte";
     document.querySelectorAll('.swatch-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -682,7 +686,6 @@
       });
     });
 
-    // ANATOMIE HOTSPOTS
     function selectSpec(idx) {
       document.querySelectorAll('.hotspot').forEach((h, i) => h.classList.toggle('active', i === idx));
       document.querySelectorAll('.anatomy-item').forEach((item, i) => item.classList.toggle('active', i === idx));
@@ -691,7 +694,6 @@
       el.addEventListener('click', () => selectSpec(Number(el.dataset.spec)));
     });
 
-    // PANIER
     let cart = [];
     const cartDrawer = document.getElementById('cartDrawer');
     const cartOverlay = document.getElementById('cartOverlay');
@@ -724,7 +726,6 @@
     }
     document.getElementById('heroAddBtn').addEventListener('click', () => addToCart(`Bouteille Solo (${activeFlavor})`, 23.90));
 
-    // FAQ
     document.querySelectorAll('.faq-q').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = btn.parentElement;
