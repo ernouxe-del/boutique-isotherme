@@ -43,14 +43,74 @@
 
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    /* PRELOADER */
+    /* =========================================
+       PRELOADER : REMPLISSAGE + VIDANGE LIQUIDE
+    ========================================= */
     .preloader {
-      position: fixed; inset: 0; z-index: 9990; background: #1B1B1D; color: #FAF6F2;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-      transition: transform 0.85s var(--ease-fluid);
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: transparent;
+      color: #FAF6F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    .preloader.is-done { transform: translateY(-100%); pointer-events: none; }
-    .preloader-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+    /* Rideau liquide qui se vide vers le bas */
+    .drain-curtain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -115px;
+      height: calc(100vh + 135px);
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .drain-wave-wrap {
+      position: relative;
+      width: 100%;
+      height: 115px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .drain-wave-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      display: block;
+    }
+    .drain-wave-back { animation: drainSloshBack 2.8s linear infinite; }
+    .drain-wave-front { animation: drainSloshFront 2.0s linear infinite; }
+    @keyframes drainSloshFront {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes drainSloshBack {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    .drain-body {
+      flex: 1;
+      background: #1B1B1D;
+      margin-top: -2px;
+    }
+
+    .preloader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      will-change: transform, opacity;
+    }
     .loader-bottle-wrap { height: min(44vh, 310px); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
     .loader-svg { height: 100%; width: auto; overflow: visible; filter: drop-shadow(0 20px 45px rgba(238, 108, 82, 0.2)); }
     .loader-meta { text-align: center; }
@@ -279,9 +339,23 @@
 </head>
 <body class="is-loading">
 
-  <!-- PRELOADER -->
+  <!-- PRELOADER AVEC RIDEAU LIQUIDE QUI SE VIDE -->
   <div class="preloader" id="preloader">
-    <div class="preloader-inner">
+    <div class="drain-curtain" id="drainCurtain">
+      <div class="drain-wave-wrap">
+        <!-- Vague arrière (crête corail) -->
+        <svg class="drain-wave-svg drain-wave-back" viewBox="0 0 1200 100" preserveAspectRatio="none">
+          <path d="M0,45 Q150,5 300,45 T600,45 T900,45 T1200,45 L1200,100 L0,100 Z" fill="#EE6C52" opacity="0.85"/>
+        </svg>
+        <!-- Vague principale (même couleur que le fond sombre) -->
+        <svg class="drain-wave-svg drain-wave-front" viewBox="0 0 1200 100" preserveAspectRatio="none">
+          <path d="M0,55 Q150,90 300,55 T600,55 T900,55 T1200,55 L1200,100 L0,100 Z" fill="#1B1B1D"/>
+        </svg>
+      </div>
+      <div class="drain-body"></div>
+    </div>
+
+    <div class="preloader-inner" id="preloaderInner">
       <div class="loader-bottle-wrap" id="loaderBottleWrap">
         <svg class="loader-svg" viewBox="0 0 220 460" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -560,9 +634,13 @@
   </aside>
 
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     const hasGsap = typeof gsap !== 'undefined';
     const hasLenis = typeof Lenis !== 'undefined';
-    let lenis = { stop(){}, start(){}, on(){} };
+    let lenis = { stop(){}, start(){}, on(){}, scrollTo(){} };
 
     if (hasLenis) {
       lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
@@ -575,39 +653,64 @@
     }
 
     const preloader = document.getElementById('preloader');
+    const preloaderInner = document.getElementById('preloaderInner');
+    const drainCurtain = document.getElementById('drainCurtain');
     const liquidGroup = document.getElementById('liquidGroup');
     const percentEl = document.getElementById('loaderPercent');
     const statusEl = document.getElementById('loaderStatus');
     const bottleWrap = document.getElementById('loaderBottleWrap');
-
-   if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
+    let drainTimer = null;
 
     function finishLoader() {
       if (window.location.hash) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
-      preloader.classList.add('is-done');
-      document.body.classList.remove('is-loading');
       window.scrollTo(0, 0);
       if (hasLenis && typeof lenis.scrollTo === 'function') {
         lenis.scrollTo(0, { immediate: true, force: true });
       }
-      lenis.start();
-      requestAnimationFrame(() => window.scrollTo(0, 0));
+
+      // 1. La bouteille & le pourcentage coulent doucement dans le liquide
+      preloaderInner.style.transition = 'opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+      preloaderInner.style.opacity = '0';
+      preloaderInner.style.transform = 'translateY(55px) scale(0.95)';
+
+      // 2. Tout le rideau sombre se vide vers le bas avec sa vague animée
+      drainCurtain.style.transition = 'transform 1.15s cubic-bezier(0.55, 0.05, 0.35, 0.95)';
+      drainCurtain.style.transform = 'translateY(calc(100vh + 150px))';
+
+      clearTimeout(drainTimer);
+      drainTimer = setTimeout(() => {
+        preloader.style.display = 'none';
+        document.body.classList.remove('is-loading');
+        window.scrollTo(0, 0);
+        if (hasLenis && typeof lenis.scrollTo === 'function') {
+          lenis.scrollTo(0, { immediate: true, force: true });
+        }
+        lenis.start();
+        requestAnimationFrame(() => window.scrollTo(0, 0));
+      }, 1150);
     }
 
     function playIntroLoader() {
+      clearTimeout(drainTimer);
       document.body.classList.add('is-loading');
       lenis.stop();
       window.scrollTo(0, 0);
-      preloader.classList.remove('is-done');
+
+      preloader.style.display = 'flex';
+      drainCurtain.style.transition = 'none';
+      drainCurtain.style.transform = 'translateY(0)';
+      preloaderInner.style.transition = 'none';
+      preloaderInner.style.opacity = '1';
+      preloaderInner.style.transform = 'translateY(0) scale(1)';
+      void drainCurtain.offsetHeight;
+
       liquidGroup.setAttribute('transform', 'translate(0, 455)');
       percentEl.textContent = '0%';
 
       const start = performance.now();
-      const duration = 1900;
+      const duration = 1850;
       function tick(now) {
         const t = Math.min(1, (now - start) / duration);
         const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -627,14 +730,20 @@
           setTimeout(() => {
             bottleWrap.style.transform = 'scale(1)';
             finishLoader();
-          }, 260);
+          }, 240);
         }
       }
       requestAnimationFrame(tick);
     }
 
     playIntroLoader();
-    setTimeout(() => { if (document.body.classList.contains('is-loading')) finishLoader(); }, 4000);
+    setTimeout(() => {
+      if (document.body.classList.contains('is-loading')) {
+        preloader.style.display = 'none';
+        document.body.classList.remove('is-loading');
+        lenis.start();
+      }
+    }, 4800);
     document.getElementById('replayIntroBtn').addEventListener('click', playIntroLoader);
 
     const angleCenters = [14.54, 38.95, 62.15, 85.34];
