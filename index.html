@@ -14,7 +14,7 @@
   <style>
     :root {
       --bg-hero: #FAF3EB;
-      --bg-stage: #E9D8D0;
+      --bg-stage: #E8D7CF;
       --surface: #FFFFFF;
       --ink: #1D1D1F;
       --ink-muted: #55514E;
@@ -53,33 +53,20 @@
         transform 0.9s var(--ease-fluid);
       transition-delay: var(--d, 0ms);
     }
-    .reveal[data-anim="up"], .hero-reveal[data-anim="up"] {
-      transform: translateY(34px);
-    }
-    .reveal[data-anim="left"], .hero-reveal[data-anim="left"] {
-      transform: translateX(-38px) scale(0.97);
-    }
-    .reveal[data-anim="right"], .hero-reveal[data-anim="right"] {
-      transform: translateX(38px);
-    }
-    .reveal[data-anim="scale"], .hero-reveal[data-anim="scale"] {
-      transform: translateY(26px) scale(0.94);
-    }
+    .reveal[data-anim="up"], .hero-reveal[data-anim="up"] { transform: translateY(34px); }
+    .reveal[data-anim="left"], .hero-reveal[data-anim="left"] { transform: translateX(-38px) scale(0.97); }
+    .reveal[data-anim="right"], .hero-reveal[data-anim="right"] { transform: translateX(38px); }
+    .reveal[data-anim="scale"], .hero-reveal[data-anim="scale"] { transform: translateY(26px) scale(0.94); }
     .reveal[data-anim="pop"] {
       transform: scale(0.4);
-      transition:
-        opacity 0.55s var(--ease-fluid),
-        transform 0.65s var(--ease-spring);
+      transition: opacity 0.55s var(--ease-fluid), transform 0.65s var(--ease-spring);
       transition-delay: var(--d, 0ms);
     }
 
     @media (max-width: 920px) {
-      .reveal[data-anim="left"], .reveal[data-anim="right"] {
-        transform: translateY(28px);
-      }
+      .reveal[data-anim="left"], .reveal[data-anim="right"] { transform: translateY(28px); }
     }
 
-    /* Révélation de titre par masque */
     .line-mask { overflow: hidden; display: block; }
     .line-mask > span {
       display: block;
@@ -89,9 +76,7 @@
       will-change: transform;
     }
     .is-visible .line-mask > span,
-    .line-mask.is-visible > span {
-      transform: translateY(0);
-    }
+    .line-mask.is-visible > span { transform: translateY(0); }
 
     .reveal.is-visible, .hero-reveal.is-visible {
       opacity: 1;
@@ -99,7 +84,7 @@
     }
 
     /* =========================================
-       CALQUES & ANIMATIONS DE FOND AFFIRMÉS
+       CALQUES & ANIMATIONS DE FOND
     ========================================= */
     .hero-block, .section-block { position: relative; overflow: hidden; }
     .bg-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
@@ -120,10 +105,6 @@
       0% { transform: translateX(-4%) translateY(8px); }
       100% { transform: translateX(2%) translateY(-8px); }
     }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
     @keyframes glowPulse {
       0%, 100% { opacity: 0.32; transform: translate(-50%, -50%) scale(1); }
       50% { opacity: 0.48; transform: translate(-50%, -50%) scale(1.12); }
@@ -133,10 +114,6 @@
       15% { opacity: 0.65; }
       85% { opacity: 0.5; }
       100% { transform: translateY(-650px) scale(1.15); opacity: 0; }
-    }
-    @keyframes bottleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
     }
     @keyframes pinPulse {
       0% { box-shadow: 0 0 0 0 rgba(238, 108, 82, 0.55), 0 8px 20px rgba(0,0,0,0.22); }
@@ -261,7 +238,7 @@
     .price-main { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.55rem; line-height: 1; display: block; }
     .price-sub { font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; margin-top: 3px; display: block; }
 
-    /* SCÈNE PRODUIT */
+    /* SCÈNE PRODUIT (IMAGE FIXE, SANS FLOTTEMENT) */
     .product-stage {
       position: relative; background: var(--bg-stage); border-radius: var(--radius-xl);
       height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -274,12 +251,11 @@
     .stage-glow { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 70%); pointer-events: none; }
     .bottle-viewport {
       position: relative; width: 270px; height: 410px; overflow: hidden; pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse 84% 94% at 50% 49%, #000 74%, transparent 100%);
-      mask-image: radial-gradient(ellipse 84% 94% at 50% 49%, #000 74%, transparent 100%);
-      animation: bottleFloat 3.4s ease-in-out infinite;
+      -webkit-mask-image: radial-gradient(ellipse 74% 86% at 50% 50%, #000 58%, transparent 98%);
+      mask-image: radial-gradient(ellipse 74% 86% at 50% 50%, #000 58%, transparent 98%);
     }
     .bottle-sprite { position: absolute; top: -1.5%; left: 50%; height: 113%; width: auto; max-width: none; transform: translateX(-14.54%); transition: transform 0.55s var(--ease-fluid), filter 0.6s ease; filter: var(--bottle-filter); }
-    .svg-fallback-bottle { display: none; height: 320px; width: auto; filter: var(--bottle-filter); animation: bottleFloat 3.4s ease-in-out infinite; }
+    .svg-fallback-bottle { display: none; height: 320px; width: auto; filter: var(--bottle-filter); }
     .no-img .bottle-viewport { display: none; }
     .no-img .svg-fallback-bottle { display: block; }
     .no-img .photo-bottle-crop { display: none; }
@@ -333,7 +309,7 @@
     .angle-face .photo-bottle-img { transform: translateX(-14.54%); }
     .angle-34 .photo-bottle-img { transform: translateX(-38.95%); }
     .angle-side .photo-bottle-img { transform: translateX(-62.15%); }
-    .photo-card .svg-fallback-bottle { height: 230px; margin-bottom: 36px; z-index: 3; position: relative; animation: none; }
+    .photo-card .svg-fallback-bottle { height: 230px; margin-bottom: 36px; z-index: 3; position: relative; }
     .photo-tag { position: absolute; top: 14px; left: 14px; z-index: 5; background: rgba(255,255,255,0.94); padding: 6px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; color: var(--ink); }
     .photo-caption { padding: 4px 8px 10px; }
     .photo-caption h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 6px; }
@@ -358,7 +334,6 @@
     .anatomy-bottle-crop { position: relative; width: 240px; height: 400px; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 84% 94% at 50% 49%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 84% 94% at 50% 49%, #000 72%, transparent 100%); }
     .anatomy-bottle-crop img { position: absolute; top: -1.5%; left: 50%; height: 113%; width: auto; max-width: none; transform: translateX(-38.95%); }
     .anatomy-photo-box.no-img .anatomy-bottle-crop { display: none; }
-    .anatomy-photo-box .svg-fallback-bottle { animation: none; }
     .hotspot {
       position: absolute; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff;
       border: 3px solid #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.88rem;
@@ -386,13 +361,21 @@
     .spec-box span { font-size: 0.76rem; color: var(--ink-muted); font-weight: 600; }
 
     /* =========================================
-       BLOC 4 : JAUNE SOLAIRE POP
+       BLOC 4 : JAUNE SOLAIRE DOUX (HALO + COURBE DISCRÈTE)
     ========================================= */
     .compare-block { background: linear-gradient(135deg, #FFF0B3 0%, #FFD65A 100%); }
     .compare-block .sec-kicker { background: #1D1D1F; color: #FFD65A; }
-    .sun-rings { position: absolute; top: -150px; right: -110px; width: 520px; height: 520px; animation: spinSlow 36s linear infinite; opacity: 0.65; }
-    .sun-orb-left { position: absolute; bottom: -130px; left: -90px; width: 380px; height: 380px; border-radius: 50%; background: #FF9F43; opacity: 0.25; filter: blur(55px); animation: floatAmbientA 14s ease-in-out infinite; }
-    .sun-arch-left { position: absolute; bottom: -40px; left: 4%; width: 220px; height: 220px; border-radius: 50%; border: 24px solid rgba(255,255,255,0.45); }
+    .sun-glow-right {
+      position: absolute; top: -140px; right: -100px; width: 460px; height: 460px; border-radius: 50%;
+      background: #FFFFFF; opacity: 0.45; filter: blur(85px);
+      animation: floatAmbientB 15s ease-in-out infinite;
+    }
+    .sun-ribbon-right {
+      position: absolute; top: -30px; right: -40px; width: 620px; height: 420px;
+      opacity: 0.28; animation: gentleSway 14s ease-in-out infinite alternate;
+    }
+    .sun-orb-left { position: absolute; bottom: -130px; left: -90px; width: 380px; height: 380px; border-radius: 50%; background: #FF9F43; opacity: 0.22; filter: blur(60px); animation: floatAmbientA 14s ease-in-out infinite; }
+    .sun-arch-left { position: absolute; bottom: -40px; left: 4%; width: 220px; height: 220px; border-radius: 50%; border: 24px solid rgba(255,255,255,0.38); }
 
     .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     @media (max-width: 900px) { .bento-3 { grid-template-columns: 1fr; } }
@@ -581,7 +564,7 @@
           <div class="flavor-picker hero-reveal" data-anim="up" style="--d:380ms;">
             <div class="flavor-label">Coloris : <strong id="flavorName">Vanille & Basalte</strong></div>
             <div class="swatches">
-              <button class="swatch-btn active" data-name="Vanille & Basalte" data-bg="#FAF3EB" data-stage="#E9D8D0" data-accent="#EE6C52" data-soft="#FCE5DF" data-filter="none">
+              <button class="swatch-btn active" data-name="Vanille & Basalte" data-bg="#FAF3EB" data-stage="#E8D7CF" data-accent="#EE6C52" data-soft="#FCE5DF" data-filter="none">
                 <span class="swatch-circle" style="background:#F3E1D3; --dot-accent:#4A4A4A;"></span> Vanille
               </button>
               <button class="swatch-btn" data-name="Menthe Glaciale" data-bg="#E9F9F1" data-stage="#D4EBE0" data-accent="#1B9C73" data-soft="#C2F0DC" data-filter="hue-rotate(115deg) saturate(1.15)">
@@ -604,7 +587,8 @@
           </div>
         </div>
 
-        <div class="hero-reveal" data-anim="scale" style="--d:160ms;">
+        <!-- Scène produit fixe (sans animation) -->
+        <div>
           <div class="product-stage" id="productStage">
             <div class="stage-glow"></div>
             <div class="drag-hint">↔ Glissez pour pivoter</div>
@@ -703,7 +687,7 @@
     </div>
   </section>
 
-  <!-- BLOC 3 : ANATOMIE (APPARITIONS CHORÉGRAPHIÉES FLUIDES) -->
+  <!-- BLOC 3 : ANATOMIE -->
   <section class="section-block specs-block" id="anatomie">
     <div class="bg-layer">
       <div class="diagonal-slash"></div>
@@ -740,16 +724,14 @@
     </div>
   </section>
 
-  <!-- BLOC 4 : JAUNE SOLAIRE POP -->
+  <!-- BLOC 4 : JAUNE SOLAIRE DOUX (HALO + COURBE DISCRÈTE) -->
   <section class="section-block compare-block" id="avantages">
     <div class="bg-layer">
       <div class="sun-orb-left"></div>
       <div class="sun-arch-left"></div>
-      <svg class="sun-rings" viewBox="0 0 400 400" fill="none">
-        <circle cx="200" cy="200" r="185" stroke="#D98A00" stroke-width="3" stroke-dasharray="16 14"/>
-        <circle cx="200" cy="200" r="142" stroke="#FFFFFF" stroke-width="10"/>
-        <circle cx="200" cy="200" r="95" stroke="#D98A00" stroke-width="2.5" stroke-dasharray="6 10"/>
-        <circle cx="200" cy="200" r="52" fill="#FFFFFF" opacity="0.65"/>
+      <div class="sun-glow-right"></div>
+      <svg class="sun-ribbon-right" viewBox="0 0 600 400" fill="none">
+        <path d="M60 360 C 200 220, 380 280, 560 40" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round"/>
       </svg>
     </div>
 
@@ -891,7 +873,6 @@
       drainCurtain.style.transition = 'transform 1.15s cubic-bezier(0.55, 0.05, 0.35, 0.95)';
       drainCurtain.style.transform = 'translateY(calc(100vh + 150px))';
 
-      // Révèle le Hero en douceur pendant que le rideau se vide
       setTimeout(triggerHeroReveal, 260);
 
       clearTimeout(drainTimer);
