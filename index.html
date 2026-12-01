@@ -580,10 +580,22 @@
     const statusEl = document.getElementById('loaderStatus');
     const bottleWrap = document.getElementById('loaderBottleWrap');
 
+   if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     function finishLoader() {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
       preloader.classList.add('is-done');
       document.body.classList.remove('is-loading');
+      window.scrollTo(0, 0);
+      if (hasLenis && typeof lenis.scrollTo === 'function') {
+        lenis.scrollTo(0, { immediate: true, force: true });
+      }
       lenis.start();
+      requestAnimationFrame(() => window.scrollTo(0, 0));
     }
 
     function playIntroLoader() {
