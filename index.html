@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scillon — La bouteille isotherme moderne & colorée</title>
 
-  <!-- Polices Google Fonts : Plus Jakarta Sans, Syne & Titan One (Logo Scillon) -->
+  <!-- Polices Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&family=Titan+One&display=swap" rel="stylesheet">
@@ -150,18 +150,9 @@
     }
 
     .reveal[data-anim="up"],
-    .hero-reveal[data-anim="up"] {
-      transform: translateY(34px);
-    }
-
-    .reveal[data-anim="left"] {
-      transform: translateX(-38px) scale(0.97);
-    }
-
-    .reveal[data-anim="right"] {
-      transform: translateX(38px);
-    }
-
+    .hero-reveal[data-anim="up"] { transform: translateY(34px); }
+    .reveal[data-anim="left"] { transform: translateX(-38px) scale(0.97); }
+    .reveal[data-anim="right"] { transform: translateX(38px); }
     .reveal[data-anim="pop"] {
       transform: scale(0.4);
       transition: opacity 0.55s var(--ease-fluid), transform 0.65s var(--ease-spring);
@@ -170,17 +161,10 @@
 
     @media (max-width: 920px) {
       .reveal[data-anim="left"],
-      .reveal[data-anim="right"] {
-        transform: translateY(28px);
-      }
+      .reveal[data-anim="right"] { transform: translateY(28px); }
     }
 
-    .line-mask {
-      overflow: hidden;
-      display: block;
-      padding-right: 6px;
-    }
-
+    .line-mask { overflow: hidden; display: block; padding-right: 6px; }
     .line-mask > span {
       display: block;
       transform: translateY(110%);
@@ -188,16 +172,9 @@
       transition-delay: var(--d, 0ms);
       will-change: transform;
     }
-
-    .is-visible .line-mask > span {
-      transform: translateY(0);
-    }
-
+    .is-visible .line-mask > span { transform: translateY(0); }
     .reveal.is-visible,
-    .hero-reveal.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
+    .hero-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 
     /* =========================================================
        4. BANDEAU NOIR DÉROULANT & NAVBAR
@@ -217,12 +194,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 24s linear infinite;
-    }
-
+    .marquee-track { display: flex; width: max-content; animation: marquee 24s linear infinite; }
     .marquee-item {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
@@ -234,18 +206,8 @@
       gap: 22px;
       white-space: nowrap;
     }
-
-    .marquee-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FF5500;
-    }
-
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
+    .marquee-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF5500; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     .nav-wrap {
       position: fixed;
@@ -275,12 +237,7 @@
       box-shadow: 0 10px 30px rgba(20, 20, 22, 0.08);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; gap: 22px; list-style: none; }
     .nav-links a {
       text-decoration: none;
       color: var(--ink);
@@ -290,19 +247,10 @@
       transition: opacity 0.2s ease, color 0.2s ease;
       cursor: pointer;
     }
-
     .nav-links a:hover,
-    .nav-links a.active-link {
-      opacity: 1;
-      color: #FF5500;
-    }
+    .nav-links a.active-link { opacity: 1; color: #FF5500; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .btn-replay {
       background: transparent;
       border: 1px solid rgba(20, 20, 22, 0.16);
@@ -315,11 +263,7 @@
       cursor: pointer;
       transition: all 0.25s ease;
     }
-
-    .btn-replay:hover {
-      background: var(--ink);
-      color: #fff;
-    }
+    .btn-replay:hover { background: var(--ink); color: #fff; }
 
     .btn-cart {
       background: var(--ink);
@@ -336,11 +280,7 @@
       gap: 8px;
       transition: background-color 0.25s ease, transform 0.25s ease;
     }
-
-    .btn-cart:hover {
-      background: #FF5500;
-      transform: scale(1.03);
-    }
+    .btn-cart:hover { background: #FF5500; transform: scale(1.03); }
 
     .cart-badge {
       background: #FF5500;
@@ -387,34 +327,13 @@
       pointer-events: none;
     }
 
-    .drain-wave-wrap {
-      position: relative;
-      width: 100%;
-      height: 115px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .drain-wave-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 200%;
-      height: 100%;
-      display: block;
-    }
-
+    .drain-wave-wrap { position: relative; width: 100%; height: 115px; overflow: hidden; flex-shrink: 0; }
+    .drain-wave-svg { position: absolute; top: 0; left: 0; width: 200%; height: 100%; display: block; }
     .drain-wave-back { animation: drainSloshBack 2.8s linear infinite; }
     .drain-wave-front { animation: drainSloshFront 2.0s linear infinite; }
-
     @keyframes drainSloshFront { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes drainSloshBack { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-
-    .drain-body {
-      flex: 1;
-      background: #1B1B1D;
-      margin-top: -2px;
-    }
+    .drain-body { flex: 1; background: #1B1B1D; margin-top: -2px; }
 
     .preloader-inner {
       position: relative;
@@ -426,40 +345,11 @@
       will-change: transform, opacity;
     }
 
-    .loader-bottle-wrap {
-      height: min(40vh, 290px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease;
-    }
-
-    .loader-svg {
-      height: 100%;
-      width: auto;
-      overflow: visible;
-      filter: drop-shadow(0 20px 45px rgba(238, 108, 82, 0.2));
-    }
-
+    .loader-bottle-wrap { height: min(40vh, 290px); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
+    .loader-svg { height: 100%; width: auto; overflow: visible; filter: drop-shadow(0 20px 45px rgba(238, 108, 82, 0.2)); }
     .loader-meta { text-align: center; }
-
-    .loader-percent {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .loader-status {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(250, 246, 242, 0.55);
-    }
-
+    .loader-percent { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.1rem, 4.5vw, 3.1rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .loader-status { margin-top: 8px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250, 246, 242, 0.55); }
     @keyframes waveFlowA { from { transform: translateX(0); } to { transform: translateX(-220px); } }
     @keyframes waveFlowB { from { transform: translateX(-220px); } to { transform: translateX(0); } }
     .wave-front { animation: waveFlowA 2.2s linear infinite; }
@@ -478,346 +368,83 @@
       overflow: hidden;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 32px;
-      align-items: center;
-    }
+    .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; align-items: center; }
+    @media (max-width: 980px) { .hero-block { padding: 138px 0 64px; min-height: auto; } .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
 
-    @media (max-width: 980px) {
-      .hero-block { padding: 138px 0 64px; min-height: auto; }
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    }
-
-    .hero-left {
-      text-align: left;
-      max-width: 540px;
-    }
-
+    .hero-left { text-align: left; max-width: 540px; }
     .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(20, 20, 22, 0.14);
-      color: #FFF8F2;
-      padding: 7px 15px;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(20, 20, 22, 0.14); color: #FFF8F2;
+      padding: 7px 15px; border-radius: var(--radius-pill);
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
       margin-bottom: 20px;
     }
+    .pill-tag .pulse { width: 8px; height: 8px; border-radius: 50%; background: #FFE600; }
 
-    .pill-tag .pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FFE600;
-    }
-
-    h1.hero-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.8rem, 5.2vw, 4.7rem);
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-      color: #141416;
-      margin-bottom: 20px;
-    }
-
+    h1.hero-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 5.2vw, 4.7rem); line-height: 0.98; letter-spacing: -0.04em; color: #141416; margin-bottom: 20px; }
     h1.hero-title .highlight { color: #FFF7EE; }
-
-    .hero-desc {
-      font-size: 1.08rem;
-      line-height: 1.58;
-      color: rgba(20, 20, 22, 0.85);
-      font-weight: 500;
-      max-width: 460px;
-      margin-bottom: 24px;
-    }
-
-    .hero-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-
-    .check-chip {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #141416;
-      padding: 7px 13px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .hero-desc { font-size: 1.08rem; line-height: 1.58; color: rgba(20, 20, 22, 0.85); font-weight: 500; max-width: 460px; margin-bottom: 24px; }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .check-chip { background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.35); color: #141416; padding: 7px 13px; border-radius: 12px; font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
 
     .btn-hero-holy {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #FFE600;
-      color: #141416;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 17px 34px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 1rem;
-      text-decoration: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #FFE600; color: #141416; border: none; border-radius: var(--radius-pill);
+      padding: 17px 34px; font-family: inherit; font-weight: 800; font-size: 1rem;
+      text-decoration: none; cursor: pointer;
       box-shadow: 0 14px 30px rgba(20, 20, 22, 0.18);
       transition: transform 0.25s var(--ease-fluid), background-color 0.25s ease;
     }
+    .btn-hero-holy:hover { transform: translateY(-3px); background: #FFFFFF; }
 
-    .btn-hero-holy:hover {
-      transform: translateY(-3px);
-      background: #FFFFFF;
-    }
-
-    /* Carrousel 3D + Halo lumineux orange clair */
-    .hero-carousel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .carousel-stage {
-      position: relative;
-      width: 100%;
-      max-width: 600px;
-      height: 470px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1200px;
-    }
-
+    .hero-carousel-wrap { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .carousel-stage { position: relative; width: 100%; max-width: 600px; height: 470px; display: flex; align-items: center; justify-content: center; perspective: 1200px; }
     .carousel-stage::before {
       content: '';
       position: absolute;
       width: 460px;
       height: 460px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(255, 210, 125, 0.45) 0%,
-        rgba(255, 145, 55, 0.22) 45%,
-        rgba(255, 85, 0, 0) 74%
-      );
+      background: radial-gradient(circle, rgba(255, 210, 125, 0.45) 0%, rgba(255, 145, 55, 0.22) 45%, rgba(255, 85, 0, 0) 74%);
       pointer-events: none;
       z-index: 1;
     }
-
-    @media (max-width: 600px) {
-      :root { --spread: 92px; }
-      .carousel-stage { height: 390px; }
-      .carousel-stage::before { width: 320px; height: 320px; }
-    }
+    @media (max-width: 600px) { :root { --spread: 92px; } .carousel-stage { height: 390px; } .carousel-stage::before { width: 320px; height: 320px; } }
 
     .carousel-item {
-      position: absolute;
-      width: 225px;
-      height: 435px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      position: absolute; width: 225px; height: 435px; display: flex; align-items: center; justify-content: center; cursor: pointer;
       transition: transform 0.72s var(--ease-fluid), filter 0.72s var(--ease-fluid), opacity 0.65s ease;
-      will-change: transform, filter;
-      user-select: none;
+      will-change: transform, filter; user-select: none;
     }
+    @media (max-width: 600px) { .carousel-item { width: 175px; height: 350px; } }
+    .carousel-item img { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; pointer-events: none; }
 
-    @media (max-width: 600px) {
-      .carousel-item { width: 175px; height: 350px; }
-    }
+    .carousel-item.pos-0 { transform: translateX(0) translateY(0) scale(1); z-index: 10; opacity: 1; filter: brightness(1) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.34)); }
+    .carousel-item.pos-1 { transform: translateX(var(--spread)) translateY(-16px) scale(0.78); z-index: 6; opacity: 0.96; filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25)); }
+    .carousel-item.pos-3 { transform: translateX(calc(var(--spread) * -1)) translateY(-16px) scale(0.78); z-index: 6; opacity: 0.96; filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25)); }
+    .carousel-item.pos-2 { transform: translateX(0) translateY(-34px) scale(0.62); z-index: 3; opacity: 0.78; filter: brightness(0.35) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.2)); }
+    .carousel-item:not(.pos-0):hover { filter: brightness(0.75) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28)); }
 
-    .carousel-item img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-    }
-
-    .carousel-item.pos-0 {
-      transform: translateX(0) translateY(0) scale(1);
-      z-index: 10;
-      opacity: 1;
-      filter: brightness(1) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.34));
-    }
-
-    .carousel-item.pos-1 {
-      transform: translateX(var(--spread)) translateY(-16px) scale(0.78);
-      z-index: 6;
-      opacity: 0.96;
-      filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25));
-    }
-
-    .carousel-item.pos-3 {
-      transform: translateX(calc(var(--spread) * -1)) translateY(-16px) scale(0.78);
-      z-index: 6;
-      opacity: 0.96;
-      filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25));
-    }
-
-    .carousel-item.pos-2 {
-      transform: translateX(0) translateY(-34px) scale(0.62);
-      z-index: 3;
-      opacity: 0.78;
-      filter: brightness(0.35) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.2));
-    }
-
-    .carousel-item:not(.pos-0):hover {
-      filter: brightness(0.75) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28));
-    }
-
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 8px;
-      background: rgba(20, 20, 22, 0.18);
-      backdrop-filter: blur(8px);
-      padding: 6px 8px;
-      border-radius: var(--radius-pill);
-      position: relative;
-      z-index: 5;
-    }
-
-    .arrow-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: #141416;
-      color: #fff;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .arrow-btn:hover {
-      background: #FFE600;
-      color: #141416;
-      transform: scale(1.08);
-    }
-
-    .carousel-model-label {
-      color: #FFF8F2;
-      font-weight: 800;
-      font-size: 0.86rem;
-      min-width: 145px;
-      text-align: center;
-    }
-
-    .carousel-dots {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-      position: relative;
-      z-index: 5;
-    }
-
-    .c-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 99px;
-      background: rgba(20, 20, 22, 0.28);
-      border: none;
-      cursor: pointer;
-      transition: width 0.3s var(--ease-fluid), background-color 0.3s ease;
-    }
-
-    .c-dot.active {
-      width: 24px;
-      background: #141416;
-    }
-
-    .upload-helper {
-      margin-top: 10px;
-      font-size: 0.74rem;
-      color: rgba(20, 20, 22, 0.72);
-      position: relative;
-      z-index: 5;
-    }
-
-    .upload-helper label {
-      cursor: pointer;
-      text-decoration: underline;
-      font-weight: 800;
-      color: #141416;
-    }
+    .carousel-controls { display: flex; align-items: center; gap: 14px; margin-top: 8px; background: rgba(20, 20, 22, 0.18); backdrop-filter: blur(8px); padding: 6px 8px; border-radius: var(--radius-pill); position: relative; z-index: 5; }
+    .arrow-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #141416; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .arrow-btn:hover { background: #FFE600; color: #141416; transform: scale(1.08); }
+    .carousel-model-label { color: #FFF8F2; font-weight: 800; font-size: 0.86rem; min-width: 145px; text-align: center; }
+    .carousel-dots { display: flex; gap: 6px; margin-top: 10px; position: relative; z-index: 5; }
+    .c-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(20, 20, 22, 0.28); border: none; cursor: pointer; transition: width 0.3s var(--ease-fluid), background-color 0.3s ease; }
+    .c-dot.active { width: 24px; background: #141416; }
+    .upload-helper { margin-top: 10px; font-size: 0.74rem; color: rgba(20, 20, 22, 0.72); position: relative; z-index: 5; }
+    .upload-helper label { cursor: pointer; text-decoration: underline; font-weight: 800; color: #141416; }
 
     /* =========================================================
        7. SECTIONS COMMUNES & ANIMATIONS DE FOND
     ========================================================= */
-    .section-block {
-      padding: 86px 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bg-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-
-    .sec-head.centered {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .sec-kicker {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 7px 15px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 12px;
-    }
-
-    .sec-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(1.9rem, 3.8vw, 2.95rem);
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-    }
-
-    .sec-sub {
-      max-width: 430px;
-      color: var(--ink-muted);
-      font-size: 0.98rem;
-      line-height: 1.55;
-    }
+    .section-block { padding: 86px 0; position: relative; overflow: hidden; }
+    .bg-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+    .sec-head.centered { flex-direction: column; align-items: center; text-align: center; }
+    .sec-kicker { display: inline-block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; padding: 7px 15px; border-radius: var(--radius-pill); margin-bottom: 12px; }
+    .sec-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 2.95rem); line-height: 1.06; letter-spacing: -0.03em; }
+    .sec-sub { max-width: 430px; color: var(--ink-muted); font-size: 0.98rem; line-height: 1.55; }
 
     @keyframes gentleSway { 0% { transform: translateX(0) translateY(0); } 100% { transform: translateX(-5%) translateY(14px); } }
     @keyframes gentleSwayReverse { 0% { transform: translateX(-4%) translateY(8px); } 100% { transform: translateX(2%) translateY(-8px); } }
@@ -830,7 +457,7 @@
     }
 
     /* =========================================================
-       8. BLOC QUOTIDIEN (COLORIS + PRIX + PANIER + 3 SCÈNES)
+       8. BLOC QUOTIDIEN (COLORIS + PRIX + PANIER + 3 AMBIANCES)
     ========================================================= */
     .lifestyle-block { background: linear-gradient(145deg, #DCF5E7 0%, #A9E2C4 100%); }
     .lifestyle-block .sec-kicker { background: #126947; color: #fff; }
@@ -838,136 +465,53 @@
     .sage-waves-svg-2 { position: absolute; bottom: -20px; left: -6%; width: 118%; height: 85%; animation: gentleSwayReverse 14s ease-in-out infinite alternate; }
 
     .shop-dock {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      border-radius: 26px;
-      padding: 20px 26px;
-      margin-bottom: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: 0 18px 42px rgba(18, 70, 48, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border-radius: 26px; padding: 20px 26px; margin-bottom: 34px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      box-shadow: 0 18px 42px rgba(18, 70, 48, 0.12); border: 1px solid rgba(255, 255, 255, 0.8);
     }
-
     .flavor-picker { display: flex; flex-direction: column; gap: 10px; }
     .flavor-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
     .flavor-label strong { color: var(--ink); }
     .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
-
     .swatch-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #F7F5F2;
-      border: 2px solid transparent;
-      border-radius: var(--radius-pill);
-      padding: 7px 15px 7px 7px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: var(--ink);
+      display: flex; align-items: center; gap: 8px; background: #F7F5F2;
+      border: 2px solid transparent; border-radius: var(--radius-pill);
+      padding: 7px 15px 7px 7px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.86rem; color: var(--ink);
       transition: transform 0.25s var(--ease-fluid), border-color 0.25s ease, background-color 0.25s ease;
     }
-
     .swatch-btn:hover { transform: translateY(-2px); background: #fff; }
     .swatch-btn.active { border-color: var(--ink); background: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); }
-
-    .swatch-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .swatch-circle::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 45%;
-      background: var(--dot-accent, #4A4A4A);
-    }
-
+    .swatch-circle { width: 22px; height: 22px; border-radius: 50%; position: relative; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.1); }
+    .swatch-circle::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 45%; background: var(--dot-accent, #4A4A4A); }
     .dock-buy { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     .price-block { text-align: right; }
     @media (max-width: 720px) { .price-block { text-align: left; } }
     .price-main { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.65rem; line-height: 1; display: block; color: var(--ink); }
     .price-sub { font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; margin-top: 4px; display: block; }
-
     .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 16px 30px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      background: var(--accent); color: #fff; border: none; border-radius: var(--radius-pill);
+      padding: 16px 30px; font-family: inherit; font-weight: 800; font-size: 0.98rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
       box-shadow: 0 12px 26px rgba(255, 85, 0, 0.28);
       transition: background-color 0.3s ease, transform 0.3s var(--ease-fluid);
     }
-
     .btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
 
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     @media (max-width: 920px) { .photo-grid { grid-template-columns: 1fr; } }
-
-    .photo-card {
-      background: #fff;
-      border-radius: 28px;
-      padding: 14px;
-      box-shadow: 0 18px 40px rgba(18, 70, 48, 0.12);
-      transition: transform 0.35s var(--ease-fluid);
-    }
+    .photo-card { background: #fff; border-radius: 28px; padding: 14px; box-shadow: 0 18px 40px rgba(18, 70, 48, 0.12); transition: transform 0.35s var(--ease-fluid); }
     .photo-card.is-visible:hover { transform: translateY(-6px); }
-
-    .photo-frame {
-      position: relative;
-      height: 350px;
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
+    .photo-frame { position: relative; height: 350px; border-radius: 20px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 16px; }
     .scene-office { background: linear-gradient(155deg, #F6DFD2 0%, #E7C3B0 100%); }
-    .scene-office .sun-blinds {
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(-24deg, rgba(255, 255, 255, 0.28) 0px, rgba(255, 255, 255, 0.28) 22px, transparent 22px, transparent 52px);
-    }
+    .scene-office .sun-blinds { position: absolute; inset: 0; background: repeating-linear-gradient(-24deg, rgba(255, 255, 255, 0.28) 0px, rgba(255, 255, 255, 0.28) 22px, transparent 22px, transparent 52px); }
     .scene-sport { background: linear-gradient(160deg, #C7ECDC 0%, #8FD4B8 100%); }
     .scene-city { background: linear-gradient(155deg, #DDE6FC 0%, #B8C9F8 100%); }
-
     .photo-arch { position: absolute; bottom: 22px; width: 210px; height: 280px; background: rgba(255, 255, 255, 0.42); border-radius: 110px 110px 24px 24px; }
     .photo-desk { position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(6px); border-top: 1px solid rgba(255, 255, 255, 0.65); }
     .photo-shadow { position: absolute; bottom: 32px; width: 110px; height: 18px; border-radius: 50%; background: rgba(20, 20, 22, 0.26); filter: blur(9px); z-index: 2; }
-
-    .cutout-scene-img {
-      position: relative;
-      z-index: 3;
-      height: 285px;
-      width: auto;
-      margin-bottom: 24px;
-      object-fit: contain;
-      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.16));
-      transition: transform 0.5s var(--ease-fluid);
-    }
+    .cutout-scene-img { position: relative; z-index: 3; height: 285px; width: auto; margin-bottom: 24px; object-fit: contain; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.16)); transition: transform 0.5s var(--ease-fluid); }
     .photo-card:hover .cutout-scene-img { transform: scale(1.05) translateY(-4px); }
-
     .photo-tag { position: absolute; top: 14px; left: 14px; z-index: 5; background: rgba(255, 255, 255, 0.94); padding: 6px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; color: var(--ink); }
     .photo-caption { padding: 4px 8px 10px; }
     .photo-caption h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 6px; }
@@ -978,66 +522,16 @@
     ========================================================= */
     .specs-block { background: #FFFFFF; }
     .specs-block .sec-kicker { background: #FF5500; color: #fff; }
-
-    .diagonal-slash {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg, #FFE8E1 0%, #FFD0C2 100%);
-      clip-path: polygon(0 0, 44% 0, 28% 100%, 0 100%);
-      opacity: 0.85;
-    }
-    @media (max-width: 920px) {
-      .diagonal-slash { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 46%); }
-    }
-
+    .diagonal-slash { position: absolute; inset: 0; background: linear-gradient(160deg, #FFE8E1 0%, #FFD0C2 100%); clip-path: polygon(0 0, 44% 0, 28% 100%, 0 100%); opacity: 0.85; }
+    @media (max-width: 920px) { .diagonal-slash { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 46%); } }
     .anatomy-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: center; }
     @media (max-width: 920px) { .anatomy-grid { grid-template-columns: 1fr; } }
-
-    .anatomy-photo-box {
-      position: relative;
-      background: #FCE5DF;
-      border: 4px solid #fff;
-      border-radius: 32px;
-      height: 480px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 22px 50px rgba(255, 85, 0, 0.16);
-    }
-
-    .anatomy-cutout-img {
-      height: 400px;
-      width: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.18));
-    }
-
-    .hotspot {
-      position: absolute;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #fff;
-      border: 3px solid #fff;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 6;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-    }
-
+    .anatomy-photo-box { position: relative; background: #FCE5DF; border: 4px solid #fff; border-radius: 32px; height: 480px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 22px 50px rgba(255, 85, 0, 0.16); }
+    .anatomy-cutout-img { height: 400px; width: auto; object-fit: contain; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.18)); }
+    .hotspot { position: absolute; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; border: 3px solid #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 6; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); }
     .hotspot.is-visible.active { background: #FF5500; transform: scale(1.16); animation: pinPulse 2.2s infinite; }
     .hotspot.is-visible:hover { background: #FF5500; transform: scale(1.16); }
-    .hs-1 { top: 21%; left: 48%; }
-    .hs-2 { top: 47%; left: 40%; }
-    .hs-3 { top: 72%; left: 55%; }
-
+    .hs-1 { top: 21%; left: 48%; } .hs-2 { top: 47%; left: 40%; } .hs-3 { top: 72%; left: 55%; }
     .anatomy-list { display: flex; flex-direction: column; gap: 14px; }
     .anatomy-item { background: rgba(255, 255, 255, 0.94); border: 2px solid rgba(20, 20, 22, 0.08); border-radius: 22px; padding: 20px 22px; cursor: pointer; }
     .anatomy-item.is-visible:hover { transform: translateX(4px); border-color: rgba(255, 85, 0, 0.4); }
@@ -1047,7 +541,6 @@
     .anatomy-item.active .anatomy-num { background: #FF5500; }
     .anatomy-item h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; }
     .anatomy-item p { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.55; padding-left: 40px; }
-
     .spec-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
     @media (max-width: 600px) { .spec-strip { grid-template-columns: repeat(2, 1fr); } }
     .spec-box { background: #FAF6F2; border: 1px solid rgba(20, 20, 22, 0.06); border-radius: 16px; padding: 14px; text-align: center; }
@@ -1065,20 +558,9 @@
     .ds-1 { left: 18%; bottom: -20px; width: 10px; height: 10px; animation-duration: 9s; }
     .ds-2 { left: 78%; bottom: -20px; width: 14px; height: 14px; background: #FFD65A; animation-duration: 11s; animation-delay: 3s; }
     .ds-3 { left: 52%; bottom: -20px; width: 8px; height: 8px; animation-duration: 8s; animation-delay: 5s; }
-
     .packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     @media (max-width: 920px) { .packs-grid { grid-template-columns: 1fr; } }
-
-    .pack-card {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px;
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .pack-card { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px); border: 2px solid rgba(255, 255, 255, 0.14); border-radius: 28px; padding: 30px 26px; display: flex; flex-direction: column; justify-content: space-between; }
     .pack-card.is-visible:hover { transform: translateY(-5px); }
     .pack-card.featured { background: rgba(255, 85, 0, 0.18); border-color: #FF5500; box-shadow: 0 20px 50px rgba(255, 85, 0, 0.22); }
     .pack-top-badge { display: inline-block; background: #FF5500; color: #fff; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-pill); margin-bottom: 14px; }
@@ -1087,31 +569,22 @@
     .pack-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
     .pack-price-row strong { font-family: 'Syne', sans-serif; font-size: 2rem; }
     .pack-price-row s { color: rgba(255, 255, 255, 0.45); font-size: 0.95rem; }
-
-    .btn-pack {
-      width: 100%;
-      background: #fff;
-      color: var(--ink);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 14px 20px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
+    .btn-pack { width: 100%; background: #fff; color: var(--ink); border: none; border-radius: var(--radius-pill); padding: 14px 20px; font-family: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
     .btn-pack:hover { background: #FF5500; color: #fff; }
     .pack-card.featured .btn-pack { background: #FF5500; color: #fff; }
 
     /* =========================================================
-       11. PAGES DÉDIÉES (POURQUOI NOUS, AVIS, FAQ, CONTACT, SERVICES...)
+       11. PAGES DÉDIÉES COLORÉES (SOUS-PAGES)
     ========================================================= */
     .subpage-view {
       display: none;
       padding-top: 128px;
+      padding-bottom: 74px;
       background: #FAF3EB;
-      min-height: 75vh;
+      min-height: 78vh;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s ease;
     }
     .subpage-view.is-active {
       display: block;
@@ -1122,34 +595,47 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .subpage-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(75px);
+    }
+    .sub-orb-1 { top: -80px; right: -60px; width: 420px; height: 420px; background: rgba(255, 255, 255, 0.72); }
+    .sub-orb-2 { bottom: 40px; left: -100px; width: 380px; height: 380px; background: rgba(255, 85, 0, 0.14); }
+
     .btn-back-home {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(20, 20, 22, 0.1);
       color: var(--ink);
-      padding: 9px 18px;
+      padding: 10px 18px;
       border-radius: var(--radius-pill);
       font-family: inherit;
       font-weight: 700;
       font-size: 0.84rem;
       cursor: pointer;
       margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
       transition: all 0.2s ease;
     }
-    .btn-back-home:hover { background: var(--ink); color: #fff; }
+    .btn-back-home:hover { background: var(--ink); color: #fff; transform: translateX(-3px); }
 
     .subpage-hero {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
       border-radius: 34px;
       padding: 36px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 36px;
       align-items: center;
-      box-shadow: 0 18px 45px rgba(20, 20, 22, 0.06);
-      margin-bottom: 42px;
+      box-shadow: 0 22px 50px rgba(20, 20, 22, 0.08);
+      margin-bottom: 34px;
     }
     @media (max-width: 880px) { .subpage-hero { grid-template-columns: 1fr; padding: 24px; } }
     .subpage-hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 14px; }
@@ -1163,26 +649,57 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
     }
     .subpage-situ-card .cutout-scene-img { height: 255px; margin-bottom: 18px; }
-    .subpage-body { padding-bottom: 72px; }
 
-    .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 28px; }
     @media (max-width: 900px) { .bento-3 { grid-template-columns: 1fr; } }
-    .value-card { background: #fff; border-radius: 26px; padding: 30px; box-shadow: 0 12px 30px rgba(20, 20, 22, 0.06); }
-    .value-icon { width: 48px; height: 48px; border-radius: 14px; background: #FFF0B3; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 18px; }
+    .value-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: 0 14px 34px rgba(20, 20, 22, 0.07);
+      transition: transform 0.3s var(--ease-fluid);
+    }
+    .value-card:hover { transform: translateY(-4px); }
+    .value-icon { width: 50px; height: 50px; border-radius: 15px; background: #FFF0B3; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; margin-bottom: 18px; }
     .value-card h3 { font-family: 'Syne', sans-serif; font-size: 1.25rem; margin-bottom: 10px; }
     .value-card p { font-size: 0.94rem; color: var(--ink-muted); line-height: 1.58; }
 
+    .stat-banner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 780px) { .stat-banner { grid-template-columns: repeat(2, 1fr); } }
+    .stat-pill-card {
+      background: #141416;
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .stat-pill-card strong {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      color: #FFE600;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-pill-card span { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); font-weight: 600; }
+
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     @media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr; } }
-    .review-card { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 12px 28px rgba(20, 20, 22, 0.06); }
+    .review-card { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 12px 30px rgba(20, 20, 22, 0.07); transition: transform 0.3s ease; }
+    .review-card:hover { transform: translateY(-4px); }
     .stars { color: #F59E0B; font-size: 0.95rem; margin-bottom: 10px; }
     .review-card p { font-size: 0.94rem; line-height: 1.55; margin-bottom: 14px; }
     .reviewer { font-size: 0.82rem; font-weight: 700; color: var(--ink-muted); }
 
-    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .faq-item { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 22px rgba(20, 20, 22, 0.05); }
+    .faq-list { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(20, 20, 22, 0.06); }
     .faq-q { width: 100%; background: none; border: none; padding: 20px 24px; text-align: left; font-family: inherit; font-weight: 700; font-size: 1.02rem; color: var(--ink); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .faq-icon { font-size: 1.35rem; color: #FF5500; transition: transform 0.3s ease; }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
@@ -1190,15 +707,27 @@
     .faq-a-inner { padding: 0 24px 20px; color: var(--ink-muted); line-height: 1.55; font-size: 0.94rem; }
 
     .content-card {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 28px;
       padding: 36px;
-      box-shadow: 0 14px 36px rgba(20, 20, 22, 0.06);
+      box-shadow: 0 14px 36px rgba(20, 20, 22, 0.07);
     }
-    .content-card h2 { font-family: 'Syne', sans-serif; font-size: 1.45rem; margin: 24px 0 10px; }
+    .content-card h2 { font-family: 'Syne', sans-serif; font-size: 1.42rem; margin: 24px 0 10px; color: var(--ink); }
     .content-card h2:first-child { margin-top: 0; }
-    .content-card p, .content-card li { color: var(--ink-muted); line-height: 1.65; font-size: 0.96rem; margin-bottom: 10px; }
+    .content-card p,
+    .content-card li { color: var(--ink-muted); line-height: 1.65; font-size: 0.96rem; margin-bottom: 10px; }
     .content-card ul { padding-left: 20px; margin-bottom: 14px; }
+
+    .highlight-box {
+      background: #FFF6EB;
+      border-left: 4px solid #FF5500;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin: 18px 0;
+      font-size: 0.94rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
@@ -1224,7 +753,7 @@
     .form-success { display: none; background: #DCF5E7; color: #126947; padding: 16px 20px; border-radius: 16px; font-weight: 700; margin-top: 16px; }
 
     /* =========================================================
-       12. FOOTER GLOBAL STYLE QWETCH (VISIBLE PARTOUT)
+       12. FOOTER GLOBAL À 4 COLONNES (VISIBLE SUR TOUTES LES PAGES)
     ========================================================= */
     .site-footer {
       background: #F4F2EE;
@@ -1236,17 +765,18 @@
 
     .footer-cols {
       display: grid;
-      grid-template-columns: 1.1fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 54px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+      margin-bottom: 50px;
     }
-    @media (max-width: 820px) { .footer-cols { grid-template-columns: 1fr; gap: 34px; } }
+    @media (max-width: 960px) { .footer-cols { grid-template-columns: repeat(2, 1fr); gap: 32px; } }
+    @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; gap: 28px; } }
 
     .footer-col h4 {
       font-family: 'Syne', sans-serif;
       font-weight: 700;
-      font-size: 1.15rem;
-      margin-bottom: 18px;
+      font-size: 1.12rem;
+      margin-bottom: 16px;
       color: #141416;
     }
 
@@ -1256,18 +786,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 0;
+      padding: 12px 0;
       border-bottom: 1px solid rgba(20, 20, 22, 0.1);
       text-decoration: none;
       color: #2A2927;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 500;
       cursor: pointer;
       transition: color 0.2s ease, padding-left 0.2s ease;
     }
     .footer-link:hover { color: #FF5500; padding-left: 4px; }
     .footer-link-left { display: inline-flex; align-items: center; gap: 10px; }
-    .footer-link-arrow { opacity: 0.65; transition: transform 0.2s ease; }
+    .footer-link-arrow { opacity: 0.6; transition: transform 0.2s ease; }
     .footer-link:hover .footer-link-arrow { transform: translateX(4px); opacity: 1; }
 
     .footer-bottom {
@@ -1290,7 +820,7 @@
       justify-content: center;
       color: #141416;
       text-decoration: none;
-      background: rgba(20, 20, 22, 0.05);
+      background: rgba(20, 20, 22, 0.06);
       transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .social-btn:hover { background: #141416; color: #fff; transform: translateY(-2px); }
@@ -1331,26 +861,9 @@
     /* =========================================================
        13. MODAL COOKIES & PANIER COULISSANT
     ========================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 22, 0.5);
-      backdrop-filter: blur(4px);
-      z-index: 980;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 22, 0.5); backdrop-filter: blur(4px); z-index: 980; display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-
-    .cookie-modal {
-      background: #fff;
-      border-radius: 28px;
-      width: min(500px, 100%);
-      padding: 30px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
-    }
+    .cookie-modal { background: #fff; border-radius: 28px; width: min(500px, 100%); padding: 30px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2); }
     .cookie-modal h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: 10px; }
     .cookie-modal p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 20px; }
     .cookie-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
@@ -1394,7 +907,7 @@
 <body class="is-loading">
 
   <!-- =========================================================
-       PRELOADER (REMPLISSAGE BOUTEILLE + VIDANGE LIQUIDE)
+       PRELOADER
   ========================================================= -->
   <div class="preloader" id="preloader">
     <div class="drain-curtain" id="drainCurtain">
@@ -1469,12 +982,12 @@
       <div class="marquee-item">GRIP ONDULÉ ANTI-CHOC <span class="marquee-dot"></span></div>
       <div class="marquee-item">OUVERTURE ONE-CLICK <span class="marquee-dot"></span></div>
       <div class="marquee-item">23,90 € TTC <span class="marquee-dot"></span></div>
-      <div class="marquee-item">LIVRAISON OFFERTE DÈS 40 € <span class="marquee-dot"></span></div>
+      <div class="marquee-item">LIVRAISON OFFERTE EN FRANCE DÈS 40 € <span class="marquee-dot"></span></div>
       <div class="marquee-item">SCILLON • 24H FRAÎCHEUR GLACÉE <span class="marquee-dot"></span></div>
       <div class="marquee-item">GRIP ONDULÉ ANTI-CHOC <span class="marquee-dot"></span></div>
       <div class="marquee-item">OUVERTURE ONE-CLICK <span class="marquee-dot"></span></div>
       <div class="marquee-item">23,90 € TTC <span class="marquee-dot"></span></div>
-      <div class="marquee-item">LIVRAISON OFFERTE DÈS 40 € <span class="marquee-dot"></span></div>
+      <div class="marquee-item">LIVRAISON OFFERTE EN FRANCE DÈS 40 € <span class="marquee-dot"></span></div>
     </div>
   </div>
 
@@ -1713,7 +1226,7 @@
         <div class="sec-head centered">
           <span class="sec-kicker reveal" data-anim="up" style="--d:0ms;">Choisissez votre formule</span>
           <h2 class="sec-title reveal" data-anim="up" style="color:#fff; --d:80ms;">À l'unité ou en pack malin.</h2>
-          <p class="sec-sub reveal" data-anim="up" style="color:rgba(255,255,255,0.72); --d:160ms;">Livraison offerte automatiquement dès 40 € d'achat.</p>
+          <p class="sec-sub reveal" data-anim="up" style="color:rgba(255,255,255,0.72); --d:160ms;">Livraison offerte en France automatiquement dès 40 € d'achat.</p>
         </div>
         <div class="packs-grid">
           <div class="pack-card reveal" data-anim="up" style="--d:0ms;">
@@ -1735,14 +1248,16 @@
   </main>
 
   <!-- =========================================================
-       VUE 2 : PAGES DÉDIÉES (POURQUOI NOUS, AVIS, FAQ, CONTACT...)
+       VUE 2 : PAGES DÉDIÉES COLORÉES
   ========================================================= -->
   <section class="subpage-view" id="subpageView">
+    <div class="subpage-bg-orb sub-orb-1"></div>
+    <div class="subpage-bg-orb sub-orb-2"></div>
     <div class="container" id="subpageContainer"></div>
   </section>
 
   <!-- =========================================================
-       FOOTER GLOBAL (VISIBLE SUR TOUTES LES PAGES)
+       FOOTER GLOBAL À 4 COLONNES (VISIBLE SUR TOUTES LES PAGES)
   ========================================================= -->
   <footer class="site-footer">
     <div class="container">
@@ -1791,6 +1306,17 @@
             <li><a class="footer-link" data-route="fidelite"><span>Programme de fidélité</span><span class="footer-link-arrow">→</span></a></li>
           </ul>
         </div>
+
+        <!-- Colonne 4 : Légal -->
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul class="footer-list">
+            <li><a class="footer-link" data-route="mentions"><span>Mentions légales</span><span class="footer-link-arrow">→</span></a></li>
+            <li><a class="footer-link" data-route="cgv"><span>CGV</span><span class="footer-link-arrow">→</span></a></li>
+            <li><a class="footer-link" data-route="confidentialite"><span>Politique de confidentialité</span><span class="footer-link-arrow">→</span></a></li>
+            <li><a class="footer-link" data-route="garantie-legale"><span>Garantie légale</span><span class="footer-link-arrow">→</span></a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="footer-bottom">
@@ -1810,7 +1336,7 @@
           </a>
         </div>
 
-        <!-- Liens légaux + Cookies -->
+        <!-- Raccourcis légaux & Préférences cookies -->
         <div class="legal-links">
           <a data-route="cgv">Conditions de vente</a>
           <a data-route="confidentialite">Politique de confidentialité</a>
@@ -1818,7 +1344,7 @@
           <button type="button" class="cookie-btn" id="openCookiesBtn">Ouvrir les préférences des cookies</button>
         </div>
 
-        <!-- Copyright & Remonter -->
+        <!-- Copyright & Bouton Remonter -->
         <div class="footer-right-meta">
           <span>© 2026 Scillon</span>
           <button type="button" class="back-top-btn" id="backTopBtn" aria-label="Remonter en haut">↑</button>
@@ -1923,7 +1449,6 @@
       const imgData = ctx.getImageData(0, 0, sw, sh);
       const data = imgData.data;
 
-      // Échantillonnage de la couleur de fond ligne par ligne
       const bgRow = new Float32Array(sh * 3);
       for (let y = 0; y < sh; y++) {
         let r = 0, g = 0, b = 0, c = 0;
@@ -1940,7 +1465,6 @@
         bgRow[y * 3 + 2] = b / c;
       }
 
-      // Flood-Fill depuis les bords + intérieur de l'anse
       const isBg = new Uint8Array(sw * sh);
       const visited = new Uint8Array(sw * sh);
       const queue = new Int32Array(sw * sh);
@@ -1981,7 +1505,6 @@
         tryPush(x, y - 1, 125);
       }
 
-      // Adoucissement anti-halo 2px
       for (let y = 0; y < sh; y++) {
         for (let x = 0; x < sw; x++) {
           const p = y * sw + x;
@@ -2016,8 +1539,6 @@
         if (data[i + 3] === 0) continue;
         const r = data[i], g = data[i + 1], b = data[i + 2];
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-
-        // Préserve le détail corail et le grip anthracite
         if (r - b > 38 && r > 140) continue;
         if (lum <= 0.50) continue;
 
@@ -2110,11 +1631,8 @@
     document.getElementById('scrollToShopBtn').addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.getElementById('quotidien');
-      if (hasLenis && typeof lenis.scrollTo === 'function') {
-        lenis.scrollTo(target, { offset: -60 });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (hasLenis && typeof lenis.scrollTo === 'function') lenis.scrollTo(target, { offset: -60 });
+      else target.scrollIntoView({ behavior: 'smooth' });
     });
 
     /* =========================================================
@@ -2307,7 +1825,7 @@
 
       const remaining = Math.max(0, 40 - totalPrice);
       document.getElementById('shippingMsg').innerHTML = remaining === 0
-        ? '🎉 <strong>Livraison Express OFFERTE débloquée !</strong>'
+        ? '🎉 <strong>Livraison France OFFERTE débloquée !</strong>'
         : `Plus que <strong>${remaining.toFixed(2).replace('.', ',')} €</strong> pour la livraison offerte !`;
 
       cartItemsEl.innerHTML = cart.length === 0
@@ -2330,23 +1848,24 @@
     document.getElementById('heroAddBtn').addEventListener('click', () => addToCart(`Scillon Solo (${activeFlavor})`, 23.90));
 
     /* =========================================================
-       8. PAGES DÉDIÉES (ROUTER MULTI-PAGES + PHOTO DE SITU)
+       8. PAGES DÉDIÉES COLORÉES (MULTI-PAGES + PHOTO DE SITU)
     ========================================================= */
     const pagesData = {
       'pourquoi-nous': {
+        pageBg: 'linear-gradient(155deg, #FFF5CF 0%, #FFE096 100%)',
         kicker: 'Le juste équilibre',
-        kickerBg: '#FFF0B3',
-        kickerColor: '#7C5C08',
+        kickerBg: '#141416',
+        kickerColor: '#FFE600',
         title: 'Pourquoi choisir Scillon ?',
         desc: 'Le niveau de qualité et de design des grandes marques à 45 €, sans jamais payer le logo.',
         sceneClass: 'scene-office',
         sceneTag: '💎 Prix direct atelier • 23,90 €',
         sceneIdx: 0,
         bodyHTML: `
-          <div class="bento-3" style="margin-bottom: 30px;">
+          <div class="bento-3">
             <div class="value-card"><div class="value-icon">💎</div><h3>Prix direct : 23,90 €</h3><p>En vendant en direct sans intermédiaires, nous proposons une bouteille en acier 18/8 à 23,90 € là où la concurrence facture 38 € à 45 €.</p></div>
-            <div class="value-card"><div class="value-icon">🎨</div><h3>Finitions mates & grip</h3><p>Peinture thermolaquée anti-rayures et manchon silicone ondulé teinté dans la masse pour résister au quotidien.</p></div>
-            <div class="value-card"><div class="value-icon">🚚</div><h3>Expédié sous 24h</h3><p>Stock basé en France, livraison suivie ultra-rapide et garantie satisfait ou remboursé de 30 jours.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFE5D6;">🎨</div><h3>Finitions mates & grip</h3><p>Peinture thermolaquée anti-rayures et manchon silicone ondulé teinté dans la masse pour résister au quotidien.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#DCF5E7;">🚚</div><h3>Expédié sous 24h</h3><p>Stock basé en France, livraison suivie ultra-rapide et garantie satisfait ou remboursé de 30 jours.</p></div>
           </div>
           <div class="content-card">
             <h2>Scillon face aux gourdes classiques</h2>
@@ -2360,16 +1879,23 @@
       },
 
       'avis': {
+        pageBg: 'linear-gradient(155deg, #F3ECFE 0%, #DFD0FA 100%)',
         kicker: 'Avis vérifiés • 4,9 / 5',
-        kickerBg: '#EFE8FD',
-        kickerColor: '#56329B',
+        kickerBg: '#56329B',
+        kickerColor: '#FFFFFF',
         title: 'Ce que nos clients pensent de Scillon.',
         desc: 'Ils l’emmènent au bureau, à la salle de sport et en week-end tous les jours.',
         sceneClass: 'scene-sport',
         sceneTag: '★★★★★ 4,9 / 5 sur 340+ avis',
         sceneIdx: 1,
         bodyHTML: `
-          <div class="reviews-grid" style="margin-bottom: 30px;">
+          <div class="stat-banner">
+            <div class="stat-pill-card"><strong>4,9 / 5</strong><span>Note moyenne vérifiée</span></div>
+            <div class="stat-pill-card"><strong>98 %</strong><span>Recommandent Scillon</span></div>
+            <div class="stat-pill-card"><strong>0 fuite</strong><span>Joint haute densité</span></div>
+            <div class="stat-pill-card"><strong>24h</strong><span>Expédition France</span></div>
+          </div>
+          <div class="reviews-grid">
             <div class="review-card"><div class="stars">★★★★★</div><p>« Le grip sur le côté change tout ! Je la jette dans mon tote bag avec mon ordinateur et zéro fuite en 3 mois. »</p><span class="reviewer">Camille D., 26 ans — Lyon</span></div>
             <div class="review-card"><div class="stars">★★★★★</div><p>« Enfin une gourde moderne qui ne fait pas "matériel de camping" en réunion et qui reste super pratique au sport le soir. »</p><span class="reviewer">Thomas L., 31 ans — Paris</span></div>
             <div class="review-card"><div class="stars">★★★★★</div><p>« Pris le Pack Duo à 42,90 €, la qualité perçue est largement au niveau de marques à 40 € pièce. »</p><span class="reviewer">Léa M., 24 ans — Bordeaux</span></div>
@@ -2381,9 +1907,10 @@
       },
 
       'faq': {
+        pageBg: 'linear-gradient(155deg, #FFF0EA 0%, #FFD6C7 100%)',
         kicker: 'Aide & Réponses',
-        kickerBg: '#FFE5D6',
-        kickerColor: '#D44200',
+        kickerBg: '#FF5500',
+        kickerColor: '#FFFFFF',
         title: 'Questions fréquentes (FAQ)',
         desc: 'Tout savoir sur l’utilisation, l’entretien, les performances thermiques et l’expédition de votre Scillon.',
         sceneClass: 'scene-city',
@@ -2397,13 +1924,19 @@
             <div class="faq-item"><button class="faq-q">Combien de temps garde-t-elle le chaud et le froid ? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Grâce à la double paroi isolée sous vide, elle conserve vos boissons glacées jusqu'à 24 heures et vos boissons chaudes jusqu'à 12 heures, sans aucune condensation extérieure.</div></div></div>
             <div class="faq-item"><button class="faq-q">Comment nettoyer ma bouteille Scillon ? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">L'ouverture large accepte facilement un goupillon standard et des glaçons. Nous recommandons un lavage à la main à l'eau tiède savonneuse pour préserver l'éclat du revêtement mat.</div></div></div>
           </div>
+          <div class="content-card" style="max-width:880px; margin: 28px auto 0; text-align:center;">
+            <h2>Vous ne trouvez pas votre réponse ?</h2>
+            <p style="margin-bottom:18px;">Notre équipe basée en France vous répond rapidement par e-mail.</p>
+            <button class="btn-primary" onclick="navigateTo('contact')">Nous contacter par e-mail →</button>
+          </div>
         `
       },
 
       'contact': {
+        pageBg: 'linear-gradient(155deg, #E5F8EE 0%, #BCEBD3 100%)',
         kicker: 'Service client France',
-        kickerBg: '#DCF5E7',
-        kickerColor: '#126947',
+        kickerBg: '#126947',
+        kickerColor: '#FFFFFF',
         title: 'Nous contacter',
         desc: 'Une question sur une commande, un coloris ou un partenariat ? Envoyez-nous un e-mail directement via ce formulaire.',
         sceneClass: 'scene-office',
@@ -2422,9 +1955,9 @@
                 <label>Sujet de votre demande</label>
                 <select>
                   <option>Question sur un produit Scillon</option>
-                  <option>Suivi de commande / Livraison</option>
-                  <option>Retour / Garantie</option>
-                  <option>Partenariat / Presse</option>
+                  <option>Suivi de commande / Livraison France</option>
+                  <option>Retour / Garantie légale</option>
+                  <option>Devenir revendeur</option>
                 </select>
               </div>
               <div class="field"><label>Votre message</label><textarea rows="5" required placeholder="Bonjour l'équipe Scillon..."></textarea></div>
@@ -2436,32 +1969,33 @@
       },
 
       'livraison': {
-        kicker: 'Expédition & Suivi',
-        kickerBg: '#DCF5E7',
-        kickerColor: '#126947',
-        title: 'Livraison rapide & gratuite dès 40 €',
-        desc: 'Toutes vos commandes Scillon sont préparées et expédiées sous 24h ouvrées.',
+        pageBg: 'linear-gradient(155deg, #E8F2FF 0%, #C7DEFF 100%)',
+        kicker: 'Expédition France uniquement',
+        kickerBg: '#1B4D9B',
+        kickerColor: '#FFFFFF',
+        title: 'Livraison en France rapide & gratuite dès 40 €',
+        desc: 'Nous livrons exclusivement en France métropolitaine (Corse incluse) avec expédition sous 24h ouvrées.',
         sceneClass: 'scene-city',
-        sceneTag: '🚚 Expédition sous 24h',
+        sceneTag: '🇫🇷 Livraison France 24h/48h',
         sceneIdx: 2,
         bodyHTML: `
+          <div class="bento-3">
+            <div class="value-card"><div class="value-icon" style="background:#E8F2FF;">📦</div><h3>Expédition 24h</h3><p>Toute commande passée avant 13h en semaine est préparée et expédiée le jour même depuis notre stock en France.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#DCF5E7;">🇫🇷</div><h3>France uniquement</h3><p>Nous livrons partout en France métropolitaine (Corse incluse) à domicile ou en point relais.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFF0B3;">🎁</div><h3>Offert dès 40 €</h3><p>Tarif unique à 3,90 € pour 1 bouteille, et livraison suivie 100 % offerte dès 40 € (Pack Duo ou Trio).</p></div>
+          </div>
           <div class="content-card">
-            <h2>Tarifs & délais en France métropolitaine</h2>
-            <ul>
-              <li><strong>Commande Solo (1 bouteille à 23,90 €) :</strong> livraison suivie à 3,90 € (48h ouvrées).</li>
-              <li><strong>Dès 40 € d'achat (Pack Duo / Trio) :</strong> livraison express <strong>OFFERTE</strong> automatiquement.</li>
-              <li><strong>Suivi en direct :</strong> vous recevez un numéro de suivi par e-mail dès que votre colis quitte notre atelier.</li>
-            </ul>
-            <h2>Zones livrées</h2>
-            <p>Nous livrons en France métropolitaine, Belgique, Suisse et Luxembourg.</p>
+            <h2>Suivi de votre colis</h2>
+            <p>Dès l'expédition de votre bouteille Scillon, vous recevez automatiquement un lien de suivi par e-mail pour suivre l'acheminement en temps réel jusqu'à votre boîte aux lettres.</p>
           </div>
         `
       },
 
       'retractation': {
+        pageBg: 'linear-gradient(155deg, #FFF1E8 0%, #FFD6BF 100%)',
         kicker: 'Satisfait ou remboursé',
-        kickerBg: '#FFE5D6',
-        kickerColor: '#D44200',
+        kickerBg: '#FF5500',
+        kickerColor: '#FFFFFF',
         title: 'Exercer mon droit de rétractation',
         desc: 'Vous disposez de 30 jours après réception pour changer d’avis et retourner votre bouteille Scillon.',
         sceneClass: 'scene-office',
@@ -2470,8 +2004,9 @@
         bodyHTML: `
           <div class="content-card">
             <h2>Comment effectuer un retour ?</h2>
-            <p>Conformément à la loi et à notre garantie confort Scillon, vous pouvez demander un retour ou un échange tant que le produit est neuf, non utilisé et dans son emballage d'origine.</p>
-            <form onsubmit="submitForm(event, 'retractSuccess', 'Votre demande de rétractation a été enregistrée. Vous allez recevoir votre étiquette de retour par e-mail.')">
+            <p>Conformément à la loi (14 jours légaux) et à notre garantie confort Scillon (étendue à 30 jours), vous pouvez demander un remboursement intégral tant que la bouteille est neuve, non utilisée et dans son emballage d'origine.</p>
+            <div class="highlight-box">Remboursement effectué sous 5 jours ouvrés dès réception et vérification de votre colis en France.</div>
+            <form onsubmit="submitForm(event, 'retractSuccess', 'Votre demande de rétractation a été enregistrée. Vous allez recevoir votre bon de retour par e-mail.')">
               <div class="form-grid" style="margin-top:18px;">
                 <div class="field"><label>Numéro de commande</label><input type="text" required placeholder="#SC-2026-0412"></div>
                 <div class="field"><label>E-mail utilisé lors de l'achat</label><input type="email" required placeholder="client@exemple.fr"></div>
@@ -2485,29 +2020,31 @@
       },
 
       'revendeur': {
-        kicker: 'Espace Pro & B2B',
-        kickerBg: '#FFF0B3',
-        kickerColor: '#7C5C08',
+        pageBg: 'linear-gradient(155deg, #E8F9F0 0%, #BFEBD4 100%)',
+        kicker: 'Espace Pro & Boutiques',
+        kickerBg: '#126947',
+        kickerColor: '#FFFFFF',
         title: 'Devenir revendeur Scillon',
-        desc: 'Concept stores, salles de sport, coffee shops ou cadeaux d’entreprise : proposez Scillon à votre communauté.',
+        desc: 'Concept stores, salles de sport, boutiques lifestyle ou coffee shops en France : proposez Scillon dans vos rayons.',
         sceneClass: 'scene-sport',
-        sceneTag: '🤝 Offre Pro & Entreprises',
+        sceneTag: '🤝 Partenariat Boutiques France',
         sceneIdx: 1,
         bodyHTML: `
+          <div class="bento-3">
+            <div class="value-card"><div class="value-icon" style="background:#DCF5E7;">🏷️</div><h3>Prix public fort</h3><p>Positionnée entre 22,90 € et 24,90 € TTC, Scillon déclenche facilement l'achat coup de cœur en boutique.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFF0B3;">📦</div><h3>Dès 20 pièces</h3><p>Minimum de commande accessible et panachable librement parmi nos 4 coloris urbains.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFE5D6;">📈</div><h3>Marge attractive</h3><p>Tarifs dégressifs selon vos volumes et réassort rapide en 48h partout en France.</p></div>
+          </div>
           <div class="content-card">
-            <h2>Pourquoi distribuer Scillon ?</h2>
-            <ul>
-              <li><strong>Prix public ultra attractif (22,90 € – 24,90 € TTC) :</strong> forte rotation en boutique et marge revendeur confortable.</li>
-              <li><strong>Minimum de commande flexible :</strong> à partir de 20 unités panachées sur les 4 coloris.</li>
-              <li><strong>Personnalisation entreprise :</strong> gravure discrète possible dès 50 pièces.</li>
-            </ul>
-            <form onsubmit="submitForm(event, 'b2bSuccess', 'Merci ! Notre responsable partenariats B2B vous contactera sous 48h avec notre catalogue pro.')">
-              <div class="form-grid" style="margin-top:18px;">
-                <div class="field"><label>Nom de l'enseigne / Entreprise</label><input type="text" required placeholder="Studio Pulse / Boutique..."></div>
-                <div class="field"><label>E-mail professionnel</label><input type="email" required placeholder="contact@entreprise.fr"></div>
+            <h2>Demander nos tarifs revendeurs</h2>
+            <p style="margin-bottom:18px;">Nous distribuons exclusivement nos modèles de collection Scillon (sans personnalisation ni gravure sur mesure). Remplissez ce formulaire pour recevoir la grille tarifaire pro.</p>
+            <form onsubmit="submitForm(event, 'b2bSuccess', 'Merci ! Notre responsable revendeurs vous répondra sous 48h avec notre grille tarifaire pro.')">
+              <div class="form-grid">
+                <div class="field"><label>Nom de la boutique / Structure</label><input type="text" required placeholder="Concept Store / Studio Sport..."></div>
+                <div class="field"><label>E-mail professionnel</label><input type="email" required placeholder="contact@boutique.fr"></div>
               </div>
-              <div class="field"><label>Volume estimé & précisions</label><textarea rows="3" required placeholder="Nombre de bouteilles souhaitées, ville..."></textarea></div>
-              <button type="submit" class="btn-primary">Recevoir le catalogue pro →</button>
+              <div class="field"><label>Ville & volume estimé</label><textarea rows="3" required placeholder="Ex : Lyon, 30 bouteilles panachées..."></textarea></div>
+              <button type="submit" class="btn-primary">Recevoir les tarifs revendeurs →</button>
               <div class="form-success" id="b2bSuccess"></div>
             </form>
           </div>
@@ -2515,28 +2052,44 @@
       },
 
       'qui-sommes-nous': {
+        pageBg: 'linear-gradient(155deg, #FFF0E5 0%, #FFD3BA 100%)',
         kicker: 'Notre histoire',
-        kickerBg: '#FFE5D6',
-        kickerColor: '#D44200',
+        kickerBg: '#FF5500',
+        kickerColor: '#FFFFFF',
         title: 'Qui sommes-nous ?',
-        desc: 'Scillon est née d’une idée simple : créer la bouteille isotherme urbaine parfaite à moins de 25 €.',
-        sceneClass: 'scene-city',
-        sceneTag: '✨ Design urbain français',
-        sceneIdx: 2,
+        desc: 'Scillon est née en France d’une envie simple : créer une bouteille isotherme urbaine, colorée et ultra-pratique à moins de 25 €.',
+        sceneClass: 'scene-office',
+        sceneTag: '✨ Marque française urbaine',
+        sceneIdx: 0,
         bodyHTML: `
+          <div class="stat-banner">
+            <div class="stat-pill-card"><strong>600 ml</strong><span>Format idéal métro & sport</span></div>
+            <div class="stat-pill-card"><strong>24h / 12h</strong><span>Froid glacé / Chaud</span></div>
+            <div class="stat-pill-card"><strong>18/8</strong><span>Acier inox sans BPA</span></div>
+            <div class="stat-pill-card"><strong>23,90 €</strong><span>Prix juste toute l'année</span></div>
+          </div>
+
+          <div class="bento-3">
+            <div class="value-card"><div class="value-icon" style="background:#FFE5D6;">⚡</div><h3>1. Pensée pour les actifs</h3><p>Fini les gourdes de randonnée encombrantes : Scillon passe d'une réunion au bureau à votre séance de sport avec un look soigné et moderne.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#DCF5E7;">🌿</div><h3>2. Zéro plastique jetable</h3><p>Une seule bouteille Scillon remplace des centaines de bouteilles plastiques chaque année, tout en gardant un goût 100 % neutre grâce à l'inox 18/8.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFF0B3;">🎯</div><h3>3. Le prix juste</h3><p>Pourquoi payer 45 € pour une bouteille isotherme ? En travaillant en direct, nous rendons le design premium accessible dès 22,90 € – 24,90 €.</p></div>
+          </div>
+
           <div class="content-card">
-            <h2>Marre de choisir entre style et prix juste</h2>
-            <p>Sur le marché, il fallait soit payer 40 € pour une gourde design, soit se contenter de modèles basiques sans ergonomie. Nous avons dessiné la bouteille <strong>Scillon</strong> autour de trois obsessions : une silhouette moderne qui donne envie de la sortir au bureau, un grip sculpté antidérapant pour le sport, et un prix accessible entre 22,90 € et 24,90 €.</p>
-            <h2>Des matériaux pensés pour durer</h2>
-            <p>Chaque bouteille Scillon est fabriquée en acier inoxydable 18/8 de qualité alimentaire, sans BPA, avec un bouchon One-Click remplaçable pour vous accompagner pendant des années.</p>
+            <h2>La genèse de Scillon</h2>
+            <p>Tout est parti d'un constat du quotidien : entre le café du matin dans les transports, les journées au bureau et les entraînements le soir, aucune bouteille ne cochait toutes les cases sans coûter une petite fortune.</p>
+            <p>Nous avons donc imaginé <strong>Scillon</strong> autour de détails concrets qui changent vraiment l'usage : un <strong>grip en vague texturé</strong> qui ne glisse pas des mains, un <strong>bouchon One-Click</strong> manipulable d'un seul doigt, une <strong>anse souple</strong> pratique et une base calibrée pour les porte-gobelets.</p>
+            <div class="highlight-box">Notre mission : transformer l'hydratation quotidienne en un geste fun, coloré, durable et accessible à tous.</div>
+            <button class="btn-primary" style="margin-top:10px;" onclick="navigateTo('home', 'quotidien')">Découvrir nos 4 coloris →</button>
           </div>
         `
       },
 
       'fidelite': {
+        pageBg: 'linear-gradient(155deg, #F5EEFF 0%, #E0CCFF 100%)',
         kicker: 'Scillon Club',
-        kickerBg: '#EFE8FD',
-        kickerColor: '#56329B',
+        kickerBg: '#56329B',
+        kickerColor: '#FFFFFF',
         title: 'Programme de fidélité Scillon',
         desc: 'Cumulez des gouttes à chaque commande et débloquez des récompenses exclusives.',
         sceneClass: 'scene-sport',
@@ -2544,38 +2097,69 @@
         sceneIdx: 1,
         bodyHTML: `
           <div class="bento-3">
-            <div class="value-card"><div class="value-icon">💧</div><h3>200 gouttes offertes</h3><p>Dès la création de votre compte Scillon Club ou votre première inscription à la newsletter.</p></div>
-            <div class="value-card"><div class="value-icon">🎁</div><h3>5 € offerts à 500 gouttes</h3><p>Utilisables sans minimum d'achat sur tous nos coloris et packs Duo/Trio.</p></div>
-            <div class="value-card"><div class="value-icon">👯</div><h3>Parrainage : -15 %</h3><p>Offrez -15 % à vos amis sur leur première bouteille Scillon et recevez 5 € dès leur commande validée.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#EFE8FD;">💧</div><h3>200 gouttes offertes</h3><p>Dès la création de votre compte Scillon Club ou votre première inscription à la newsletter.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFF0B3;">🎁</div><h3>5 € offerts à 500 gouttes</h3><p>Utilisables sans minimum d'achat sur tous nos coloris et packs Duo/Trio.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#DCF5E7;">👯</div><h3>Parrainage : -15 %</h3><p>Offrez -15 % à vos amis sur leur première bouteille Scillon et recevez 5 € dès leur commande validée.</p></div>
+          </div>
+          <div class="content-card">
+            <h2>Comment utiliser vos gouttes ?</h2>
+            <p>Vos points sont crédités automatiquement après chaque achat validé et restent valables 12 mois. Vous pouvez les convertir en bon de réduction directement depuis votre panier.</p>
+          </div>
+        `
+      },
+
+      'mentions': {
+        pageBg: 'linear-gradient(155deg, #F2F0EB 0%, #E6E1D8 100%)',
+        kicker: 'Informations légales',
+        kickerBg: '#141416',
+        kickerColor: '#FFFFFF',
+        title: 'Mentions légales',
+        desc: 'Éditeur du site, hébergement et propriété intellectuelle de la marque Scillon.',
+        sceneClass: 'scene-office',
+        sceneTag: '⚖️ Scillon France',
+        sceneIdx: 0,
+        bodyHTML: `
+          <div class="content-card">
+            <h2>1. Éditeur du site</h2>
+            <p><strong>Marque :</strong> Scillon — Boutique en ligne de bouteilles isothermes<br>
+            <strong>E-mail de contact :</strong> bonjour@scillon.fr<br>
+            <strong>Zone de livraison :</strong> France métropolitaine<br>
+            <strong>Statut juridique :</strong> Maquette en cours de lancement (à compléter avec votre raison sociale, adresse et numéro SIRET avant mise en ligne commerciale).</p>
+            <h2>2. Hébergement</h2>
+            <p>Site vitrine hébergé par GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107).</p>
+            <h2>3. Propriété intellectuelle</h2>
+            <p>La marque Scillon, son logo, ses visuels produits et ses textes sont protégés au titre de la propriété intellectuelle. Toute reproduction non autorisée est interdite.</p>
           </div>
         `
       },
 
       'cgv': {
-        kicker: 'Informations légales',
-        kickerBg: '#F4F2EE',
-        kickerColor: '#141416',
-        title: 'Conditions générales de vente',
-        desc: 'Conditions applicables aux commandes passées sur la boutique en ligne Scillon.',
-        sceneClass: 'scene-office',
-        sceneTag: '📄 CGV • Mise à jour 2026',
-        sceneIdx: 0,
+        pageBg: 'linear-gradient(155deg, #F2F0EB 0%, #E6E1D8 100%)',
+        kicker: 'Conditions Générales de Vente',
+        kickerBg: '#141416',
+        kickerColor: '#FFFFFF',
+        title: 'Conditions générales de vente (CGV)',
+        desc: 'Règles applicables aux commandes passées sur la boutique en ligne Scillon en France.',
+        sceneClass: 'scene-city',
+        sceneTag: '📄 CGV • 2026',
+        sceneIdx: 2,
         bodyHTML: `
           <div class="content-card">
             <h2>1. Prix et paiement</h2>
-            <p>Les prix des bouteilles Scillon sont indiqués en euros toutes taxes comprises (TTC), entre 22,90 € et 24,90 € à l'unité hors frais de livraison éventuels. Le paiement est exigible immédiatement à la commande par carte bancaire sécurisée.</p>
-            <h2>2. Expédition et livraison</h2>
-            <p>Les commandes sont préparées sous 24h ouvrées. La livraison est offerte à partir de 40,00 € d'achat TTC.</p>
-            <h2>3. Droit de rétractation & Garantie</h2>
-            <p>Vous disposez d'un délai légal de 14 jours (étendu à 30 jours par Scillon) pour retourner tout produit neuf dans son emballage d'origine.</p>
+            <p>Les prix des bouteilles Scillon sont indiqués en euros toutes taxes comprises (TTC), entre 22,90 € et 24,90 € à l'unité hors frais de livraison éventuels. Le règlement s'effectue comptant à la commande par carte bancaire sécurisée.</p>
+            <h2>2. Zone de livraison & délais</h2>
+            <p>Les commandes sont expédiées uniquement en France métropolitaine sous 24h ouvrées. La livraison est facturée 3,90 € et offerte dès 40,00 € TTC d'achat.</p>
+            <h2>3. Droit de rétractation</h2>
+            <p>Conformément à l'article L221-18 du Code de la consommation, vous bénéficiez de 14 jours (étendus à 30 jours par Scillon) pour exercer votre droit de rétractation.</p>
           </div>
         `
       },
 
       'confidentialite': {
+        pageBg: 'linear-gradient(155deg, #EBF3FF 0%, #D5E4FA 100%)',
         kicker: 'Protection des données (RGPD)',
-        kickerBg: '#F4F2EE',
-        kickerColor: '#141416',
+        kickerBg: '#1B4D9B',
+        kickerColor: '#FFFFFF',
         title: 'Politique de confidentialité',
         desc: 'Comment Scillon protège vos données personnelles et respecte votre vie privée.',
         sceneClass: 'scene-city',
@@ -2584,30 +2168,32 @@
         bodyHTML: `
           <div class="content-card">
             <h2>Données collectées</h2>
-            <p>Nous collectons uniquement les informations nécessaires au traitement de vos commandes, à la livraison et à la réponse à vos messages (nom, e-mail, adresse postale).</p>
-            <h2>Vos droits</h2>
-            <p>Vous disposez d'un droit d'accès, de rectification et de suppression de vos données à tout moment en écrivant à <strong>bonjour@scillon.fr</strong>. Vous pouvez également régler vos cookies en bas de page.</p>
+            <p>Nous collectons uniquement les informations strictement nécessaires au traitement et à la livraison de vos commandes en France, ainsi qu'aux réponses à vos demandes via notre formulaire de contact (nom, prénom, e-mail, adresse postale).</p>
+            <h2>Durée de conservation & Vos droits</h2>
+            <p>Vos données ne sont jamais revendues à des tiers. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données à tout moment en écrivant à <strong>bonjour@scillon.fr</strong>.</p>
           </div>
         `
       },
 
-      'mentions': {
-        kicker: 'Informations légales',
-        kickerBg: '#F4F2EE',
-        kickerColor: '#141416',
-        title: 'Mentions légales',
-        desc: 'Éditeur du site, hébergement et propriété intellectuelle de la marque Scillon.',
-        sceneClass: 'scene-office',
-        sceneTag: '⚖️ Scillon France',
-        sceneIdx: 0,
+      'garantie-legale': {
+        pageBg: 'linear-gradient(155deg, #FFF5CF 0%, #FFE49E 100%)',
+        kicker: 'Protection du consommateur',
+        kickerBg: '#141416',
+        kickerColor: '#FFE600',
+        title: 'Garantie légale & qualité Scillon',
+        desc: 'Vos bouteilles Scillon sont couvertes par les garanties légales françaises et notre suivi qualité.',
+        sceneClass: 'scene-sport',
+        sceneTag: '🛡️ Garantie 2 ans',
+        sceneIdx: 1,
         bodyHTML: `
+          <div class="bento-3">
+            <div class="value-card"><div class="value-icon" style="background:#FFF0B3;">⚖️</div><h3>Conformité (2 ans)</h3><p>En vertu des articles L217-3 et suivants du Code de la consommation, vous bénéficiez de la garantie légale de conformité pendant 2 ans.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#FFE5D6;">🔍</div><h3>Vices cachés</h3><p>Vous bénéficiez également de la garantie légale contre les vices cachés (articles 1641 à 1649 du Code civil) pendant 2 ans à compter de la découverte du défaut.</p></div>
+            <div class="value-card"><div class="value-icon" style="background:#DCF5E7;">💧</div><h3>Étanchéité garantie</h3><p>Un défaut sur le joint ou le mécanisme d'ouverture One-Click ? Notre support France remplace le bouchon gratuitement sous garantie.</p></div>
+          </div>
           <div class="content-card">
-            <h2>Éditeur du site</h2>
-            <p><strong>Marque :</strong> Scillon • Boutique en ligne de bouteilles isothermes<br>
-            <strong>Contact :</strong> bonjour@scillon.fr<br>
-            <strong>Statut :</strong> Maquette commerciale en cours de lancement (à compléter avec votre SIRET et adresse sociale lors de la mise en production).</p>
-            <h2>Hébergement</h2>
-            <p>Site hébergé via GitHub Pages (GitHub, Inc.).</p>
+            <h2>Comment faire jouer la garantie ?</h2>
+            <p>Contactez simplement notre service client à <strong>bonjour@scillon.fr</strong> (ou via la page <a href="#/contact" onclick="navigateTo('contact');return false;" style="color:#FF5500;font-weight:700;">Nous contacter</a>) en joignant votre numéro de commande et une photo du souci constaté.</p>
           </div>
         `
       }
@@ -2655,6 +2241,7 @@
       const data = pagesData[routeKey];
       const imgSrc = sceneImages[data.sceneIdx] || 'input_file_0.jpeg.webp';
 
+      subpageView.style.background = data.pageBg || '#FAF3EB';
       subpageContainer.innerHTML = `
         <button class="btn-back-home" onclick="navigateTo('home')">← Retour à l'accueil Scillon</button>
         <div class="subpage-hero">
@@ -2716,7 +2303,6 @@
       else if (!h || h === '#') navigateTo('home', null, false);
     });
 
-    // Ouvre automatiquement la sous-page si on arrive directement avec un lien #/...
     const initialRoute = window.location.hash.replace('#/', '');
     if (initialRoute && pagesData[initialRoute]) {
       navigateTo(initialRoute, null, false);
