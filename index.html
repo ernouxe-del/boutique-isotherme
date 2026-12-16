@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIPO. — La bouteille isotherme moderne & colorée</title>
+  <title>Scillon — La bouteille isotherme moderne & colorée</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&family=Titan+One&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
@@ -40,6 +40,64 @@
 
     .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
     .container-wide { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+
+    /* =========================================
+       LOGO SCILLON (TITAN ONE + INCLINAISON + GOUTTE D'EAU)
+    ========================================= */
+    .logo {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 0 2px;
+    }
+    .scillon-mark {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      user-select: none;
+    }
+    .scillon-text {
+      font-family: 'Titan One', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      font-size: 1.78rem;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: #0E171D;
+      display: inline-flex;
+      align-items: baseline;
+      transform: skewX(-13deg);
+    }
+    .scillon-i-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      margin: 0 0.04em;
+    }
+    .scillon-i-stem {
+      display: inline-block;
+      width: 0.235em;
+      height: 0.56em;
+      background: currentColor;
+      border-radius: 0.12em;
+    }
+    .scillon-drop {
+      position: absolute;
+      bottom: 0.62em;
+      left: 50%;
+      width: 0.36em;
+      height: 0.42em;
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .logo:hover .scillon-drop {
+      transform: translateX(-50%) translateY(-3px) scale(1.12);
+    }
+
+    .scillon-mark.is-light .scillon-text {
+      color: #FAF6F2;
+      font-size: 1.55rem;
+    }
 
     /* =========================================
        SYSTÈME D'APPARITION FLUIDE AU SCROLL
@@ -77,28 +135,14 @@
        BANDEAU NOIR DÉROULANT TOUT EN HAUT
     ========================================= */
     .top-marquee {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 36px;
-      background: #141416;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      z-index: 120;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: fixed; top: 0; left: 0; right: 0; height: 36px;
+      background: #141416; color: #fff; display: flex; align-items: center; overflow: hidden;
+      z-index: 120; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .marquee-track { display: flex; width: max-content; animation: marquee 24s linear infinite; }
     .marquee-item {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      white-space: nowrap;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.06em;
+      padding: 0 22px; display: flex; align-items: center; gap: 22px; white-space: nowrap;
     }
     .marquee-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF5500; }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -106,32 +150,14 @@
     /* =========================================
        NAVBAR SOUS LE BANDEAU NOIR
     ========================================= */
-    .nav-wrap {
-      position: fixed;
-      top: 48px; left: 0; right: 0;
-      z-index: 110;
-      display: flex;
-      justify-content: center;
-      padding: 0 20px;
-      pointer-events: none;
-    }
+    .nav-wrap { position: fixed; top: 48px; left: 0; right: 0; z-index: 110; display: flex; justify-content: center; padding: 0 20px; pointer-events: none; }
     .navbar {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 1260px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(20, 20, 22, 0.08);
-      border-radius: var(--radius-pill);
-      padding: 9px 12px 9px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      pointer-events: auto; width: 100%; max-width: 1260px;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(20, 20, 22, 0.08); border-radius: var(--radius-pill);
+      padding: 8px 12px 8px 26px; display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 10px 30px rgba(20, 20, 22, 0.08);
     }
-    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.45rem; letter-spacing: -0.04em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 6px; }
-    .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: #FF5500; }
     .nav-links { display: flex; gap: 26px; list-style: none; }
     .nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.9rem; opacity: 0.78; transition: opacity 0.2s ease; }
     .nav-links a:hover { opacity: 1; }
@@ -159,11 +185,11 @@
     @keyframes drainSloshFront { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes drainSloshBack { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     .drain-body { flex: 1; background: #1B1B1D; margin-top: -2px; }
-    .preloader-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 20px; will-change: transform, opacity; }
-    .loader-bottle-wrap { height: min(44vh, 310px); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
+    .preloader-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 16px; will-change: transform, opacity; }
+    .loader-bottle-wrap { height: min(40vh, 290px); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
     .loader-svg { height: 100%; width: auto; overflow: visible; filter: drop-shadow(0 20px 45px rgba(238, 108, 82, 0.2)); }
     .loader-meta { text-align: center; }
-    .loader-percent { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .loader-percent { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.1rem, 4.5vw, 3.1rem); line-height: 1; font-variant-numeric: tabular-nums; }
     .loader-status { margin-top: 8px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250, 246, 242, 0.55); }
     @keyframes waveFlowA { from { transform: translateX(0); } to { transform: translateX(-220px); } }
     @keyframes waveFlowB { from { transform: translateX(-220px); } to { transform: translateX(0); } }
@@ -182,16 +208,8 @@
       position: relative;
       overflow: hidden;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 32px;
-      align-items: center;
-    }
-    @media (max-width: 980px) {
-      .hero-block { padding: 138px 0 64px; min-height: auto; }
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    }
+    .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; align-items: center; }
+    @media (max-width: 980px) { .hero-block { padding: 138px 0 64px; min-height: auto; } .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
 
     .hero-left { text-align: left; max-width: 540px; }
     .pill-tag {
@@ -210,16 +228,9 @@
     }
     h1.hero-title .highlight { color: #FFF7EE; }
 
-    .hero-desc {
-      font-size: 1.08rem; line-height: 1.58; color: rgba(20, 20, 22, 0.85);
-      font-weight: 500; max-width: 460px; margin-bottom: 24px;
-    }
+    .hero-desc { font-size: 1.08rem; line-height: 1.58; color: rgba(20, 20, 22, 0.85); font-weight: 500; max-width: 460px; margin-bottom: 24px; }
     .hero-checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-    .check-chip {
-      background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #141416; padding: 7px 13px; border-radius: 12px;
-      font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;
-    }
+    .check-chip { background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.35); color: #141416; padding: 7px 13px; border-radius: 12px; font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
 
     .btn-hero-holy {
       display: inline-flex; align-items: center; gap: 10px;
@@ -235,14 +246,8 @@
        CARROUSEL 3D DES BOUTEILLES DÉTOURÉES (DROITE)
     ========================================= */
     .hero-carousel-wrap { display: flex; flex-direction: column; align-items: center; position: relative; }
-    .carousel-stage {
-      position: relative; width: 100%; max-width: 600px; height: 470px;
-      display: flex; align-items: center; justify-content: center; perspective: 1200px;
-    }
-    @media (max-width: 600px) {
-      :root { --spread: 92px; }
-      .carousel-stage { height: 390px; }
-    }
+    .carousel-stage { position: relative; width: 100%; max-width: 600px; height: 470px; display: flex; align-items: center; justify-content: center; perspective: 1200px; }
+    @media (max-width: 600px) { :root { --spread: 92px; } .carousel-stage { height: 390px; } }
 
     .carousel-item {
       position: absolute; width: 225px; height: 435px;
@@ -251,50 +256,21 @@
       will-change: transform, filter; user-select: none;
     }
     @media (max-width: 600px) { .carousel-item { width: 175px; height: 350px; } }
-
     .carousel-item img { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; pointer-events: none; }
 
-    /* Positions fluides (les filtres couleur sont déjà cuits dans le PNG, on n'ajuste que la luminosité pour l'effet profondeur) */
-    .carousel-item.pos-0 {
-      transform: translateX(0) translateY(0) scale(1);
-      z-index: 10; opacity: 1;
-      filter: brightness(1) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.34));
-    }
-    .carousel-item.pos-1 {
-      transform: translateX(var(--spread)) translateY(-16px) scale(0.78);
-      z-index: 6; opacity: 0.96;
-      filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25));
-    }
-    .carousel-item.pos-3 {
-      transform: translateX(calc(var(--spread) * -1)) translateY(-16px) scale(0.78);
-      z-index: 6; opacity: 0.96;
-      filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25));
-    }
-    .carousel-item.pos-2 {
-      transform: translateX(0) translateY(-34px) scale(0.62);
-      z-index: 3; opacity: 0.78;
-      filter: brightness(0.35) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.2));
-    }
-    .carousel-item:not(.pos-0):hover {
-      filter: brightness(0.75) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28));
-    }
+    .carousel-item.pos-0 { transform: translateX(0) translateY(0) scale(1); z-index: 10; opacity: 1; filter: brightness(1) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.34)); }
+    .carousel-item.pos-1 { transform: translateX(var(--spread)) translateY(-16px) scale(0.78); z-index: 6; opacity: 0.96; filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25)); }
+    .carousel-item.pos-3 { transform: translateX(calc(var(--spread) * -1)) translateY(-16px) scale(0.78); z-index: 6; opacity: 0.96; filter: brightness(0.52) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25)); }
+    .carousel-item.pos-2 { transform: translateX(0) translateY(-34px) scale(0.62); z-index: 3; opacity: 0.78; filter: brightness(0.35) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.2)); }
+    .carousel-item:not(.pos-0):hover { filter: brightness(0.75) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28)); }
 
-    .carousel-controls {
-      display: flex; align-items: center; gap: 14px; margin-top: 8px;
-      background: rgba(20, 20, 22, 0.18); backdrop-filter: blur(8px);
-      padding: 6px 8px; border-radius: var(--radius-pill);
-    }
-    .arrow-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: none; background: #141416; color: #fff;
-      font-size: 1.1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
+    .carousel-controls { display: flex; align-items: center; gap: 14px; margin-top: 8px; background: rgba(20, 20, 22, 0.18); backdrop-filter: blur(8px); padding: 6px 8px; border-radius: var(--radius-pill); }
+    .arrow-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #141416; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background-color 0.2s ease; }
     .arrow-btn:hover { background: #FFE600; color: #141416; transform: scale(1.08); }
     .carousel-model-label { color: #FFF8F2; font-weight: 800; font-size: 0.86rem; min-width: 145px; text-align: center; }
     .carousel-dots { display: flex; gap: 6px; margin-top: 10px; }
     .c-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(20, 20, 22, 0.28); border: none; cursor: pointer; transition: width 0.3s var(--ease-fluid), background-color 0.3s ease; }
     .c-dot.active { width: 24px; background: #141416; }
-
     .upload-helper { margin-top: 10px; font-size: 0.74rem; color: rgba(20,20,22,0.72); }
     .upload-helper label { cursor: pointer; text-decoration: underline; font-weight: 800; color: #141416; }
 
@@ -303,7 +279,6 @@
     ========================================= */
     .section-block { padding: 86px 0; position: relative; overflow: hidden; }
     .bg-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
     .sec-head.centered { flex-direction: column; align-items: center; text-align: center; }
     .sec-kicker { display: inline-block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; padding: 7px 15px; border-radius: var(--radius-pill); margin-bottom: 12px; }
@@ -484,9 +459,14 @@
     .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease-fluid); }
     .faq-a-inner { padding: 0 24px 20px; color: var(--ink-muted); line-height: 1.55; font-size: 0.94rem; }
 
-    footer { background: linear-gradient(180deg, #FAF6F2 0%, #EFE2D6 100%); padding: 60px 0 36px; text-align: center; position: relative; }
-    .footer-wordmark { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(4rem, 15vw, 10rem); line-height: 0.85; letter-spacing: -0.05em; opacity: 0.12; margin-bottom: 16px; }
-    .footer-meta { font-size: 0.86rem; color: var(--ink-muted); }
+    /* FOOTER AVEC GRAND LOGO SCILLON TITAN ONE */
+    footer { background: linear-gradient(180deg, #FAF6F2 0%, #EFE2D6 100%); padding: 68px 0 42px; text-align: center; position: relative; }
+    .footer-brand { display: flex; justify-content: center; margin-bottom: 22px; }
+    .footer-brand .scillon-text { font-size: clamp(3.6rem, 10.5vw, 7.2rem); }
+    .footer-pill {
+      display: inline-block; background: rgba(20,20,22,0.07); padding: 8px 18px;
+      border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.04em;
+    }
 
     /* PANIER */
     .cart-overlay { position: fixed; inset: 0; background: rgba(20, 20, 22, 0.45); backdrop-filter: blur(4px); z-index: 900; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
@@ -509,7 +489,7 @@
 </head>
 <body class="is-loading">
 
-  <!-- PRELOADER AVEC RIDEAU LIQUIDE QUI SE VIDE -->
+  <!-- PRELOADER AVEC LOGO SCILLON + RIDEAU LIQUIDE -->
   <div class="preloader" id="preloader">
     <div class="drain-curtain" id="drainCurtain">
       <div class="drain-wave-wrap">
@@ -524,6 +504,22 @@
     </div>
 
     <div class="preloader-inner" id="preloaderInner">
+      <span class="scillon-mark is-light">
+        <span class="scillon-text">
+          Sc<span class="scillon-i-wrap"><span class="scillon-i-stem"></span>
+            <svg class="scillon-drop" viewBox="0 0 28 30" fill="none">
+              <defs>
+                <linearGradient id="dropGradPre" x1="0.3" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stop-color="#FF964F"/><stop offset="100%" stop-color="#FF4800"/>
+                </linearGradient>
+              </defs>
+              <path d="M14 2C14 2 23 13 23 19C23 23.97 18.97 28 14 28C9.03 28 5 23.97 5 19C5 13 14 2 14 2Z" fill="url(#dropGradPre)"/>
+              <path d="M9.4 17.5C8.6 20.5 9.8 23.4 12.6 24.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+            </svg>
+          </span>llon
+        </span>
+      </span>
+
       <div class="loader-bottle-wrap" id="loaderBottleWrap">
         <svg class="loader-svg" viewBox="0 0 220 460" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -568,12 +564,12 @@
   <!-- BANDEAU NOIR TOUT EN HAUT DE LA PAGE -->
   <div class="top-marquee">
     <div class="marquee-track">
-      <div class="marquee-item">24H FRAÎCHEUR GLACÉE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">SCILLON • 24H FRAÎCHEUR GLACÉE <span class="marquee-dot"></span></div>
       <div class="marquee-item">GRIP ONDULÉ ANTI-CHOC <span class="marquee-dot"></span></div>
       <div class="marquee-item">OUVERTURE ONE-CLICK <span class="marquee-dot"></span></div>
       <div class="marquee-item">23,90 € TTC <span class="marquee-dot"></span></div>
       <div class="marquee-item">LIVRAISON OFFERTE DÈS 40 € <span class="marquee-dot"></span></div>
-      <div class="marquee-item">24H FRAÎCHEUR GLACÉE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">SCILLON • 24H FRAÎCHEUR GLACÉE <span class="marquee-dot"></span></div>
       <div class="marquee-item">GRIP ONDULÉ ANTI-CHOC <span class="marquee-dot"></span></div>
       <div class="marquee-item">OUVERTURE ONE-CLICK <span class="marquee-dot"></span></div>
       <div class="marquee-item">23,90 € TTC <span class="marquee-dot"></span></div>
@@ -584,7 +580,23 @@
   <!-- NAVBAR EN DESSOUS DU BANDEAU NOIR -->
   <div class="nav-wrap">
     <nav class="navbar">
-      <a href="#" class="logo">SIPO<span class="logo-dot"></span></a>
+      <a href="#" class="logo" aria-label="Scillon Accueil">
+        <span class="scillon-mark">
+          <span class="scillon-text">
+            Sc<span class="scillon-i-wrap"><span class="scillon-i-stem"></span>
+              <svg class="scillon-drop" viewBox="0 0 28 30" fill="none">
+                <defs>
+                  <linearGradient id="dropGradNav" x1="0.3" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#FF964F"/><stop offset="100%" stop-color="#FF4800"/>
+                  </linearGradient>
+                </defs>
+                <path d="M14 2C14 2 23 13 23 19C23 23.97 18.97 28 14 28C9.03 28 5 23.97 5 19C5 13 14 2 14 2Z" fill="url(#dropGradNav)"/>
+                <path d="M9.4 17.5C8.6 20.5 9.8 23.4 12.6 24.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+              </svg>
+            </span>llon
+          </span>
+        </span>
+      </a>
       <ul class="nav-links">
         <li><a href="#quotidien">En situation</a></li>
         <li><a href="#anatomie">Conception</a></li>
@@ -598,13 +610,13 @@
     </nav>
   </div>
 
-  <!-- BLOC 1 : HERO ORANGE VIF STATIQUE + CARROUSEL 3D DÉTOURÉ -->
+  <!-- BLOC 1 : HERO ORANGE VIF STATIQUE (STYLE HOLY) + CARROUSEL 3D DÉTOURÉ -->
   <section class="hero-block" id="produit">
     <div class="container-wide">
       <div class="hero-grid">
         <div class="hero-left">
           <div class="pill-tag hero-reveal" data-anim="up" style="--d:0ms;">
-            <span class="pulse"></span> Collection Urbaine • 600 ml
+            <span class="pulse"></span> Scillon Urbaine • 600 ml
           </div>
 
           <h1 class="hero-title hero-reveal" data-anim="up" style="--d:60ms;">
@@ -630,20 +642,19 @@
           </div>
         </div>
 
-        <!-- Carrousel 3D : 4 coloris fidèles sur votre bouteille détourée (Vue de face) -->
         <div class="hero-carousel-wrap">
           <div class="carousel-stage" id="carouselStage">
             <div class="carousel-item pos-0" data-idx="0">
-              <img class="model-img model-color-0" src="input_file_0.jpeg.webp" alt="Modèle Vanille & Basalte">
+              <img class="model-img model-color-0" src="input_file_0.jpeg.webp" alt="Scillon Vanille & Basalte">
             </div>
             <div class="carousel-item pos-1" data-idx="1">
-              <img class="model-img model-color-1" src="input_file_0.jpeg.webp" alt="Modèle Menthe Glaciale">
+              <img class="model-img model-color-1" src="input_file_0.jpeg.webp" alt="Scillon Menthe Glaciale">
             </div>
             <div class="carousel-item pos-2" data-idx="2">
-              <img class="model-img model-color-2" src="input_file_0.jpeg.webp" alt="Modèle Pêche Soda">
+              <img class="model-img model-color-2" src="input_file_0.jpeg.webp" alt="Scillon Pêche Soda">
             </div>
             <div class="carousel-item pos-3" data-idx="3">
-              <img class="model-img model-color-3" src="input_file_0.jpeg.webp" alt="Modèle Lilas Chill">
+              <img class="model-img model-color-3" src="input_file_0.jpeg.webp" alt="Scillon Lilas Chill">
             </div>
           </div>
 
@@ -691,7 +702,6 @@
         <p class="sec-sub reveal" data-anim="up" style="--d:120ms;">Choisissez votre coloris ci-dessous et passez au bureau, au sport ou en week-end.</p>
       </div>
 
-      <!-- BARRE D'ACHAT FLUIDE -->
       <div class="shop-dock reveal" data-anim="up" style="--d:140ms;">
         <div class="flavor-picker">
           <div class="flavor-label">Coloris sélectionné : <strong id="flavorName">Vanille & Basalte</strong></div>
@@ -720,13 +730,12 @@
         </div>
       </div>
 
-      <!-- 3 CARTES LIFESTYLE AVEC BOUTEILLES DÉTOURÉES & RECOLORÉES FIDÈLEMENT -->
       <div class="photo-grid">
         <article class="photo-card reveal" data-anim="up" style="--d:0ms;">
           <div class="photo-frame scene-office">
             <span class="photo-tag">☕️ 08:30 • Bureau & Café</span>
             <div class="sun-blinds"></div><div class="photo-arch"></div><div class="photo-desk"></div><div class="photo-shadow"></div>
-            <img class="cutout-scene-img scene-bottle-0" src="input_file_0.jpeg.webp" alt="Bureau Vanille">
+            <img class="cutout-scene-img scene-bottle-0" src="input_file_0.jpeg.webp" alt="Scillon Bureau Vanille">
           </div>
           <div class="photo-caption"><h3>Café brûlant jusqu'à midi</h3><p>Posez-la près de votre ordinateur sans aucune condensation.</p></div>
         </article>
@@ -735,7 +744,7 @@
           <div class="photo-frame scene-sport">
             <span class="photo-tag">⚡ 18:15 • Sport & Studio</span>
             <div class="photo-arch"></div><div class="photo-desk"></div><div class="photo-shadow"></div>
-            <img class="cutout-scene-img scene-bottle-1" src="input_file_0.jpeg.webp" alt="Sport Menthe">
+            <img class="cutout-scene-img scene-bottle-1" src="input_file_0.jpeg.webp" alt="Scillon Sport Menthe">
           </div>
           <div class="photo-caption"><h3>Prise en main immédiate</h3><p>Ouverture à une main et grip strié anti-glisse pendant l'effort.</p></div>
         </article>
@@ -744,7 +753,7 @@
           <div class="photo-frame scene-city">
             <span class="photo-tag">🚆 Week-end • City Trip</span>
             <div class="photo-arch"></div><div class="photo-desk"></div><div class="photo-shadow"></div>
-            <img class="cutout-scene-img scene-bottle-2" src="input_file_0.jpeg.webp" alt="City Lilas">
+            <img class="cutout-scene-img scene-bottle-2" src="input_file_0.jpeg.webp" alt="Scillon City Lilas">
           </div>
           <div class="photo-caption"><h3>Toujours prête à partir</h3><p>Anse arquée pratique et base compatible porte-gobelet de voiture.</p></div>
         </article>
@@ -763,7 +772,7 @@
       </div>
       <div class="anatomy-grid">
         <div class="anatomy-photo-box reveal" id="anatomyBox" data-anim="left" style="--d:100ms;">
-          <img class="anatomy-cutout-img" id="anatomyCutoutImg" src="input_file_0.jpeg.webp" alt="Détails bouteille">
+          <img class="anatomy-cutout-img" id="anatomyCutoutImg" src="input_file_0.jpeg.webp" alt="Détails bouteille Scillon">
           <button class="hotspot hs-1 active reveal" data-spec="0" data-anim="pop" style="--d:380ms;">1</button>
           <button class="hotspot hs-2 reveal" data-spec="1" data-anim="pop" style="--d:500ms;">2</button>
           <button class="hotspot hs-3 reveal" data-spec="2" data-anim="pop" style="--d:620ms;">3</button>
@@ -825,9 +834,9 @@
         <p class="sec-sub reveal" data-anim="up" style="color:rgba(255,255,255,0.72); --d:160ms;">Livraison offerte automatiquement dès 40 € d'achat.</p>
       </div>
       <div class="packs-grid">
-        <div class="pack-card reveal" data-anim="up" style="--d:0ms;"><div><h3>Pack Solo</h3><p class="pack-desc">1 bouteille 600 ml dans le coloris de votre choix.</p></div><div><div class="pack-price-row"><strong>23,90 €</strong></div><button class="btn-pack" onclick="addPack('Pack Solo', 23.90)">Ajouter (23,90 €)</button></div></div>
-        <div class="pack-card featured reveal" data-anim="up" style="--d:120ms;"><div><span class="pack-top-badge">Le plus populaire • Port offert</span><h3>Pack Duo</h3><p class="pack-desc">2 bouteilles (bureau + sport ou couple). Économisez 4,90 €.</p></div><div><div class="pack-price-row"><strong>42,90 €</strong><s>47,80 €</s></div><button class="btn-pack" onclick="addPack('Pack Duo (2x)', 42.90)">Choisir le Duo →</button></div></div>
-        <div class="pack-card reveal" data-anim="up" style="--d:240ms;"><div><h3>Pack Trio</h3><p class="pack-desc">3 bouteilles pour équiper la famille ou mixer les couleurs.</p></div><div><div class="pack-price-row"><strong>61,90 €</strong><s>71,70 €</s></div><button class="btn-pack" onclick="addPack('Pack Trio (3x)', 61.90)">Ajouter (61,90 €)</button></div></div>
+        <div class="pack-card reveal" data-anim="up" style="--d:0ms;"><div><h3>Pack Solo</h3><p class="pack-desc">1 bouteille Scillon 600 ml dans le coloris de votre choix.</p></div><div><div class="pack-price-row"><strong>23,90 €</strong></div><button class="btn-pack" onclick="addPack('Scillon Solo', 23.90)">Ajouter (23,90 €)</button></div></div>
+        <div class="pack-card featured reveal" data-anim="up" style="--d:120ms;"><div><span class="pack-top-badge">Le plus populaire • Port offert</span><h3>Pack Duo</h3><p class="pack-desc">2 bouteilles Scillon (bureau + sport ou couple). Économisez 4,90 €.</p></div><div><div class="pack-price-row"><strong>42,90 €</strong><s>47,80 €</s></div><button class="btn-pack" onclick="addPack('Scillon Duo (2x)', 42.90)">Choisir le Duo →</button></div></div>
+        <div class="pack-card reveal" data-anim="up" style="--d:240ms;"><div><h3>Pack Trio</h3><p class="pack-desc">3 bouteilles Scillon pour équiper la famille ou mixer les couleurs.</p></div><div><div class="pack-price-row"><strong>61,90 €</strong><s>71,70 €</s></div><button class="btn-pack" onclick="addPack('Scillon Trio (3x)', 61.90)">Ajouter (61,90 €)</button></div></div>
       </div>
     </div>
   </section>
@@ -852,15 +861,36 @@
     </div>
   </section>
 
-  <footer><div class="container"><div class="footer-wordmark reveal" data-anim="up">SIPO.</div><p class="footer-meta">Maquette e-commerce • Positionnement 22,90 € – 24,90 € TTC</p></div></footer>
+  <footer>
+    <div class="container">
+      <div class="footer-brand reveal" data-anim="up">
+        <span class="scillon-mark">
+          <span class="scillon-text">
+            Sc<span class="scillon-i-wrap"><span class="scillon-i-stem"></span>
+              <svg class="scillon-drop" viewBox="0 0 28 30" fill="none">
+                <defs>
+                  <linearGradient id="dropGradFoot" x1="0.3" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#FF964F"/><stop offset="100%" stop-color="#FF4800"/>
+                  </linearGradient>
+                </defs>
+                <path d="M14 2C14 2 23 13 23 19C23 23.97 18.97 28 14 28C9.03 28 5 23.97 5 19C5 13 14 2 14 2Z" fill="url(#dropGradFoot)"/>
+                <path d="M9.4 17.5C8.6 20.5 9.8 23.4 12.6 24.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+              </svg>
+            </span>llon
+          </span>
+        </span>
+      </div>
+      <span class="footer-pill">© 2026 Scillon • Design urbain & isolation 24h/12h • 22,90 € – 24,90 € TTC</span>
+    </div>
+  </footer>
 
   <!-- PANIER -->
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-head"><h3>Votre Panier</h3><button class="close-btn" id="closeCartBtn">✕</button></div>
+    <div class="cart-head"><h3>Votre Panier Scillon</h3><button class="close-btn" id="closeCartBtn">✕</button></div>
     <div class="shipping-bar-wrap"><div id="shippingMsg">Plus que <strong>40,00 €</strong> pour la livraison offerte !</div><div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div></div>
     <div class="cart-items" id="cartItems"><p style="text-align:center; color:var(--ink-muted); margin-top:40px;">Votre panier est vide.</p></div>
-    <div class="cart-foot"><div class="cart-total"><span>Total TTC</span><span id="cartTotal">0,00 €</span></div><button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Tunnel de paiement simulé !')">Commander maintenant →</button></div>
+    <div class="cart-foot"><div class="cart-total"><span>Total TTC</span><span id="cartTotal">0,00 €</span></div><button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Tunnel de paiement Scillon simulé !')">Commander maintenant →</button></div>
   </aside>
 
   <script>
@@ -877,7 +907,6 @@
     }
 
     // 1. DÉTOURAGE + RECOLORATION FIDÈLE SUR CANVAS
-    // Couleurs cibles pour le corps crème (laisse le grip anthracite #4A4A4A et les touches corail #EE6C52 intacts !)
     const colorTargets = [
       null,               // 0: Vanille & Basalte (photo d'origine)
       [176, 232, 206],    // 1: Menthe Glaciale
@@ -885,8 +914,8 @@
       [216, 200, 250]     // 3: Lilas Chill
     ];
 
-    let angleCutouts = null;    // [face, 3/4, côté, dos] en Vanille d'origine
-    let coloredFaces = null;    // [Vanille, Menthe, Pêche, Lilas] en Vue de face (pour le carrousel + Anatomie)
+    let angleCutouts = null;
+    let coloredFaces = null;
 
     function extractOneAngleCutout(img, xRange) {
       const w = img.naturalWidth, h = img.naturalHeight;
@@ -904,7 +933,6 @@
       const imgData = ctx.getImageData(0, 0, sw, sh);
       const data = imgData.data;
 
-      // Couleur de fond par ligne
       const bgRow = new Float32Array(sh * 3);
       for (let y = 0; y < sh; y++) {
         let r = 0, g = 0, b = 0, c = 0;
@@ -921,7 +949,6 @@
         bgRow[y * 3 + 2] = b / c;
       }
 
-      // BFS Flood-Fill
       const isBg = new Uint8Array(sw * sh);
       const visited = new Uint8Array(sw * sh);
       const queue = new Int32Array(sw * sh);
@@ -946,7 +973,6 @@
       for (let x = 0; x < sw; x++) { tryPush(x, 0, 130); tryPush(x, sh - 1, 130); }
       for (let y = 0; y < sh; y++) { tryPush(0, y, 130); tryPush(sw - 1, y, 130); }
 
-      // Graines dans l'ouverture de l'anse
       for (let hxPct = 0.42; hxPct <= 0.58; hxPct += 0.08) {
         const hx = Math.floor(sw * hxPct);
         for (let hyPct = 0.08; hyPct <= 0.13; hyPct += 0.01) {
@@ -964,7 +990,6 @@
         tryPush(x, y - 1, 125);
       }
 
-      // Suppression fond + lissage doux 2px (anti-halo)
       for (let y = 0; y < sh; y++) {
         for (let x = 0; x < sw; x++) {
           const p = y * sw + x;
@@ -984,7 +1009,6 @@
       return canvas;
     }
 
-    // Recolore UNIQUEMENT le corps crème d'un canvas déjà détouré
     function recolorCutoutCanvas(srcCanvas, targetRGB) {
       if (!targetRGB) return srcCanvas.toDataURL('image/png');
       const sw = srcCanvas.width, sh = srcCanvas.height;
@@ -997,17 +1021,14 @@
       const imgData = ctx.getImageData(0, 0, sw, sh);
       const data = imgData.data;
       const [tr, tg, tb] = targetRGB;
-      const refLum = 0.892; // Luminance moyenne du crème #F3E1D3
+      const refLum = 0.892;
 
       for (let i = 0; i < data.length; i += 4) {
         if (data[i + 3] === 0) continue;
         const r = data[i], g = data[i + 1], b = data[i + 2];
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-        // Protège le détail corail (forte différence Rouge - Bleu)
         if (r - b > 38 && r > 140) continue;
-
-        // Transition douce entre le grip sombre (lum < 0.50) et le corps crème (lum > 0.62)
         if (lum <= 0.50) continue;
         const mix = lum >= 0.62 ? 1 : (lum - 0.50) / 0.12;
         const ratio = lum / refLum;
@@ -1030,25 +1051,21 @@
       loaderImg.onload = () => {
         try {
           const xRanges = [
-            [0.04, 0.255],   // 0: Vue de face
-            [0.28, 0.495],   // 1: Vue de 3/4
-            [0.515, 0.725],  // 2: Vue de côté
-            [0.745, 0.96]    // 3: Vue de dos
+            [0.04, 0.255],
+            [0.28, 0.495],
+            [0.515, 0.725],
+            [0.745, 0.96]
           ];
           angleCutouts = xRanges.map(r => extractOneAngleCutout(loaderImg, r));
-
-          // 4 coloris fidèles en Vue de face pour le carrousel Hero & l'Anatomie
           coloredFaces = colorTargets.map(rgb => recolorCutoutCanvas(angleCutouts[0], rgb));
           for (let c = 0; c < 4; c++) {
             document.querySelectorAll(`.model-color-${c}`).forEach(el => { el.src = coloredFaces[c]; });
           }
 
-          // Mises en scène section 2 : Bureau (3/4 Vanille), Sport (Face Menthe), City (Côté Lilas)
           document.querySelectorAll('.scene-bottle-0').forEach(el => { el.src = recolorCutoutCanvas(angleCutouts[1], colorTargets[0]); });
           document.querySelectorAll('.scene-bottle-1').forEach(el => { el.src = recolorCutoutCanvas(angleCutouts[0], colorTargets[1]); });
           document.querySelectorAll('.scene-bottle-2').forEach(el => { el.src = recolorCutoutCanvas(angleCutouts[2], colorTargets[3]); });
 
-          // Anatomie section 3 : synchro avec la couleur active (par défaut Vanille en 3/4 ou Face)
           document.getElementById('anatomyCutoutImg').src = coloredFaces[activeCarousel] || coloredFaces[0];
         } catch (err) {
           document.querySelectorAll('.model-img, .cutout-scene-img, .anatomy-cutout-img').forEach(el => { el.src = srcUrl; });
@@ -1228,7 +1245,7 @@
     }, 4800);
     document.getElementById('replayIntroBtn').addEventListener('click', playIntroLoader);
 
-    // 5. COLORIS DANS LA 2ÈME SECTION (SYNCHRO CARROUSEL + ANATOMIE + PANIER)
+    // 5. COLORIS DANS LA 2ÈME SECTION
     let activeFlavor = "Vanille & Basalte";
     document.querySelectorAll('.swatch-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1281,7 +1298,7 @@
         ? `<p style="text-align:center; color:var(--ink-muted); margin-top:40px;">Votre panier est vide.</p>`
         : cart.map((item, idx) => `<div class="cart-item"><div><div style="font-weight:700; font-size:0.94rem;">${item.label}</div><div style="font-size:0.82rem; color:var(--ink-muted);">${item.price.toFixed(2).replace('.', ',')} €</div></div><div class="qty-ctrl"><button onclick="updateQty(${idx}, -1)">−</button><span>${item.qty}</span><button onclick="updateQty(${idx}, 1)">+</button></div></div>`).join('');
     }
-    document.getElementById('heroAddBtn').addEventListener('click', () => addToCart(`Bouteille Solo (${activeFlavor})`, 23.90));
+    document.getElementById('heroAddBtn').addEventListener('click', () => addToCart(`Scillon Solo (${activeFlavor})`, 23.90));
 
     // 8. FAQ
     document.querySelectorAll('.faq-q').forEach(btn => {
