@@ -1,0 +1,31 @@
+# Scillon
+
+> Scillon (nom provisoire) est une marque française de bouteilles isothermes urbaines. Ce site est une démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté.
+
+## Produit
+- Bouteille isotherme Scillon 600 ml, double paroi envisagée, bouchon à loquet frontal, anse souple, grip silicone texturé.
+- 4 coloris : Vanille & Basalte, Menthe Glaciale, Pêche Soda, Lilas Chill.
+- Prix projet TTC : 23,90 € l'unité ; pack Duo 42,90 € (au lieu de 47,80 € à l'unité) ; pack Trio 61,90 € (au lieu de 71,70 €).
+- Matériaux, poids et performances isothermes en cours de validation : ne pas les présenter comme confirmés.
+
+## Livraison et droits
+- Livraison en France métropolitaine uniquement ; 3,90 € envisagés, offerte dès 40 €.
+- Rétractation : 14 jours après réception, sans motif, via « Renoncer au contrat ici ».
+- Garanties légales de conformité (2 ans) et des vices cachés.
+
+## Données personnelles
+- Aucun cookie, aucun traceur, aucun service tiers ; données minimales ; en démonstration, les formulaires n'envoient rien.
+
+## Pages
+- [Accueil et produit](https://ernouxe-del.github.io/boutique-isotherme/)
+- [Notre histoire](https://ernouxe-del.github.io/boutique-isotherme/#pourquoi-nous)
+- [FAQ](https://ernouxe-del.github.io/boutique-isotherme/#faq)
+- [Livraison](https://ernouxe-del.github.io/boutique-isotherme/#livraison)
+- [Retours & remboursements](https://ernouxe-del.github.io/boutique-isotherme/#retours)
+- [SAV & garanties](https://ernouxe-del.github.io/boutique-isotherme/#sav)
+- [Contact](https://ernouxe-del.github.io/boutique-isotherme/#contact)
+- [CGV](https://ernouxe-del.github.io/boutique-isotherme/#cgv)
+- [Conditions d'utilisation](https://ernouxe-del.github.io/boutique-isotherme/#cgu)
+- [Confidentialité](https://ernouxe-del.github.io/boutique-isotherme/#confidentialite)
+- [Cookies](https://ernouxe-del.github.io/boutique-isotherme/#cookies)
+- [Mentions légales](https://ernouxe-del.github.io/boutique-isotherme/#mentions)

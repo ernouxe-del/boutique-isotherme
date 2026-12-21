@@ -1,0 +1,6 @@
+# Scillon — moteurs de recherche et assistants IA bienvenus.
+# Note : robots.txt n'est lu qu'à la racine d'un domaine ; il deviendra effectif avec un domaine propre.
+User-agent: *
+Allow: /
+
+Sitemap: https://ernouxe-del.github.io/boutique-isotherme/sitemap.xml
