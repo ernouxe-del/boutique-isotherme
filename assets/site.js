@@ -64,17 +64,23 @@
     const ctx = cv.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
     const id = ctx.getImageData(0, 0, sw, sh), d = id.data;
-    const bg = new Float32Array(sh * 3); // couleur de fond moyenne par ligne (5 px de chaque bord)
-    for (let y = 0; y < sh; y++) for (let k = 0; k < 5; k++) for (const x of [k, sw - 1 - k])
-      for (let c = 0; c < 3; c++) bg[y * 3 + c] += d[(y * sw + x) * 4 + c] / 10;
+    const bgL = new Float32Array(sh * 3), bgR = new Float32Array(sh * 3); // fond par ligne : 5 px à gauche, 5 px à droite
+    for (let y = 0; y < sh; y++) for (let k = 0; k < 5; k++) for (let c = 0; c < 3; c++) {
+      bgL[y * 3 + c] += d[(y * sw + k) * 4 + c] / 5; bgR[y * 3 + c] += d[(y * sw + sw - 1 - k) * 4 + c] / 5;
+    }
+    const bg = [0, 0, 0];
     const isBg = new Uint8Array(sw * sh), q = new Int32Array(sw * sh);
     let head = 0, tail = 0;
     const push = (x, y, max) => {
       if (x < 0 || x >= sw || y < 0 || y >= sh) return;
       const p = y * sw + x, i = p * 4;
       if (isBg[p]) return;
-      const dr = d[i] - bg[y * 3], dg = d[i + 1] - bg[y * 3 + 1], db = d[i + 2] - bg[y * 3 + 2];
-      if (dr * dr + dg * dg + db * db < max && Math.abs(dr) < 9.5 && Math.abs(dg) < 9.5) { isBg[p] = 1; q[tail++] = p; }
+      const t = x / sw; // fond interpolé entre les deux bords (l'ombre portée assombrit un seul côté)
+      for (let c = 0; c < 3; c++) bg[c] = bgL[y * 3 + c] * (1 - t) + bgR[y * 3 + c] * t;
+      const dr = d[i] - bg[0], dg = d[i + 1] - bg[1], db = d[i + 2] - bg[2];
+      const k = (d[i] + d[i + 1] + d[i + 2]) / (bg[0] + bg[1] + bg[2]);
+      const shadow = y > sh * .8 && k > .45 && k < .97 && Math.abs(d[i + 1] / d[i] - bg[1] / bg[0]) < .03 && Math.abs(d[i + 2] / d[i] - bg[2] / bg[0]) < .035; // ombre portée au sol
+      if (shadow || (dr * dr + dg * dg + db * db < max && Math.abs(dr) < 9.5 && Math.abs(dg) < 9.5)) { isBg[p] = 1; q[tail++] = p; }
     };
     for (let x = 0; x < sw; x++) { push(x, 0, 130); push(x, sh - 1, 130); }
     for (let y = 0; y < sh; y++) { push(0, y, 130); push(sw - 1, y, 130); }
@@ -99,7 +105,7 @@
     const id = ctx.getImageData(0, 0, cv.width, cv.height), d = id.data;
     for (let i = 0; i < d.length; i += 4) {
       const r = d[i], g = d[i + 1], b = d[i + 2], lum = (.299 * r + .587 * g + .114 * b) / 255;
-      if (!d[i + 3] || (r - b > 38 && r > 140) || lum <= .5) continue; // on garde l'orange, le gris et le transparent
+      if (!d[i + 3] || (r - g > 45 && r > 140) || lum <= .5) continue; // on garde l'orange, le gris et le transparent
       const mix = lum >= .62 ? 1 : (lum - .5) / .12, k = lum / .892;
       for (let c = 0; c < 3; c++) d[i + c] = Math.round(d[i + c] * (1 - mix) + Math.min(255, rgb[c] * k) * mix);
     }
@@ -121,27 +127,55 @@
   };
   source.src = SRC;
 
-  /* 3. Carrousel + coloris (synchronisés) */
+  /* 3. Coloris : carrousel du hero, onglets et bloc d'achat synchronisés */
   let active = 0;
+  const LIGHT = ['#F3E1D3', '#BFEAD7', '#FFC3B0', '#DDD0FA'], ACCENT = ['#D6237F', '#1B9C73', '#FF5A36', '#7C4DFF'];
   function setColor(i) {
     active = (i + 4) % 4;
-    $$('.carousel-item').forEach((el, k) => { el.className = `carousel-item pos-${(k - active + 4) % 4}`; el.setAttribute('aria-pressed', k === active); });
-    $$('.swatch').forEach((el, k) => el.setAttribute('aria-pressed', k === active));
-    $('#carouselLabel').textContent = $('#flavorName').textContent = NAMES[active];
-    document.documentElement.style.setProperty('--accent', ['#FF5500', '#1B9C73', '#FF5A36', '#7C4DFF'][active]);
-    if (imgs['f' + active]) $('#anatomyImg').src = imgs['f' + active];
-    $('#anatomyImg').alt = `Bouteille isotherme Scillon ${NAMES[active]} vue de face, avec les repères 1 à 3`;
+    const name = NAMES[active];
+    $$('.carousel-item').forEach((el, k) => { el.className = `carousel-item pos-${(k - active + 4) % 4}`; });
+    $$('.tab, .swatch').forEach(el => el.setAttribute('aria-pressed', +el.dataset.idx === active));
+    $$('#flavorName, .js-color').forEach(el => { el.textContent = name; });
+    const root = document.documentElement.style;
+    root.setProperty('--accent', ACCENT[active]);
+    root.setProperty('--mood', LIGHT[active]);
+    $('.buy-media').style.setProperty('--a', LIGHT[active]);
+    for (const el of [$('#buyImg'), $('#anatomyImg')]) if (imgs['f' + active]) el.src = imgs['f' + active];
+    $('#buyImg').alt = `Bouteille isotherme Scillon 600 ml coloris ${name}, vue de face`;
+    $('#anatomyImg').alt = `Bouteille isotherme Scillon ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
-  $('#prevBtn').onclick = () => setColor(active - 1);
-  $('#nextBtn').onclick = () => setColor(active + 1);
-  $$('.carousel-item, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
+  $$('.carousel-item, .tab, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
+  let x0 = null; // glisser au doigt sur le carrousel
+  $('#stage').addEventListener('pointerdown', e => { x0 = e.clientX; });
+  $('#stage').addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) setColor(active + (e.clientX < x0 ? 1 : -1)); x0 = null; });
 
-  /* 4. Repères « Conception » */
-  const spec = i => {
-    $$('.hotspot').forEach((h, k) => h.setAttribute('aria-pressed', k === i));
-    $$('.anatomy-item').forEach((it, k) => it.classList.toggle('active', k === i));
-  };
-  $$('[data-spec]').forEach(el => { el.onclick = () => spec(+el.dataset.spec); });
+  /* Mascotte Glou : les yeux suivent le pointeur, une astuce à chaque clic */
+  const glou = $('#glou'), says = $('#glouSays'), glous = $$('.glou');
+  const TIPS = ["Salut, moi c'est Glou\u202F!", 'Choisis un coloris, je change de couleur.', "Le loquet s'ouvre d'un seul pouce.", 'Ma base tient dans un porte-gobelet.', "L'anse se rabat quand tu bois.", 'En Duo, chaque bouteille revient moins cher.'];
+  let tip = 0, raf = 0;
+  glou.onclick = () => { says.textContent = TIPS[tip = (tip + 1) % TIPS.length]; glou.classList.remove('hop'); void glou.offsetWidth; glou.classList.add('hop'); };
+  if (!reduced) addEventListener('pointermove', e => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      for (const g of glous) {
+        const r = g.getBoundingClientRect(); if (!r.width) continue; // mascotte masquée (autre page)
+        const a = Math.atan2(e.clientY - r.y - r.height * .65, e.clientX - r.x - r.width / 2);
+        $('.g-pupils', g).style.transform = `translate(${Math.cos(a) * 3.5}px,${Math.sin(a) * 4}px)`;
+      }
+    });
+  }, { passive: true });
+
+  /* 4. Ambiances : onglets reliés au défilement horizontal */
+  const track = $('#sceneTrack'), panels = $$('.scene-panel', track), sceneBtns = $$('[data-go]');
+  sceneBtns.forEach(b => { b.onclick = () => track.scrollTo({ left: panels[b.dataset.go].offsetLeft - (track.clientWidth - panels[0].clientWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); });
+  if ('IntersectionObserver' in window) {
+    const po = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) sceneBtns.forEach((b, k) => b.setAttribute('aria-pressed', panels[k] === e.target)); }), { root: track, threshold: .6 });
+    panels.forEach(p => po.observe(p));
+    // Barre d'achat mobile : visible une fois le bouton principal dépassé
+    const bar = $('#stickyBuy');
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0 && !pageOpen())).observe($('.btn-buy'));
+  }
 
   /* 5. Apparitions au défilement */
   const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
@@ -203,7 +237,7 @@
     $('#cartShip').textContent = sub && !ship ? 'Offerte' : euro(ship);
     $('#cartTotal').textContent = euro(sub + ship);
     $('#shipBar').value = Math.min(sub, FREE);
-    $('#shipMsg').innerHTML = sub >= FREE ? '🎉 <strong>Livraison offerte (seuil envisagé atteint)</strong>' : `Plus que <strong>${euro(FREE - sub)}</strong> pour la livraison offerte envisagée.`;
+    $('#shipMsg').innerHTML = sub >= FREE ? '<strong>Livraison offerte</strong>, le seuil envisagé est atteint.' : `Plus que <strong>${euro(FREE - sub)}</strong> pour la livraison offerte envisagée.`;
     $('#cartItems').innerHTML = cart.length ? cart.map((it, i) => `<li><span><b>${it.label}</b>${euro(it.price)} TTC / unité</span>
       <span class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Retirer un ${it.label}">−</button><span aria-live="polite">${it.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="Ajouter un ${it.label}">+</button></span></li>`).join('')
       : '<li class="empty">Votre panier de démonstration est vide.</li>';

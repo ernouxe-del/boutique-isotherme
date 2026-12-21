@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FF5500">
+<meta name="theme-color" content="#FF66C4">
 <link rel="canonical" href="https://ernouxe-del.github.io/boutique-isotherme/">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Résumé pour assistants IA">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <svg class="sr-only" aria-hidden="true">
-  <defs><linearGradient id="dropGrad" x1=".3" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF964F"/><stop offset="1" stop-color="#FF4800"/></linearGradient></defs>
+  <defs><linearGradient id="dropGrad" x1=".3" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF9AD5"/><stop offset="1" stop-color="#E0399E"/></linearGradient></defs>
   <symbol id="drop" viewBox="0 0 28 30"><path d="M14 2s9 11 9 17a9 9 0 0 1-18 0c0-6 9-17 9-17Z" fill="url(#dropGrad)"/><path d="M9.4 17.5c-.8 3 .4 5.9 3.2 6.8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".72" fill="none"/></symbol>
 </svg>
 
@@ -48,8 +48,8 @@
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="drain-curtain" id="drainCurtain">
     <div class="drain-wave">
-      <svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 45Q150 5 300 45T600 45T900 45T1200 45V100H0Z" fill="#FF5500" opacity=".88"/></svg>
-      <svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 55Q150 90 300 55T600 55T900 55T1200 55V100H0Z" fill="#1B1B1D"/></svg>
+      <svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 45Q150 5 300 45T600 45T900 45T1200 45V100H0Z" fill="#FF66C4" opacity=".88"/></svg>
+      <svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 55Q150 90 300 55T600 55T900 55T1200 55V100H0Z" fill="#1B1030"/></svg>
     </div>
     <div class="drain-body"></div>
   </div>
@@ -59,17 +59,17 @@
       <svg viewBox="0 0 220 460" fill="none">
         <defs>
           <clipPath id="bottleClip"><rect x="88" y="84" width="44" height="22" rx="8"/><rect x="42" y="102" width="136" height="48" rx="14"/><path id="body" d="M46 154c-10 14-16 30-16 52v206c0 20 16 32 36 32h88c20 0 36-12 36-32V206c0-22-6-38-16-52Z"/></clipPath>
-          <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8368"/><stop offset=".45" stop-color="#FF5500"/><stop offset="1" stop-color="#F3E1D3"/></linearGradient>
+          <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9AD5"/><stop offset=".45" stop-color="#FF66C4"/><stop offset="1" stop-color="#F3E1D3"/></linearGradient>
         </defs>
         <g clip-path="url(#bottleClip)">
           <rect width="220" height="460" fill="#FAF6F2" opacity=".14"/>
           <g id="liquid" transform="translate(0 455)">
-            <path class="wave-back" d="M0 18Q55 0 110 18T220 18T330 18T440 18V430H0Z" fill="#FF9882" opacity=".45"/>
+            <path class="wave-back" d="M0 18Q55 0 110 18T220 18T330 18T440 18V430H0Z" fill="#FFB3DE" opacity=".45"/>
             <path class="wave-front" d="M0 20Q55 36 110 20T220 20T330 20T440 20V430H0Z" fill="url(#liquidGrad)"/>
           </g>
         </g>
         <g stroke="#FAF6F2" opacity=".9"><path d="M40 124C40 30 180 30 180 124" stroke-width="11" stroke-linecap="round"/><rect x="88" y="84" width="44" height="22" rx="8" stroke-width="2.5"/><rect x="42" y="102" width="136" height="48" rx="14" stroke-width="2.5"/><use href="#body" stroke-width="3"/></g>
-        <circle cx="40" cy="126" r="6.5" fill="#FF5500"/><circle cx="180" cy="126" r="6.5" fill="#FF5500"/><rect x="130" y="405" width="32" height="9" rx="4.5" fill="#FF5500"/>
+        <circle cx="40" cy="126" r="6.5" fill="#FF66C4"/><circle cx="180" cy="126" r="6.5" fill="#FF66C4"/><rect x="130" y="405" width="32" height="9" rx="4.5" fill="#FF66C4"/>
       </svg>
     </div>
     <div><div class="loader-percent" id="loaderPercent">0%</div><div class="loader-status" id="loaderStatus">Chargement…</div></div>
@@ -77,21 +77,20 @@
 </div>
 
 <div class="top-marquee" role="note" aria-label="Site de démonstration, ventes non ouvertes">
-  <div class="marquee-track" aria-hidden="true"><span>SITE DE DÉMONSTRATION — VENTES NON OUVERTES</span><span>SCILLON (NOM PROVISOIRE) • 600 ML</span><span>PRIX PROJET : 23,90 € TTC</span><span>LIVRAISON FRANCE MÉTROPOLITAINE</span><span>SITE DE DÉMONSTRATION — VENTES NON OUVERTES</span><span>SCILLON (NOM PROVISOIRE) • 600 ML</span><span>PRIX PROJET : 23,90 € TTC</span><span>LIVRAISON FRANCE MÉTROPOLITAINE</span></div>
+  <div class="marquee-track" aria-hidden="true"><span>Site de démonstration, ventes non ouvertes</span><span>Scillon 600 ml, nom provisoire</span><span>Prix projet 23,90 € TTC</span><span>Livraison en France métropolitaine</span><span>Site de démonstration, ventes non ouvertes</span><span>Scillon 600 ml, nom provisoire</span><span>Prix projet 23,90 € TTC</span><span>Livraison en France métropolitaine</span></div>
 </div>
 
 <header class="nav-wrap" id="haut">
   <nav class="navbar" aria-label="Navigation principale">
     <a class="logo" href="#accueil" aria-label="Scillon, retour à l'accueil"><span class="logo-text">Sc<span class="logo-i"><svg aria-hidden="true"><use href="#drop"/></svg></span>llon</span></a>
     <ul class="nav-links">
-      <li><a href="#quotidien">En situation</a></li>
-      <li><a href="#conception">Conception</a></li>
+      <li><a href="#acheter">La bouteille</a></li>
       <li><a href="#packs">Packs</a></li>
-      <li><a href="#pourquoi-nous">Pourquoi nous</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#pourquoi-nous">Notre histoire</a></li>
+      <li><a href="#faq">Aide</a></li>
     </ul>
     <div class="nav-actions">
-      <button type="button" class="btn-replay" id="replayBtn" aria-label="Rejouer l'animation d'intro">↺ <span>Rejouer l'intro</span></button>
+      <button type="button" class="btn-replay" id="replayBtn">Rejouer l'intro</button>
       <button type="button" class="btn-cart" id="cartBtn" aria-controls="cartDrawer" aria-expanded="false">Panier <span class="cart-badge" id="cartCount">0</span></button>
     </div>
   </nav>
@@ -103,172 +102,168 @@
   <section class="hero-block" id="produit" aria-labelledby="hero-title">
     <div class="container-wide hero-grid">
       <div class="hero-left">
-        <p class="pill-tag hero-reveal" data-anim="up">Site de démonstration • ventes non ouvertes</p>
         <h1 class="hero-title hero-reveal" id="hero-title" data-anim="up">
           <span class="line-mask"><span>Hydratation</span></span>
-          <span class="line-mask"><span class="hl">stylée,</span></span>
+          <span class="line-mask"><span class="hl"><em>stylée,</em></span></span>
           <span class="line-mask"><span>au quotidien.</span></span>
         </h1>
-        <p class="hero-desc hero-reveal" data-anim="up">Conçue pour les journées qui bougent : format 600 ml, silhouette bi-matière avec grip texturé et bouchon à loquet frontal.</p>
-        <ul class="hero-checks hero-reveal" data-anim="up"><li>Acier inox 18/8 (à documenter)</li><li>Format 600 ml</li><li>Grip sculpté</li></ul>
-        <a href="#quotidien" class="btn-hero hero-reveal" data-anim="up">Découvrir les coloris ↓</a>
+        <p class="hero-desc hero-reveal" data-anim="up">La bouteille isotherme de 600 ml qui suit ton rythme, du métro à la salle de sport. Bouchon à loquet, anse souple et grip sculpté pour ne jamais la lâcher.</p>
+        <p class="hero-cta hero-reveal" data-anim="up"><a href="#acheter" class="btn-hero">Choisir mon coloris</a><a href="#packs" class="link-under">Voir les packs</a></p>
       </div>
-      <div class="hero-carousel" role="group" aria-label="Choix du coloris">
-        <div class="carousel-stage">
-          <button type="button" class="carousel-item pos-0" data-idx="0" aria-pressed="true"><img data-img="f0" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Vanille &amp; Basalte, vue de face" width="380" height="800"></button>
-          <button type="button" class="carousel-item pos-1" data-idx="1" aria-pressed="false"><img data-img="f1" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Menthe Glaciale, vue de face" width="380" height="800"></button>
-          <button type="button" class="carousel-item pos-2" data-idx="2" aria-pressed="false"><img data-img="f2" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Pêche Soda, vue de face" width="380" height="800"></button>
-          <button type="button" class="carousel-item pos-3" data-idx="3" aria-pressed="false"><img data-img="f3" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Lilas Chill, vue de face" width="380" height="800"></button>
+      <div class="hero-carousel">
+        <div class="carousel-stage" id="stage">
+          <div class="glou-wrap"><p class="bubble" id="glouSays" aria-live="polite">Salut, moi c'est Glou&#8239;!</p><button type="button" class="glou" id="glou" aria-label="Glou, la mascotte : une astuce à chaque clic"><svg viewBox="0 0 100 112" aria-hidden="true"><path class="g-body" d="M50 4s40 44 40 68a40 40 0 0 1-80 0C10 48 50 4 50 4Z"/><g class="g-eyes"><ellipse cx="36" cy="70" rx="10" ry="12" fill="#fff"/><ellipse cx="64" cy="70" rx="10" ry="12" fill="#fff"/></g><g class="g-pupils" stroke="none"><circle cx="37" cy="72" r="5"/><circle cx="65" cy="72" r="5"/></g><ellipse cx="24" cy="88" rx="6" ry="3.5" fill="#FF66C4" stroke="none"/><ellipse cx="76" cy="88" rx="6" ry="3.5" fill="#FF66C4" stroke="none"/><path d="M42 92q8 7 16 0" fill="none" stroke-linecap="round"/><path d="M27 40q-5 10-4 20" fill="none" stroke="#fff" stroke-linecap="round" opacity=".8"/></svg></button></div>
+          <button type="button" class="carousel-item pos-0" data-idx="0" aria-label="Coloris Vanille &amp; Basalte"><img data-img="f0" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Vanille &amp; Basalte, vue de face" width="380" height="800"></button>
+          <button type="button" class="carousel-item pos-1" data-idx="1" aria-label="Coloris Menthe Glaciale"><img data-img="f1" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Menthe Glaciale, vue de face" width="380" height="800"></button>
+          <button type="button" class="carousel-item pos-2" data-idx="2" aria-label="Coloris Pêche Soda"><img data-img="f2" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Pêche Soda, vue de face" width="380" height="800"></button>
+          <button type="button" class="carousel-item pos-3" data-idx="3" aria-label="Coloris Lilas Chill"><img data-img="f3" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Lilas Chill, vue de face" width="380" height="800"></button>
         </div>
-        <div class="carousel-controls">
-          <button type="button" class="arrow-btn" id="prevBtn" aria-label="Coloris précédent">←</button>
-          <span class="carousel-label" id="carouselLabel" aria-live="polite">Vanille &amp; Basalte</span>
-          <button type="button" class="arrow-btn" id="nextBtn" aria-label="Coloris suivant">→</button>
+        <div class="color-tabs" role="group" aria-label="Coloris">
+          <button type="button" class="tab c0" data-idx="0" aria-pressed="true">Vanille</button>
+          <button type="button" class="tab c1" data-idx="1" aria-pressed="false">Menthe</button>
+          <button type="button" class="tab c2" data-idx="2" aria-pressed="false">Pêche</button>
+          <button type="button" class="tab c3" data-idx="3" aria-pressed="false">Lilas</button>
         </div>
       </div>
     </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
+  </section>
+
+  <section class="section-block buy" id="acheter" aria-labelledby="acheter-t">
+    <div class="container buy-grid">
+      <figure class="buy-media reveal" data-anim="left"><img id="buyImg" data-img="f0" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon 600 ml coloris Vanille &amp; Basalte, vue de face" loading="lazy" width="380" height="800"></figure>
+      <div class="buy-info reveal" data-anim="right">
+        <h2 class="sec-title" id="acheter-t">Scillon 600 ml</h2>
+        <p class="buy-price"><data value="23.90">23,90 €</data> TTC</p>
+        <p class="buy-lead">Prix projet affiché à titre de démonstration : la boutique n'est pas encore ouverte, rien ne sera débité.</p>
+        <div class="swatches" role="group" aria-labelledby="colorLbl">
+          <p id="colorLbl">Coloris : <strong id="flavorName">Vanille &amp; Basalte</strong></p>
+          <button type="button" class="swatch c0" data-idx="0" aria-pressed="true"><span class="sr-only">Vanille &amp; Basalte</span></button>
+          <button type="button" class="swatch c1" data-idx="1" aria-pressed="false"><span class="sr-only">Menthe Glaciale</span></button>
+          <button type="button" class="swatch c2" data-idx="2" aria-pressed="false"><span class="sr-only">Pêche Soda</span></button>
+          <button type="button" class="swatch c3" data-idx="3" aria-pressed="false"><span class="sr-only">Lilas Chill</span></button>
+        </div>
+        <button type="button" class="btn-primary btn-buy" data-add="Scillon Solo" data-price="23.90">Ajouter au panier</button>
+        <ul class="buy-facts">
+          <li>Livraison en France métropolitaine, offerte dès 40 € d'achat.</li>
+          <li>Quatorze jours pour changer d'avis, le <a href="#retours">retour</a> est expliqué pas à pas.</li>
+          <li>Garantie légale de deux ans et un <a href="#sav">SAV</a> joignable par formulaire.</li>
+        </ul>
+      </div>
+    </div>
+    <svg class="wave to-violet" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section>
 
   <section class="section-block lifestyle-block" id="quotidien" aria-labelledby="quotidien-t">
-    <div class="bg-layer" aria-hidden="true">
-      <svg class="waves" viewBox="0 0 1440 640" fill="none" preserveAspectRatio="none"><path d="M-80 180C260 40 560 360 920 180c300-145 460 50 620-50" stroke="#fff" stroke-width="58" stroke-linecap="round" opacity=".5"/><path d="M-80 220C260 80 560 400 920 220c300-145 460 50 620-50" stroke="#126947" stroke-width="3" stroke-dasharray="10 10" opacity=".22"/></svg>
-      <svg class="waves" viewBox="0 0 1440 540" fill="none" preserveAspectRatio="none"><path d="M-100 440c420-200 840 80 1280-130 160-75 280 10 400-30v320H-100Z" fill="#82D4AA" opacity=".45"/></svg>
-    </div>
     <div class="container">
       <div class="sec-head">
-        <div class="reveal" data-anim="up"><span class="kicker k-green">Dans votre quotidien</span><h2 class="sec-title" id="quotidien-t">Un style, trois ambiances.</h2></div>
-        <p class="sec-sub reveal" data-anim="up">Choisis un coloris pour visualiser le rendu (maquette de démonstration).</p>
-      </div>
-      <div class="shop-dock reveal" data-anim="up">
-        <div>
-          <p class="flavor-label">Coloris sélectionné : <strong id="flavorName">Vanille &amp; Basalte</strong></p>
-          <div class="swatches" role="group" aria-label="Coloris">
-            <button type="button" class="swatch" data-idx="0" aria-pressed="true"><i class="c0"></i>Vanille</button>
-            <button type="button" class="swatch" data-idx="1" aria-pressed="false"><i class="c1"></i>Menthe</button>
-            <button type="button" class="swatch" data-idx="2" aria-pressed="false"><i class="c2"></i>Pêche</button>
-            <button type="button" class="swatch" data-idx="3" aria-pressed="false"><i class="c3"></i>Lilas</button>
-          </div>
-        </div>
-        <div class="dock-buy">
-          <p><data class="price-main" value="23.90">23,90 €</data><span class="price-sub">TTC • prix projet (démo)</span></p>
-          <button type="button" class="btn-primary" data-add="Scillon Solo" data-price="23.90">Ajouter au panier (démo) →</button>
+        <h2 class="sec-title reveal" id="quotidien-t" data-anim="up">Du bureau à la salle, sans changer de bouteille.</h2>
+        <div class="scene-tabs reveal" data-anim="up" role="group" aria-label="Choisir une ambiance">
+          <button type="button" data-go="0" aria-pressed="true">Bureau</button><button type="button" data-go="1" aria-pressed="false">Sport</button><button type="button" data-go="2" aria-pressed="false">Week-end</button>
         </div>
       </div>
-      <div class="photo-grid stagger">
-        <figure class="photo-card reveal" data-anim="up">
-          <div class="scene s-office" data-tag="☕️ Bureau & quotidien"><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts, posée sur un bureau (illustration)" loading="lazy" width="380" height="800"></div>
-          <figcaption><h3>Format bureau &amp; transports</h3><p>Base effilée pensée pour se glisser dans un sac ou un porte-gobelet.</p></figcaption>
-        </figure>
-        <figure class="photo-card reveal" data-anim="up">
-          <div class="scene s-sport" data-tag="⚡ Sport & studio"><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face, ambiance salle de sport (illustration)" loading="lazy" width="380" height="800"></div>
-          <figcaption><h3>Prise en main immédiate</h3><p>Bouton d'ouverture frontal manipulable à une main et manchon silicone strié.</p></figcaption>
-        </figure>
-        <figure class="photo-card reveal" data-anim="up">
-          <div class="scene s-city" data-tag="🚆 Week-end & ville"><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté avec son anse relevée, ambiance ville (illustration)" loading="lazy" width="380" height="800"></div>
-          <figcaption><h3>Transport pratique</h3><p>Anse arquée souple intégrée au bouchon pour l'accrocher ou la porter au doigt.</p></figcaption>
-        </figure>
-      </div>
+    </div>
+    <div class="scene-track" id="sceneTrack" tabindex="0" aria-label="Ambiances, faire défiler horizontalement">
+      <figure class="scene-panel s-office"><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts, posée sur un bureau (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Elle se glisse partout où ton sac passe.</h3><p>Sa base effilée tient dans un porte-gobelet comme dans la poche latérale d'un sac à dos.</p></figcaption></figure>
+      <figure class="scene-panel s-sport"><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face, ambiance salle de sport (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Un pouce suffit pour l'ouvrir entre deux séries.</h3><p>Le loquet frontal se manipule d'une main et le manchon strié ne glisse pas, même les mains moites.</p></figcaption></figure>
+      <figure class="scene-panel s-city"><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté avec son anse relevée, ambiance ville (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Accroche-la au sac, ou porte-la au bout du doigt.</h3><p>L'anse souple est intégrée au bouchon et se rabat quand tu bois.</p></figcaption></figure>
     </div>
   </section>
 
+  <div class="ribbons" aria-hidden="true">
+    <p class="rb rb-1"><span>Garde le froid · Garde le chaud · Bois plus · Jette moins · Garde le froid · Garde le chaud · Bois plus · Jette moins · Garde le froid · Garde le chaud · Bois plus · Jette moins · Garde le froid · Garde le chaud · Bois plus · Jette moins · </span></p>
+    <p class="rb rb-2"><span>Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · </span></p>
+  </div>
+
   <section class="section-block specs-block" id="conception" aria-labelledby="conception-t">
-    <div class="bg-layer" aria-hidden="true"><div class="slash"></div></div>
-    <div class="container">
-      <div class="sec-head centered stagger">
-        <span class="kicker reveal" data-anim="up">Conception &amp; détails</span>
-        <h2 class="sec-title reveal" id="conception-t" data-anim="up">Chaque millimètre a une fonction.</h2>
-        <p class="sec-sub reveal" data-anim="up">Clique sur les numéros pour explorer les éléments (spécifications à documenter avant la vente).</p>
-      </div>
-      <div class="anatomy-grid">
-        <div class="anatomy-box reveal" data-anim="left">
-          <img id="anatomyImg" data-img="anat" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon Vanille &amp; Basalte vue de face, avec les repères 1 à 3" loading="lazy" width="380" height="800">
-          <button type="button" class="hotspot hs-1" data-spec="0" aria-pressed="true" aria-label="Repère 1 : anse et bouchon à loquet">1</button>
-          <button type="button" class="hotspot hs-2" data-spec="1" aria-pressed="false" aria-label="Repère 2 : corps double paroi">2</button>
-          <button type="button" class="hotspot hs-3" data-spec="2" aria-pressed="false" aria-label="Repère 3 : grip et base silicone">3</button>
-        </div>
-        <div>
-          <ol class="anatomy-list stagger">
-            <li class="anatomy-item active reveal" data-spec="0" data-anim="right"><h3><span>1</span>Anse arquée &amp; bouchon à loquet</h3><p>Ouverture frontale par bouton-poussoir et anse de transport rabattable (étanchéité à tester avant la vente).</p></li>
-            <li class="anatomy-item reveal" data-spec="1" data-anim="right"><h3><span>2</span>Corps double paroi envisagé</h3><p>Matériaux au contact des aliments et performances isothermes à valider par la documentation du fabricant.</p></li>
-            <li class="anatomy-item reveal" data-spec="2" data-anim="right"><h3><span>3</span>Grip vague &amp; base silicone</h3><p>Gaine texturée ergonomique pour une meilleure prise en main.</p></li>
-          </ol>
-          <dl class="spec-strip">
-            <div><dt>600 ml</dt><dd>Contenance visée</dd></div>
-            <div><dt>[À valider]</dt><dd>Poids</dd></div>
-            <div><dt>[À valider]</dt><dd>Diamètre de base</dd></div>
-            <div><dt>[À valider]</dt><dd>Contact alimentaire</dd></div>
+    <div class="container anatomy-grid">
+      <figure class="anatomy-box reveal" data-anim="left">
+        <img id="anatomyImg" data-img="anat" src="assets/scillon-bouteille.webp" alt="Bouteille isotherme Scillon Vanille &amp; Basalte vue de face, annotée : loquet frontal, double paroi, grip vague" loading="lazy" width="380" height="800">
+        <figcaption class="note n1">loquet frontal</figcaption>
+        <span class="note n2" aria-hidden="true">double paroi</span>
+        <span class="note n3" aria-hidden="true">grip vague</span>
+      </figure>
+      <div class="reveal" data-anim="right">
+        <h2 class="sec-title" id="conception-t">Chaque détail a une raison d'être.</h2>
+        <dl class="details">
+          <div><dt>Le loquet frontal</dt><dd>Un bouton-poussoir ouvre le bec sans dévisser, et l'anse se rabat pour ne pas te gêner. L'étanchéité sera testée avant la mise en vente.</dd></div>
+          <div><dt>La double paroi</dt><dd>Un corps isotherme envisagé en acier inoxydable. Matériaux au contact des aliments et tenue au chaud comme au froid seront validés par la documentation du fabricant.</dd></div>
+          <div><dt>Le grip vague</dt><dd>Une gaine en silicone texturée qui épouse la main et protège la bouteille des chocs du quotidien.</dd></div>
+        </dl>
+        <table class="spec-table">
+          <caption class="sr-only">Caractéristiques techniques</caption>
+          <tr><th scope="row">Contenance</th><td>600 ml</td></tr>
+          <tr><th scope="row">Poids</th><td>à valider</td></tr>
+          <tr><th scope="row">Diamètre de base</th><td>à valider</td></tr>
+          <tr><th scope="row">Contact alimentaire</th><td>à valider</td></tr>
+        </table>
+        <details class="safety">
+          <summary>Informations produit et sécurité</summary>
+          <dl>
+            <dt>Référence</dt><dd>SCL-600 (provisoire)</dd>
+            <dt>Fabricant ou responsable UE</dt><dd data-c="maker">[à compléter : nom, adresse postale et e-mail]</dd>
+            <dt>Matériaux</dt><dd>[à documenter : déclaration de conformité contact alimentaire, règlement (CE) 1935/2004]</dd>
+            <dt>Précautions</dt><dd>[à confirmer avec la notice du fabricant] Ne pas passer au micro-ondes ni au congélateur. Liquides chauds : risque de brûlure, ouvrir le bouchon avec précaution. Ne pas y conserver de boissons gazeuses ni de lait sur de longues durées. Lavage à la main recommandé.</dd>
           </dl>
-          <details class="safety">
-            <summary>Informations produit &amp; sécurité</summary>
-            <dl>
-              <dt>Référence</dt><dd>SCL-600 (provisoire)</dd>
-              <dt>Fabricant / responsable UE</dt><dd data-c="maker">[à compléter : nom, adresse postale et e-mail]</dd>
-              <dt>Matériaux</dt><dd>[à documenter : déclaration de conformité contact alimentaire, règlement (CE) 1935/2004]</dd>
-              <dt>Précautions</dt><dd>[à confirmer avec la notice du fabricant] Ne pas passer au micro-ondes ni au congélateur. Liquides chauds : risque de brûlure, ouvrir le bouchon avec précaution. Ne pas y conserver de boissons gazeuses ni de lait sur de longues durées. Lavage à la main recommandé.</dd>
-            </dl>
-          </details>
-        </div>
+        </details>
       </div>
     </div>
+    <svg class="wave to-blush" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section>
 
   <section class="section-block packs-block" id="packs" aria-labelledby="packs-t">
-    <div class="bg-layer" aria-hidden="true">
-      <div class="packs-glow"></div><span class="spark"></span><span class="spark"></span><span class="spark"></span>
-      <svg class="packs-wave" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none"><path d="M0 120C380 10 740 220 1120 90c160-55 260-10 320 20v130H0Z" fill="#252429"/><path d="M0 120C380 10 740 220 1120 90c160-55 260-10 320 20" stroke="#FF5500" stroke-width="3" opacity=".6"/></svg>
-    </div>
+    <div class="bg-layer" aria-hidden="true"><div class="packs-glow"></div></div>
     <div class="container">
-      <div class="sec-head centered stagger">
-        <span class="kicker reveal" data-anim="up">Simulation tarifaire (démo)</span>
-        <h2 class="sec-title reveal" id="packs-t" data-anim="up">À l'unité ou en pack malin.</h2>
-        <p class="sec-sub reveal" data-anim="up">Les tarifs et le seuil de livraison offerte affichés sont prévisionnels.</p>
+      <div class="sec-head">
+        <h2 class="sec-title reveal" id="packs-t" data-anim="up">Plus on est nombreux, moins ça coûte.</h2>
+        <p class="sec-sub reveal" data-anim="up">Toutes les bouteilles d'un pack sont dans le coloris choisi plus haut : <strong class="js-color">Vanille &amp; Basalte</strong>.</p>
       </div>
-      <div class="packs-grid stagger">
-        <article class="pack-card reveal" data-anim="up">
-          <div><h3>Pack Solo</h3><p>1 bouteille Scillon dans le coloris de ton choix.</p></div>
-          <div><p class="pack-price"><strong>23,90 €</strong></p><button type="button" class="btn-pack" data-add="Scillon Solo" data-price="23.90">Ajouter au panier (démo)</button></div>
-        </article>
-        <article class="pack-card featured reveal" data-anim="up">
-          <div><span class="pack-badge">Livraison offerte dès 40 €</span><h3>Pack Duo</h3><p>2 bouteilles Scillon : bureau + sport, ou à partager. 4,90 € de moins qu'à l'unité.</p></div>
-          <div><p class="pack-price"><strong>42,90 €</strong><small>au lieu de 47,80 € (2 × 23,90 € à l'unité)</small></p><button type="button" class="btn-pack" data-add="Scillon Duo (2 bouteilles)" data-price="42.90">Ajouter le Duo (démo) →</button></div>
-        </article>
-        <article class="pack-card reveal" data-anim="up">
-          <div><h3>Pack Trio</h3><p>3 bouteilles Scillon pour équiper la famille ou mixer les couleurs. 9,80 € de moins qu'à l'unité.</p></div>
-          <div><p class="pack-price"><strong>61,90 €</strong><small>au lieu de 71,70 € (3 × 23,90 € à l'unité)</small></p><button type="button" class="btn-pack" data-add="Scillon Trio (3 bouteilles)" data-price="61.90">Ajouter le Trio (démo)</button></div>
-        </article>
+      <div class="compare reveal" data-anim="up">
+        <table>
+          <caption class="sr-only">Comparatif des packs Solo, Duo et Trio</caption>
+          <thead><tr><td></td><th scope="col">Solo</th><th scope="col" class="hot">Duo <span class="sticker">4,90 € de moins</span></th><th scope="col">Trio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bouteilles</th><td>1</td><td class="hot">2</td><td>3</td></tr>
+            <tr><th scope="row">Prix TTC</th><td><strong>23,90 €</strong></td><td class="hot"><strong>42,90 €</strong></td><td><strong>61,90 €</strong></td></tr>
+            <tr><th scope="row">Soit par bouteille</th><td>23,90 €</td><td class="hot">21,45 €</td><td>20,63 €</td></tr>
+            <tr><th scope="row">À l'unité, ça ferait</th><td>23,90 €</td><td class="hot">47,80 €</td><td>71,70 €</td></tr>
+            <tr><th scope="row">Livraison</th><td>3,90 €</td><td class="hot">offerte</td><td>offerte</td></tr>
+          </tbody>
+          <tfoot><tr><td></td>
+            <td><button type="button" class="btn-pack" data-add="Scillon Solo" data-price="23.90">Ajouter le Solo</button></td>
+            <td class="hot"><button type="button" class="btn-pack" data-add="Scillon Duo (2 bouteilles)" data-price="42.90">Ajouter le Duo</button></td>
+            <td><button type="button" class="btn-pack" data-add="Scillon Trio (3 bouteilles)" data-price="61.90">Ajouter le Trio</button></td></tr></tfoot>
+        </table>
       </div>
+      <p class="packs-note">Prix projet en euros TTC, comparés au prix des mêmes bouteilles achetées à l'unité. Tarifs et seuil de livraison offerte encore prévisionnels.</p>
     </div>
+    <svg class="wave to-ink" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section>
 </main>
 
 <!-- ================= PAGES (affichées via l'ancre de l'URL : #cgv, #faq…, sans JS) ================= -->
 <div id="pages">
-<div class="pages-bar"><div class="container"><a class="btn-back" href="#accueil">← Retour à l'accueil</a><p class="demo-alert demo-only">⚠️ Site de démonstration — ventes non ouvertes, aucun envoi de données ni paiement.</p></div></div>
+<div class="pages-bar"><div class="container"><a class="btn-back" href="#accueil">Retour à l'accueil</a><p class="demo-alert demo-only">Site de démonstration : ventes non ouvertes, aucun envoi de données ni paiement.</p></div></div>
 
-<article class="page bg-yellow" id="pourquoi-nous" aria-labelledby="pourquoi-nous-t">
+<article class="page p-pink" id="pourquoi-nous" aria-labelledby="pourquoi-nous-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="pourquoi-nous-t">Née d'un ras-le-bol des gourdes tristes.</h1><p>Scillon prépare une bouteille isotherme qu'on a envie de garder en main toute la journée, vendue en direct à 23,90 € TTC.</p></div><figure class="ph-media"><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"></figure></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-dark">Notre histoire</span><h1 id="pourquoi-nous-t">Née d'un ras-le-bol des gourdes tristes (ou hors de prix).</h1><p>Scillon prépare LA bouteille isotherme urbaine qu'on a vraiment envie d'avoir en main tous les jours, vendue en direct à 23,90 € TTC.</p></div>
-  <figure class="scene s-office b-orange" data-tag="✨ Projet français"><i class="burst"></i><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"><span class="sticker">Prix projet 23,90 €</span></figure></header>
-  <div class="stat-banner"><div><strong>600 ml</strong>Format métro &amp; sport</div><div><strong>4 coloris</strong>Vanille, Menthe, Pêche, Lilas</div><div><strong>23,90 €</strong>Prix projet TTC</div><div><strong>France</strong>Livraison métropole</div></div>
-  <div class="bento-3">
-    <div class="value-card"><b>⚡</b><h3>Pensée pour bouger</h3><p>Un design urbain et mixte qui passe du bureau à la salle de sport, sans l'allure d'une gourde de randonnée.</p></div>
-    <div class="value-card"><b>🌿</b><h3>Réutilisable</h3><p>Une hydratation réutilisable au quotidien, avec des matériaux pleinement documentés avant la vente.</p></div>
-    <div class="value-card"><b>🎯</b><h3>Le prix juste</h3><p>Vente directe en ligne, sans intermédiaires, pour rester sous 25 € TTC.</p></div>
-  </div>
-  <section class="content-card">
+  <section class="prose">
     <h2>Comment l'idée est née</h2>
-    <p>Chaque matin c'était pareil : une bouteille jetable froissée au fond du sac, une gourde isotherme à 40–45 €, ou un vieux bidon de sport impossible à poser sur un bureau.</p>
-    <ol class="timeline"><li><h3>Le constat</h3><p>Une silhouette moderne, colorée et mixte pour les 20–35 ans actifs.</p></li><li><h3>Le design</h3><p>Grip vague texturé, anse souple et bouchon à loquet frontal.</p></li><li><h3>La conformité</h3><p>Tests produits, prestataires et cadre légal validés avant l'ouverture des ventes.</p></li></ol>
-    <p class="highlight-box">Statut : site de démonstration en préparation — ventes non ouvertes.</p>
-    <a class="btn-primary" href="#quotidien">Voir les 4 coloris →</a>
+    <p>Chaque matin, c'était le même choix : une bouteille jetable froissée au fond du sac, une gourde isotherme hors de prix, ou un vieux bidon de sport qu'on n'ose pas poser sur un bureau. On voulait un objet coloré et solide, capable de suivre une journée entière.</p>
+    <blockquote class="pull">Une bouteille qu'on a envie de sortir du sac.</blockquote>
+    <h2>Ce qu'on a dessiné</h2>
+    <p>Une bouteille de 600 ml avec un grip en vague pour la tenir sans y penser, une anse souple pour l'accrocher et un loquet qui s'ouvre d'un pouce. Quatre coloris pour choisir son humeur : Vanille &amp; Basalte, Menthe Glaciale, Pêche Soda et Lilas Chill.</p>
+    <h2>Avant d'ouvrir la boutique</h2>
+    <p>Rien ne sera vendu tant que les tests (étanchéité, tenue au chaud et au froid, contact alimentaire), les prestataires et le cadre légal ne sont pas validés. Ce site est une démonstration : tu peux tout explorer, rien n'est débité.</p>
+    <a class="btn-primary" href="#acheter">Choisir mon coloris</a>
   </section>
 </div>
 </article>
 
-<article class="page bg-peach" id="faq" aria-labelledby="faq-t">
+<article class="page p-yellow" id="faq" aria-labelledby="faq-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="faq-t">Tes questions sur Scillon.</h1><p>La bouteille, la livraison en France, tes droits et tes données.</p></div><div class="ph-media ph-glou" aria-hidden="true"><p class="bubble">Pas de question bête&#8239;!</p><div class="glou"><svg viewBox="0 0 100 112" aria-hidden="true"><path class="g-body" d="M50 4s40 44 40 68a40 40 0 0 1-80 0C10 48 50 4 50 4Z"/><g class="g-eyes"><ellipse cx="36" cy="70" rx="10" ry="12" fill="#fff"/><ellipse cx="64" cy="70" rx="10" ry="12" fill="#fff"/></g><g class="g-pupils" stroke="none"><circle cx="37" cy="72" r="5"/><circle cx="65" cy="72" r="5"/></g><ellipse cx="24" cy="88" rx="6" ry="3.5" fill="#FF66C4" stroke="none"/><ellipse cx="76" cy="88" rx="6" ry="3.5" fill="#FF66C4" stroke="none"/><path d="M42 92q8 7 16 0" fill="none" stroke-linecap="round"/><path d="M27 40q-5 10-4 20" fill="none" stroke="#fff" stroke-linecap="round" opacity=".8"/></svg></div></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker">Pas de question bête</span><h1 id="faq-t">Tes questions sur Scillon.</h1><p>La bouteille, la livraison en France, tes droits et tes données.</p></div>
-  <figure class="scene s-city" data-tag="💬 FAQ"><i class="burst"></i><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté (illustration)" loading="lazy" width="380" height="800"><span class="sticker">On t'explique tout</span></figure></header>
   <div class="faq-list">
     <details><summary>Puis-je déjà commander ?</summary><p>Non. C'est un site de démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté.</p></details>
     <details><summary>Combien ça coûte ?</summary><p>Prix projet : 23,90 € TTC l'unité, 42,90 € le Duo, 61,90 € le Trio. Livraison envisagée à 3,90 €, offerte dès 40 € d'achat.</p></details>
@@ -277,15 +272,14 @@
     <details><summary>Comment me rétracter ?</summary><p>14 jours après réception, sans motif, via « Renoncer au contrat ici » sur la page <a href="#retours">Retours &amp; remboursements</a>, par e-mail ou par courrier.</p></details>
     <details><summary>Utilisez-vous des cookies ?</summary><p>Non : aucun cookie, aucun traceur, aucun service tiers. C'est pour ça qu'il n'y a pas de bandeau. Voir la <a href="#cookies">politique cookies</a>.</p></details>
   </div>
-  <section class="content-card faq-more"><h2>Une autre question ?</h2><p>Écris-nous via la page contact.</p><a class="btn-primary" href="#contact">Nous contacter →</a></section>
+  <p class="faq-more">Une autre question ? <a class="btn-primary" href="#contact">Nous écrire</a></p>
 </div>
 </article>
 
-<article class="page bg-mint" id="contact" aria-labelledby="contact-t">
+<article class="page p-violet" id="contact" aria-labelledby="contact-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="contact-t">Nous contacter</h1><p>Une question sur la bouteille, une commande ou un partenariat ? On te répond par e-mail dès l'ouverture.</p></div><figure class="ph-media"><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"></figure></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-green">Service client</span><h1 id="contact-t">Nous contacter</h1><p>Une question sur la bouteille, une commande ou un partenariat ? On répond sous 48 h ouvrées (après lancement).</p></div>
-  <figure class="scene s-office" data-tag="✉️ Contact"><i class="burst"></i><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"><span class="sticker">On te répond</span></figure></header>
-  <section class="content-card">
+  <section class="prose">
     <h2>Formulaire de contact</h2>
     <p>Ou directement : <span data-c="email">[e-mail à compléter]</span> • <span data-c="phone">[téléphone à compléter]</span></p>
     <form data-form="contact" method="dialog">
@@ -304,11 +298,10 @@
 </div>
 </article>
 
-<article class="page bg-yellow is-legal" id="sav" aria-labelledby="sav-t">
+<article class="page p-mint is-legal" id="sav" aria-labelledby="sav-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="sav-t">Un souci avec ta bouteille ?</h1><p>Tu bénéficies, sans supplément de prix, de la garantie légale de conformité et de la garantie des vices cachés. Le vendeur est ton interlocuteur.</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-dark">SAV &amp; garanties légales</span><h1 id="sav-t">Un souci avec ta bouteille ?</h1><p>Tu bénéficies, sans supplément de prix, de la garantie légale de conformité et de la garantie des vices cachés. Le vendeur est ton interlocuteur.</p></div>
-  <figure class="scene s-sport b-orange" data-tag="🛡️ Garanties légales"><i class="burst"></i><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face (illustration)" loading="lazy" width="380" height="800"><span class="sticker">2 ans de garantie</span></figure></header>
-  <section class="content-card">
+  <section class="prose">
     <h2>Garantie légale de conformité</h2>
     <p>Pour un bien neuf, tu peux demander la mise en conformité d'un défaut apparu dans les deux ans suivant la livraison, sans avoir à prouver qu'il existait au départ. Réparation ou remplacement sans frais, dans un délai de 30 jours ; à défaut, réduction du prix ou remboursement (articles L. 217-1 et suivants du Code de la consommation).</p>
     <h2>Garantie des vices cachés</h2>
@@ -331,33 +324,31 @@
 </div>
 </article>
 
-<article class="page bg-blue" id="livraison" aria-labelledby="livraison-t">
+<article class="page p-blush" id="livraison" aria-labelledby="livraison-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="livraison-t">Livraison en France métropolitaine</h1><p>Tarifs et délais définitifs confirmés avant le lancement, et toujours affichés avant la validation de la commande.</p></div><figure class="ph-media"><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté (illustration)" loading="lazy" width="380" height="800"></figure></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-blue">Expédition France uniquement</span><h1 id="livraison-t">Livraison en France métropolitaine</h1><p>Tarifs et délais définitifs confirmés avant le lancement, et toujours affichés avant la validation de la commande.</p></div>
-  <figure class="scene s-city" data-tag="🇫🇷 France uniquement"><i class="burst"></i><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté (illustration)" loading="lazy" width="380" height="800"><span class="sticker">France métropolitaine</span></figure></header>
-  <div class="bento-3">
-    <div class="value-card"><b>🇫🇷</b><h3>France métropolitaine</h3><p>Aucune expédition hors métropole ni à l'international à ce stade.</p></div>
-    <div class="value-card"><b>📦</b><h3>Tarifs envisagés</h3><p>3,90 € par commande, offerte dès 40 € d'achat.</p></div>
-    <div class="value-card"><b>⏱️</b><h3>Délais</h3><p>Expédition sous 24 h ouvrées envisagée ; la date de livraison exacte est indiquée avant paiement.</p></div>
-  </div>
-  <section class="content-card"><h2>Cadre légal</h2><p>Modes, frais et délais de livraison sont présentés dans le récapitulatif avant toute commande. En cas de retard ou de colis endommagé, tes droits sont décrits aux articles 7 et 8 des <a href="#cgv">CGV</a>.</p></section>
+  <dl class="details">
+    <div><dt>Zone</dt><dd>France métropolitaine uniquement : pas d'expédition en outre-mer ni à l'étranger pour l'instant.</dd></div>
+    <div><dt>Tarif envisagé</dt><dd>3,90 € par commande, offerte dès 40 € d'achat.</dd></div>
+    <div><dt>Délai</dt><dd>Fixé avec le transporteur avant le lancement. La date de livraison est toujours indiquée avant le paiement.</dd></div>
+  </dl>
+  <section class="prose"><h2>Cadre légal</h2><p>Modes, frais et délais de livraison sont présentés dans le récapitulatif avant toute commande. En cas de retard ou de colis endommagé, tes droits sont décrits aux articles 7 et 8 des <a href="#cgv">CGV</a>.</p></section>
 </div>
 </article>
 
-<article class="page bg-peach is-legal" id="retours" aria-labelledby="retours-t">
+<article class="page p-yellow is-legal" id="retours" aria-labelledby="retours-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="retours-t">Retours, remboursements et rétractation</h1><p>14 jours pour changer d'avis, sans justification et sans compte client. Remboursement sous 14 jours maximum.</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker">Retours &amp; remboursements</span><h1 id="retours-t">Retours, remboursements et rétractation</h1><p>14 jours pour changer d'avis, sans justification et sans compte client. Remboursement sous 14 jours maximum.</p></div>
-  <figure class="scene s-office" data-tag="↩️ Retour facile"><i class="burst"></i><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"><span class="sticker">14 jours</span></figure></header>
-  <section class="content-card">
-    <h2>1. Ton droit de rétractation</h2>
+  <section class="prose">
+    <h2>Ton droit de rétractation</h2>
     <p>Tu disposes de 14 jours à compter de la réception de ta commande (ou du dernier colis si elle arrive en plusieurs fois) pour nous informer que tu renonces à l'achat, sans avoir à te justifier. Tu peux ouvrir l'emballage et examiner la bouteille comme en magasin ; seule une dépréciation due à d'autres manipulations peut être retenue.</p>
-    <h2>2. Comment faire ?</h2>
+    <h2>Comment faire ?</h2>
     <ol>
       <li>Utilise la fonction <a href="#renoncer">« Renoncer au contrat ici »</a> ci-dessous, ou envoie toute déclaration claire à <span data-c="email">[e-mail à compléter]</span> ou par courrier à <span data-c="address">[adresse postale à compléter]</span>. Le formulaire type plus bas est facultatif.</li>
       <li>Après une demande en ligne, tu reçois sans délai un accusé de réception par e-mail reprenant ta déclaration, sa date et son heure.</li>
       <li>Renvoie le produit au plus tard 14 jours après ta demande à <span data-c="returnAddress">[adresse des retours à compléter]</span>. Frais de retour : [à décider : à ta charge ou offerts — cette information doit être donnée avant la commande].</li>
     </ol>
-    <h2>3. Remboursement</h2>
+    <h2>Remboursement</h2>
     <ul>
       <li><strong>Délai :</strong> au plus tard 14 jours après réception de ta demande. Nous pouvons attendre le retour du produit ou la preuve de son envoi (la première des deux dates).</li>
       <li><strong>Montant :</strong> la totalité des sommes versées, y compris la livraison standard si toute la commande est retournée. Le supplément d'une livraison plus chère choisie par toi n'est pas remboursé.</li>
@@ -366,7 +357,7 @@
     </ul>
     <p>Le choix d'un coloris standard n'est pas une personnalisation : il ne prive pas du droit de rétractation.</p>
 
-    <h2 id="renoncer">4. Renoncer au contrat ici</h2>
+    <h2 id="renoncer">Renoncer au contrat ici</h2>
     <form data-form="retractation" method="dialog">
       <div class="form-grid">
         <div class="field"><label for="ret-name">Nom et prénom *</label><input id="ret-name" name="nom" type="text" autocomplete="name" required></div>
@@ -379,8 +370,8 @@
       <p class="form-feedback" role="status"></p>
     </form>
 
-    <h2>5. Formulaire type de rétractation (facultatif)</h2>
-    <div class="doc-actions"><button type="button" class="btn-doc" data-print>🖨️ Imprimer</button><button type="button" class="btn-doc" data-download="formType" data-file="formulaire-retractation-scillon.txt">⬇️ Télécharger (.txt)</button></div>
+    <h2>Formulaire type de rétractation (facultatif)</h2>
+    <div class="doc-actions"><button type="button" class="btn-doc" data-print>Imprimer</button><button type="button" class="btn-doc" data-download="formType" data-file="formulaire-retractation-scillon.txt">Télécharger (.txt)</button></div>
     <div class="legal-box" id="formType">
       <p><strong>Modèle de formulaire de rétractation (annexe à l'article R. 221-1 du Code de la consommation)</strong></p>
       <p><em>(Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)</em></p>
@@ -397,11 +388,10 @@
 </div>
 </article>
 
-<article class="page bg-mint" id="revendeur" aria-labelledby="revendeur-t">
+<article class="page p-pink" id="revendeur" aria-labelledby="revendeur-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="revendeur-t">Fais entrer Scillon dans ta boutique !</h1><p>Concept stores, salles de sport, boutiques lifestyle en France : propose la collection Scillon en rayon (pas de personnalisation entreprise).</p></div><figure class="ph-media"><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face (illustration)" loading="lazy" width="380" height="800"></figure></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-green">Partenariat France</span><h1 id="revendeur-t">Fais entrer Scillon dans ta boutique !</h1><p>Concept stores, salles de sport, boutiques lifestyle en France : propose la collection Scillon en rayon (pas de personnalisation entreprise).</p></div>
-  <figure class="scene s-sport" data-tag="🤝 Revendeurs"><i class="burst"></i><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face (illustration)" loading="lazy" width="380" height="800"><span class="sticker">Pros &amp; boutiques</span></figure></header>
-  <section class="content-card">
+  <section class="prose">
     <h2>Demande de contact revendeur</h2>
     <form data-form="revendeur" method="dialog">
       <div class="form-grid">
@@ -410,19 +400,18 @@
       </div>
       <div class="field"><label for="b2b-msg">Ville et projet *</label><textarea id="b2b-msg" name="message" rows="3" required></textarea></div>
       <p class="notice">Utilisé uniquement pour répondre à ta demande professionnelle (intérêt légitime), supprimé 3 ans après le dernier échange. <a href="#confidentialite">Confidentialité et droits</a>.</p>
-      <button type="submit" class="btn-primary">Envoyer ma demande →</button>
+      <button type="submit" class="btn-primary">Envoyer ma demande</button>
       <p class="form-feedback" role="status"></p>
     </form>
   </section>
 </div>
 </article>
 
-<article class="page bg-sand is-legal" id="cgv" aria-labelledby="cgv-t">
+<article class="page p-blush is-legal" id="cgv" aria-labelledby="cgv-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="cgv-t">Conditions générales de vente</h1><p>Version 0.1 (projet) — applicable à l'ouverture des ventes. Maquette de préparation.</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-plain">Conditions générales de vente</span><h1 id="cgv-t">Conditions générales de vente</h1><p>Version 0.1 (projet) — applicable à l'ouverture des ventes. Maquette de préparation.</p></div>
-  <figure class="scene s-city b-white" data-tag="📄 Texte complet"><i class="burst"></i><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté (illustration)" loading="lazy" width="380" height="800"><span class="sticker">CGV</span></figure></header>
-  <div class="doc-actions"><button type="button" class="btn-doc" data-print>🖨️ Imprimer</button><button type="button" class="btn-doc" data-download="cgvText" data-file="cgv-scillon.txt">⬇️ Télécharger les CGV (.txt)</button></div>
-  <section class="content-card" id="cgvText">
+  <div class="doc-actions"><button type="button" class="btn-doc" data-print>Imprimer</button><button type="button" class="btn-doc" data-download="cgvText" data-file="cgv-scillon.txt">Télécharger les CGV (.txt)</button></div>
+  <section class="prose" id="cgvText">
     <h2>Article 1 — Vendeur</h2>
     <p>Le site est exploité sous la marque Scillon par <span data-c="seller">[dénomination sociale]</span>, <span data-c="form">[forme juridique]</span> au capital de <span data-c="capital">[capital]</span>, siège : <span data-c="address">[adresse]</span>, <span data-c="rcs">[SIREN / RCS ou RNE]</span>, TVA <span data-c="vat">[n° TVA]</span>. Service client : <span data-c="email">[e-mail]</span>, <span data-c="phone">[téléphone]</span>.</p>
     <h2>Article 2 — Champ d'application</h2>
@@ -475,45 +464,43 @@
 </div>
 </article>
 
-<article class="page bg-sand is-legal" id="cgu" aria-labelledby="cgu-t">
+<article class="page p-blush is-legal" id="cgu" aria-labelledby="cgu-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="cgu-t">Conditions générales d'utilisation</h1><p>Les règles d'utilisation du site, pour tous les visiteurs, humains comme assistants automatisés. Version 0.1 (projet).</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-plain">Conditions d'utilisation</span><h1 id="cgu-t">Conditions générales d'utilisation</h1><p>Les règles d'utilisation du site, pour tous les visiteurs, humains comme assistants automatisés. Version 0.1 (projet).</p></div>
-  <figure class="scene s-office b-white" data-tag="📘 Règles du site"><i class="burst"></i><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"><span class="sticker">CGU</span></figure></header>
-  <section class="content-card">
-    <h2>1. Objet</h2>
+  <section class="prose">
+    <h2>Objet</h2>
     <p>Les présentes CGU encadrent l'accès et l'utilisation du site Scillon, édité par la personne indiquée dans les <a href="#mentions">mentions légales</a>. Les achats relèvent en plus des <a href="#cgv">CGV</a>. Utiliser le site vaut acceptation des CGU.</p>
-    <h2>2. Accès</h2>
+    <h2>Accès</h2>
     <p>Le site est accessible gratuitement, sans création de compte. Nous faisons notre possible pour qu'il reste disponible, sans pouvoir le garantir (maintenance, panne de l'hébergeur).</p>
-    <h2>3. Utilisation loyale</h2>
+    <h2>Utilisation loyale</h2>
     <ul>
       <li>Ne pas perturber le site, tenter d'accéder à des zones non publiques ou y introduire du code malveillant.</li>
       <li>Ne pas envoyer de contenu illicite, injurieux ou de données d'un tiers sans son accord via les formulaires.</li>
       <li>Les moteurs de recherche et assistants IA peuvent consulter et citer le site, dans le respect de <a href="robots.txt">robots.txt</a> et sans surcharger le serveur.</li>
     </ul>
-    <h2>4. Propriété intellectuelle</h2>
+    <h2>Propriété intellectuelle</h2>
     <p>La marque Scillon (dépôt en cours), le logo, les textes et visuels sont protégés. Toute reproduction au-delà de la citation courte et sourcée nécessite notre accord.</p>
-    <h2>5. Informations du site</h2>
+    <h2>Informations du site</h2>
     <p>Pendant la phase de démonstration, prix et caractéristiques sont prévisionnels et peuvent évoluer avant l'ouverture des ventes. Seules les informations affichées au moment d'une commande engagent le vendeur.</p>
-    <h2>6. Liens externes</h2>
+    <h2>Liens externes</h2>
     <p>Les liens vers d'autres sites (par exemple la CNIL) sont fournis à titre d'information ; nous ne contrôlons pas leur contenu.</p>
-    <h2>7. Responsabilité</h2>
+    <h2>Responsabilité</h2>
     <p>Notre responsabilité ne peut être engagée pour un usage du site contraire aux CGU ni pour une indisponibilité indépendante de notre volonté. Rien dans les CGU ne limite les droits légaux des consommateurs.</p>
-    <h2>8. Données personnelles et cookies</h2>
+    <h2>Données personnelles et cookies</h2>
     <p>Voir la <a href="#confidentialite">politique de confidentialité</a> et la <a href="#cookies">politique cookies</a> (le site n'utilise aucun cookie).</p>
-    <h2>9. Modification et droit applicable</h2>
+    <h2>Modification et droit applicable</h2>
     <p>Les CGU peuvent évoluer ; la version en ligne s'applique. Droit français ; tribunaux compétents selon les règles de droit commun.</p>
   </section>
 </div>
 </article>
 
-<article class="page bg-sky is-legal" id="confidentialite" aria-labelledby="confidentialite-t">
+<article class="page p-mint is-legal" id="confidentialite" aria-labelledby="confidentialite-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="confidentialite-t">Politique de confidentialité</h1><p>Mise à jour : décembre 2026. Ce que nous collectons, pourquoi, combien de temps, et comment exercer tes droits (RGPD).</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-blue">Protection des données</span><h1 id="confidentialite-t">Politique de confidentialité</h1><p>Mise à jour : décembre 2026. Ce que nous collectons, pourquoi, combien de temps, et comment exercer tes droits (RGPD).</p></div>
-  <figure class="scene s-city b-white" data-tag="🔐 Données minimales"><i class="burst"></i><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté (illustration)" loading="lazy" width="380" height="800"><span class="sticker">Zéro traceur</span></figure></header>
-  <section class="content-card">
-    <h2>1. Responsable du traitement</h2>
+  <section class="prose">
+    <h2>Responsable du traitement</h2>
     <p><span data-c="seller">[dénomination sociale]</span>, <span data-c="address">[adresse]</span> — contact données : <span data-c="email">[e-mail]</span>.</p>
-    <h2>2. Notre principe : le strict minimum</h2>
+    <h2>Notre principe : le strict minimum</h2>
     <ul>
       <li><strong>Pas de compte obligatoire</strong>, pas de date de naissance, pas de pièce d'identité, pas de numéro de téléphone exigé.</li>
       <li><strong>Aucun cookie, aucun traceur, aucun outil d'audience ou publicitaire</strong>, aucune police ou script chargé depuis un service tiers.</li>
@@ -521,7 +508,7 @@
       <li>Nous ne vendons ni ne louons aucune donnée.</li>
       <li><strong>En mode démonstration, aucun formulaire n'envoie quoi que ce soit</strong> : rien n'est transmis ni enregistré.</li>
     </ul>
-    <h2>3. Données collectées, finalités et durées</h2>
+    <h2>Données collectées, finalités et durées</h2>
     <div class="table-wrap"><table class="legal-table">
       <thead><tr><th>Où</th><th>Données</th><th>Pourquoi (base légale)</th><th>Durée</th></tr></thead>
       <tbody>
@@ -534,11 +521,11 @@
         <tr><td>Hébergement</td><td>Adresse IP, date, page demandée (journaux techniques de l'hébergeur)</td><td>Afficher et sécuriser le site (intérêt légitime)</td><td>Selon l'hébergeur, en principe quelques semaines</td></tr>
       </tbody>
     </table></div>
-    <h2>4. Destinataires</h2>
+    <h2>Destinataires</h2>
     <p>Uniquement les personnes habilitées chez le vendeur et ses prestataires nécessaires : hébergeur (aujourd'hui GitHub, Inc., États-Unis, qui déclare adhérer au Data Privacy Framework UE–États-Unis), puis, à l'ouverture des ventes, le prestataire de paiement, le transporteur et l'outil d'envoi des formulaires [liste à compléter]. Les numéros de carte sont traités par le seul prestataire de paiement.</p>
-    <h2>5. Sécurité</h2>
+    <h2>Sécurité</h2>
     <p>Connexion chiffrée (HTTPS), politique de sécurité du contenu stricte, aucun script tiers, accès aux données limité aux personnes habilitées.</p>
-    <h2 id="droits">6. Tes droits</h2>
+    <h2 id="droits">Tes droits</h2>
     <p>Accès, rectification, effacement, limitation, opposition, portabilité, retrait du consentement et directives post-mortem. Réponse sous un mois (prolongeable de deux mois si nécessaire, avec information). Une pièce d'identité n'est demandée qu'en cas de doute raisonnable. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
     <form data-form="droits" method="dialog">
       <div class="form-grid">
@@ -551,17 +538,16 @@
       <button type="submit" class="btn-primary">Envoyer ma demande</button>
       <p class="form-feedback" role="status"></p>
     </form>
-    <h2>7. Modifications</h2>
+    <h2>Modifications</h2>
     <p>La date de mise à jour figure en haut de page. Si un jour un outil nécessitant ton accord est ajouté (mesure d'audience, publicité), il ne sera activé qu'après ton consentement via un bandeau.</p>
   </section>
 </div>
 </article>
 
-<article class="page bg-sand is-legal" id="cookies" aria-labelledby="cookies-t">
+<article class="page p-yellow is-legal" id="cookies" aria-labelledby="cookies-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="cookies-t">Politique cookies : il n'y en a pas</h1><p>Ce site ne dépose aucun cookie et ne lit rien sur ton appareil. Voilà pourquoi tu ne vois pas de bandeau de consentement.</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-plain">Cookies et traceurs</span><h1 id="cookies-t">Politique cookies : il n'y en a pas</h1><p>Ce site ne dépose aucun cookie et ne lit rien sur ton appareil. Voilà pourquoi tu ne vois pas de bandeau de consentement.</p></div>
-  <figure class="scene s-office b-white" data-tag="🍪 Zéro cookie"><i class="burst"></i><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts (illustration)" loading="lazy" width="380" height="800"><span class="sticker">Sans bandeau</span></figure></header>
-  <section class="content-card">
+  <section class="prose">
     <h2>Ce que le site utilise</h2>
     <div class="table-wrap"><table class="legal-table">
       <thead><tr><th>Élément</th><th>Rôle</th><th>Stockage sur ton appareil</th></tr></thead>
@@ -580,11 +566,10 @@
 </div>
 </article>
 
-<article class="page bg-sand is-legal" id="mentions" aria-labelledby="mentions-t">
+<article class="page p-blush is-legal" id="mentions" aria-labelledby="mentions-t">
+<header class="ph"><div class="container ph-grid"><div><h1 id="mentions-t">Mentions légales</h1><p>Éditeur, directeur de la publication et hébergeur du site (article 6 de la loi pour la confiance dans l'économie numérique).</p></div></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg></header>
 <div class="container">
-  <header class="sp-hero"><div><span class="kicker k-plain">Mentions légales</span><h1 id="mentions-t">Mentions légales</h1><p>Éditeur, directeur de la publication et hébergeur du site (article 6 de la loi pour la confiance dans l'économie numérique).</p></div>
-  <figure class="scene s-city b-white" data-tag="⚖️ Infos légales"><i class="burst"></i><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté (illustration)" loading="lazy" width="380" height="800"><span class="sticker">Infos légales</span></figure></header>
-  <section class="content-card">
+  <section class="prose">
     <h2>Éditeur</h2>
     <p>Marque : Scillon (nom provisoire)<br>Raison sociale : <span data-c="seller">[à compléter]</span><br>Forme juridique et capital : <span data-c="form">[à compléter]</span> — <span data-c="capital">[à compléter]</span><br>Siège : <span data-c="address">[à compléter]</span><br>Immatriculation : <span data-c="rcs">[SIREN / RCS ou RNE]</span><br>TVA intracommunautaire : <span data-c="vat">[à compléter]</span><br>Directeur de la publication : <span data-c="director">[à compléter]</span><br>Contact : <span data-c="email">[e-mail]</span> — <span data-c="phone">[téléphone]</span></p>
     <h2>Hébergeur</h2>
@@ -601,26 +586,35 @@
 
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-cols" aria-label="Plan du site">
-      <div><h2>Une question ?</h2><ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Nous contacter</a></li><li><a href="#sav">SAV &amp; garanties</a></li></ul></div>
-      <div><h2>Nos services</h2><ul><li><a href="#livraison">Livraison</a></li><li><a href="#retours">Retours &amp; remboursements</a></li><li><a href="#renoncer">Renoncer au contrat ici</a></li><li><a href="#revendeur">Devenir revendeur</a></li></ul></div>
-      <div><h2>Scillon</h2><ul><li><a href="#pourquoi-nous">Qui sommes-nous ?</a></li><li><a href="#packs">Nos packs</a></li><li><a href="#conception">La bouteille</a></li></ul></div>
-      <div><h2>Légal</h2><ul><li><a href="#mentions">Mentions légales</a></li><li><a href="#cgv">CGV</a></li><li><a href="#cgu">Conditions d'utilisation</a></li><li><a href="#confidentialite">Confidentialité</a></li><li><a href="#cookies">Cookies</a></li></ul></div>
-    </nav>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo is-light" href="#accueil" aria-label="Scillon, retour à l'accueil"><span class="logo-text">Sc<span class="logo-i"><svg aria-hidden="true"><use href="#drop"/></svg></span>llon</span></a>
+        <p>Des bouteilles isothermes colorées, pensées en France pour les journées qui bougent. La boutique ouvre bientôt.</p>
+      </div>
+      <nav class="footer-cols" aria-label="Plan du site">
+        <div><h2>Aide</h2><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Nous écrire</a></li><li><a href="#sav">SAV et garanties</a></li><li><a href="#livraison">Livraison</a></li></ul></div>
+        <div><h2>Commandes</h2><ul><li><a href="#retours">Retours et remboursements</a></li><li><a href="#renoncer">Renoncer au contrat ici</a></li><li><a href="#revendeur">Devenir revendeur</a></li></ul></div>
+        <div><h2>Légal</h2><ul><li><a href="#mentions">Mentions légales</a></li><li><a href="#cgv">Conditions de vente</a></li><li><a href="#cgu">Conditions d'utilisation</a></li><li><a href="#confidentialite">Confidentialité</a></li><li><a href="#cookies">Cookies</a></li></ul></div>
+      </nav>
+    </div>
     <div class="footer-bottom">
-      <p class="privacy-badge">🍪 Zéro cookie • zéro traceur • données minimales</p>
-      <nav aria-label="Liens légaux"><a href="#cgv">Conditions de vente</a><a href="#confidentialite">Confidentialité</a><a href="#droits">Mes droits RGPD</a><a href="#mentions">Mentions légales</a></nav>
-      <p>© 2026 Scillon (démo)<a class="back-top" href="#haut" aria-label="Remonter en haut de page">↑</a></p>
+      <p>© 2026 Scillon, site de démonstration. Aucun cookie, aucun traceur, le minimum de données.</p>
+      <a class="back-top" href="#haut" aria-label="Remonter en haut de page"><svg aria-hidden="true"><use href="#drop"/></svg></a>
     </div>
   </div>
 </footer>
+
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true">
+  <p><strong class="js-color">Vanille &amp; Basalte</strong> 23,90 €</p>
+  <button type="button" class="btn-primary" data-add="Scillon Solo" data-price="23.90" tabindex="-1">Ajouter au panier</button>
+</div>
 
 <!-- Panier (démonstration : paiement désactivé, aucune donnée personnelle demandée) -->
 <div class="cart-overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cart-t">
   <div class="cart-head"><h2 id="cart-t">Panier</h2><button type="button" class="close-btn" id="closeCartBtn" aria-label="Fermer le panier">✕</button></div>
   <div class="cart-scroll">
-    <p class="demo-alert demo-only">⚠️ Démonstration — ventes non ouvertes</p>
+    <p class="demo-alert demo-only">Démonstration : ventes non ouvertes.</p>
     <div class="ship"><p id="shipMsg" aria-live="polite"></p><progress id="shipBar" max="40" value="0" aria-label="Progression vers la livraison offerte"></progress></div>
     <ul class="cart-items" id="cartItems"></ul>
   </div>
