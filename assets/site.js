@@ -127,13 +127,100 @@
   };
   source.src = SRC;
 
-  /* 3. Coloris : carrousel du hero, onglets et bloc d'achat synchronisés */
+  /* 3 bis. Bouteille 3D « maison » : volume de révolution dessiné en canvas 2D, sans librairie.
+     Silhouette, éclairage et coordonnées de texture sont calculés une seule fois ; chaque image
+     ne fait ensuite qu'une lecture de texture par pixel visible (30 images/s au plus, pause hors écran). */
+  const BODY = [[241, 228, 214], [176, 232, 206], [255, 190, 170], [216, 200, 250]];
+  function bottle3D(cv) {
+    const W = cv.width, H = cv.height, cx = W / 2, rb = W * .34, TW = 512;
+    const ctx = cv.getContext('2d'), off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const octx = off.getContext('2d'), img = octx.createImageData(W, H), out = img.data;
+    // Profil (rayon en px selon la ligne) : bec, bouchon arrondi, joint, corps arrondi en bas
+    const round = (d, k) => d >= k ? 1 : Math.sqrt(1 - ((k - d) / k) ** 2);
+    const prof = y => {
+      const t = y / H;
+      if (t < .1 || t > .975) return 0;
+      if (t < .15) return rb * .36 * round((t - .1) * H, H * .012);
+      if (t < .3) return rb * .99 * (.86 + .14 * round((t - .15) * H, H * .03));
+      if (t < .313) return rb * .93;
+      return rb * (.9 + .1 * round((t - .313) * H, H * .02)) * round((.975 - t) * H, H * .045);
+    };
+    const R = new Float32Array(H + 2);
+    for (let y = 0; y <= H + 1; y++) R[y] = prof(y);
+    // Lumière en haut à gauche, devant ; reflet spéculaire (demi-vecteur)
+    const L = [-.5, -.42, .76], Hv = [-.27, -.23, .93], idx = [], u0 = [], row = [], sh = [], sp = [], al = [];
+    for (let y = 0; y < H; y++) {
+      const r = R[y]; if (r < .5) continue;
+      const slope = (R[y + 1] - R[Math.max(0, y - 1)]) / 2, ny = -slope / Math.hypot(1, slope), k = Math.sqrt(1 - ny * ny);
+      for (let x = Math.floor(cx - r - 1); x <= Math.ceil(cx + r + 1); x++) {
+        const dx = x + .5 - cx, cov = Math.min(1, r - Math.abs(dx) + .5);
+        if (cov <= 0) continue;
+        const nx = Math.max(-1, Math.min(1, dx / r)), nz = Math.sqrt(1 - nx * nx), n = [nx * k, ny, nz * k];
+        const diff = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
+        const spec = Math.max(0, n[0] * Hv[0] + n[1] * Hv[1] + n[2] * Hv[2]) ** 36;
+        idx.push(y * W + x); row.push(y); u0.push(Math.round(Math.asin(nx) / (2 * Math.PI) * TW) + TW * 64);
+        sh.push(Math.round((.3 + .78 * diff) * 256 * (.75 + .25 * nz))); sp.push(Math.round(spec * 255)); al.push(Math.round(cov * 255));
+      }
+    }
+    const I = Int32Array.from(idx), U = Int32Array.from(u0), V = Int32Array.from(row), S = Uint16Array.from(sh), P = Uint8Array.from(sp), A = Uint8Array.from(al);
+    const tex = new Uint8Array(TW * H * 4);
+    function paintTex(c) { // matières : corps satiné, grip vague mat, rainures, languette corail, loquet
+      const mix = (a, f) => [a[0] * f, a[1] * f, a[2] * f];
+      for (let y = 0; y < H; y++) {
+        const t = y / H;
+        for (let i = 0; i < TW; i++) {
+          const u = i / TW, us = u > .5 ? u - 1 : u;
+          let col = c, gl = 130;
+          if (t < .15) col = mix(c, .9);
+          else if (t < .3) {
+            const lu = Math.abs(us), lt = t - .175;
+            if (lu < .065 && lt > 0 && lt < .08) col = (lu > .056 || lt < .007 || lt > .073) ? mix(c, .55) : (lu < .03 && lt > .025 && lt < .058) ? mix(c, .84) : mix(c, .97);
+            if (Math.hypot((Math.abs(us) - .25) * 1.07, t - .205) < .018) { col = [226, 103, 72]; gl = 90; } // pivots de l'anse
+          } else if (t < .313) { col = mix(c, .7); gl = 30; }
+          else {
+            const b = .67 - .22 * Math.sin(2 * Math.PI * u + .5) + .02 * Math.sin(6 * Math.PI * u), d = t - b;
+            if (d > 0) {
+              col = [82, 82, 88]; gl = 30;
+              if (d > .02 && d < .13 && d % .028 < .003) col = [118, 118, 126];
+              if (us > .06 && us < .15 && t > .884 && t < .9) { col = [226, 103, 72]; gl = 60; }
+            } else if (d > -.004) col = mix(c, .8);
+          }
+          const o = (y * TW + i) * 4;
+          tex[o] = col[0]; tex[o + 1] = col[1]; tex[o + 2] = col[2]; tex[o + 3] = gl;
+        }
+      }
+    }
+    function draw(rot) {
+      const sft = Math.round(rot * TW);
+      for (let j = 0; j < I.length; j++) {
+        const o = ((V[j] * TW) + ((U[j] + sft) & (TW - 1))) * 4, p = I[j] * 4, s = S[j], h = P[j] * tex[o + 3] >> 8;
+        out[p] = (tex[o] * s >> 8) + h; out[p + 1] = (tex[o + 1] * s >> 8) + h; out[p + 2] = (tex[o + 2] * s >> 8) + h; out[p + 3] = A[j];
+      }
+      octx.putImageData(img, 0, 0);
+      // Anse : arc dans un plan qui tourne avec la bouteille ; la moitié arrière passe derrière le bouchon
+      const a = 2 * Math.PI * rot, rx = Math.abs(rb * .99 * Math.cos(a)), yk = H * .205, hh = H * .19, back = Math.sin(a) > 0;
+      const arc = (from, to) => {
+        ctx.beginPath(); ctx.ellipse(cx, yk, Math.max(rx, .5), hh, 0, from, to);
+        ctx.lineWidth = W * .085; ctx.strokeStyle = '#4A4A50'; ctx.stroke();
+        ctx.lineWidth = W * .022; ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.stroke();
+      };
+      const left = Math.cos(a) > 0 ? back : !back; // la moitié gauche est-elle derrière ?
+      ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+      if (left) arc(Math.PI, 1.5 * Math.PI); else arc(1.5 * Math.PI, 2 * Math.PI);
+      ctx.drawImage(off, 0, 0);
+      if (left) arc(1.5 * Math.PI, 2 * Math.PI); else arc(Math.PI, 1.5 * Math.PI);
+    }
+    return { paintTex, draw };
+  }
+
+  /* 3. Coloris : bouteille 3D, coloris en fond, onglets et bloc d'achat synchronisés */
   let active = 0;
   const LIGHT = ['#F3E1D3', '#BFEAD7', '#FFC3B0', '#DDD0FA'], ACCENT = ['#D6237F', '#1B9C73', '#FF5A36', '#7C4DFF'];
   function setColor(i) {
     active = (i + 4) % 4;
     const name = NAMES[active];
-    $$('.carousel-item').forEach((el, k) => { el.className = `carousel-item pos-${(k - active + 4) % 4}`; });
+    paintSpin();
     $$('.tab, .swatch').forEach(el => el.setAttribute('aria-pressed', +el.dataset.idx === active));
     $$('#flavorName, .js-color').forEach(el => { el.textContent = name; });
     const root = document.documentElement.style;
@@ -144,10 +231,54 @@
     $('#buyImg').alt = `Bouteille isotherme Scillon 600 ml coloris ${name}, vue de face`;
     $('#anatomyImg').alt = `Bouteille isotherme Scillon ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
-  $$('.carousel-item, .tab, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
-  let x0 = null; // glisser au doigt sur le carrousel
-  $('#stage').addEventListener('pointerdown', e => { x0 = e.clientX; });
-  $('#stage').addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) setColor(active + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+  $$('.ghost, .tab, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
+
+  // Rotation : 30 images/s au plus, seulement quand le haut de page est visible ; glisser pour tourner
+  const cv = $('#spin'), ghosts = $$('.ghost'), ghostSrc = [];
+  let spin = null, rot = .06, vel = 0, drag = null, last = 0, seen = true, frame = 0;
+  const loop = ts => {
+    frame = 0;
+    if (!seen || !spin) return;
+    if (ts - last > 32) {
+      const dt = Math.min(ts - last, 100) / 1000; last = ts;
+      if (!drag) { rot += (reduced ? 0 : dt * .13) + vel; vel *= .9; }
+      spin.draw(rot);
+    }
+    if (!reduced || drag || Math.abs(vel) > 1e-4) frame = requestAnimationFrame(loop);
+  };
+  const kick = () => { if (!frame) frame = requestAnimationFrame(loop); };
+  function paintSpin() {
+    if (!spin) return;
+    spin.paintTex(BODY[active]); spin.draw(rot);
+    cv.setAttribute('aria-label', `Bouteille isotherme Scillon 600 ml coloris ${NAMES[active]}, rendu 3D en rotation : faire glisser pour la tourner`);
+    ghosts.forEach((g, k) => {
+      const c = (active + 1 + k) % 4;
+      g.dataset.idx = c; g.setAttribute('aria-label', `Coloris ${NAMES[c]}`);
+      if (ghostSrc[c]) g.firstChild.src = ghostSrc[c];
+    });
+  }
+  function setupSpin() {
+    const k = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.offsetWidth * k), h = Math.round(cv.offsetHeight * k);
+    if (!w || (spin && cv.width === w)) return;
+    cv.width = w; cv.height = h; spin = bottle3D(cv); paintSpin(); kick();
+    if (!ghostSrc.length) setTimeout(() => { // coloris de fond : rendus une fois, puis images fixes
+      const c = document.createElement('canvas'); c.width = Math.round(150 * k); c.height = Math.round(300 * k);
+      const b = bottle3D(c);
+      BODY.forEach((rgb, i) => { b.paintTex(rgb); b.draw(.1 + i * .07); ghostSrc[i] = c.toDataURL(); });
+      paintSpin();
+    }, 300);
+  }
+  try { setupSpin(); } catch (err) { cv.hidden = true; }
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(setupSpin, 200); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe($('#stage'));
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot, t: e.timeStamp }; vel = 0; cv.setPointerCapture(e.pointerId); kick(); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const nr = drag.r - (e.clientX - drag.x) / (cv.offsetWidth * 2.1);
+    vel = Math.max(-.03, Math.min(.03, (nr - rot) * .5)); rot = nr;
+  });
+  const drop = () => { drag = null; kick(); };
+  cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
 
   /* Mascotte Glou : les yeux suivent le pointeur, une astuce à chaque clic */
   const glou = $('#glou'), says = $('#glouSays'), glous = $$('.glou');
