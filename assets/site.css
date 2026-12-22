@@ -92,7 +92,7 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 @media (max-width:600px){.hero-title{font-size:min(8.9vw,3rem)}.hero-title em{-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}}
 .hero-desc{font-size:1.1rem;line-height:1.6;color:var(--ink);font-weight:500;max-width:470px;margin-bottom:30px}
 .hero-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.btn-hero{display:inline-flex;background:var(--yellow);color:var(--ink);border-radius:var(--pill);padding:17px 34px;font-weight:800;text-decoration:none;border:var(--edge);box-shadow:var(--pop);transition:transform .2s var(--spring),box-shadow .2s}
+.btn-hero{font:inherit;font-size:1rem;font-weight:800;cursor:pointer;display:inline-flex;background:var(--yellow);color:var(--ink);border-radius:var(--pill);padding:17px 34px;font-weight:800;text-decoration:none;border:var(--edge);box-shadow:var(--pop);transition:transform .2s var(--spring),box-shadow .2s}
 .btn-hero:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:8px 8px 0 var(--ink)}
 .btn-hero:active,.btn-primary:active,.btn-pack:active{transform:translate(3px,3px);box-shadow:none}
 .link-under{font-weight:800;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:3px;transition:background-size .3s var(--fluid)}
@@ -127,7 +127,7 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .tab::before{content:'';width:11px;height:21px;background:linear-gradient(115deg,var(--a) 52%,var(--b) 52%);-webkit-mask:var(--bottle) center/contain no-repeat;mask:var(--bottle) center/contain no-repeat}
 .tab:hover,.tab[aria-pressed=true]{background-size:100% 3px}
 .wave{position:absolute;left:0;bottom:-1px;width:100%;height:70px;fill:#fff;pointer-events:none}
-.to-violet{fill:var(--violet)}.to-blush{fill:var(--blush)}.to-ink{fill:var(--ink)}
+.to-yellow{fill:var(--yellow)}.to-violet{fill:var(--violet)}.to-blush{fill:var(--blush)}.to-ink{fill:var(--ink)}
 
 /* 7. Sections */
 .section-block{padding:90px 0 120px;position:relative;overflow:hidden;scroll-margin-top:60px}
@@ -143,6 +143,7 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 @keyframes glow{50%{opacity:.48;transform:translate(-50%,-50%) scale(1.12)}}
 
 /* 8. Bloc d'achat */
+.buy-facts a,.details a{color:inherit;font-weight:700}
 .buy{background:#fff}
 .buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 @media (max-width:880px){.buy-grid{grid-template-columns:1fr;gap:24px}}
@@ -161,7 +162,6 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .btn-buy{width:100%;max-width:440px}
 .buy-facts{list-style:none;margin-top:26px;max-width:440px}
 .buy-facts li{padding:13px 0;border-top:1px solid rgba(20,20,22,.12);font-size:.92rem;line-height:1.5}
-.buy-facts a,.details a{color:inherit;font-weight:700}
 
 /* 9. Ambiances : défilement horizontal */
 .lifestyle-block{background:var(--violet);color:#fff;padding-bottom:40px}
@@ -183,10 +183,9 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .s-city{background:var(--blush)}
 .cut{position:relative;z-index:3;height:285px;width:auto;max-width:90%;margin-bottom:24px;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.16))}
 
-.ribbons{position:relative;height:170px;overflow:hidden;background:linear-gradient(var(--violet) 50%,var(--yellow) 50%)}
+.ribbons{position:relative;height:130px;overflow:hidden;background:linear-gradient(var(--violet) 50%,var(--blush) 50%)}
 .rb{position:absolute;left:-5%;width:110%;top:50%;padding:12px 0;border-block:var(--edge);overflow:hidden;font:800 clamp(1.1rem,2.2vw,1.7rem) 'Syne',sans-serif;text-transform:uppercase;white-space:nowrap}
 .rb span{display:inline-block;padding-right:.3em;animation:marquee 30s linear infinite}
-.rb-1{background:var(--pink);transform:translateY(-50%) rotate(-4deg)}
 .rb-2{background:var(--ink);color:var(--yellow);transform:translateY(-50%) rotate(3deg)}
 .rb-2 span{animation-direction:reverse}
 
@@ -214,6 +213,21 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .safety summary{font-weight:800;cursor:pointer}
 .safety dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px}
 .safety dt{font-weight:700}.safety dd{color:#3D3A45}
+
+/* 10 bis. Bouchon et anse : loupe 3D */
+.cap-block{background:#fff;padding-top:20px}
+.sec-lead{color:var(--muted);line-height:1.6;max-width:520px;margin-top:14px}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cap-grid>*{min-width:0}
+@media (max-width:920px){.cap-grid{grid-template-columns:1fr}.cap-zoom{order:-1;padding:20px 10px 56px}}
+.cap-zoom{position:relative;display:flex;justify-content:center;padding:20px 40px 60px}
+.loupe{position:relative;width:min(440px,78vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--yellow);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);z-index:2}
+.cap-zoom::after{content:'';position:absolute;z-index:1;width:34px;height:150px;background:var(--ink);border-radius:18px;left:calc(50% + min(170px,30vw));top:calc(20px + min(380px,67vw));rotate:-45deg;transform-origin:top center}
+.loupe canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.loupe canvas:active{cursor:grabbing}
+.loupe .spin-fallback{height:100%;width:auto;max-width:none}
+.z1{top:6%;left:0;z-index:3}.z2{bottom:12%;right:6%;z-index:3;transform:rotate(3deg);background:var(--pink)}
+.cap-zoom .note::after{display:none}
 
 /* 11. Packs : comparateur */
 .packs-block{background:var(--blush);padding-bottom:120px}

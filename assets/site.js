@@ -131,20 +131,20 @@
      Silhouette, éclairage et coordonnées de texture sont calculés une seule fois ; chaque image
      ne fait ensuite qu'une lecture de texture par pixel visible (30 images/s au plus, pause hors écran). */
   const BODY = [[241, 228, 214], [176, 232, 206], [255, 190, 170], [216, 200, 250]];
-  function bottle3D(cv) {
-    const W = cv.width, H = cv.height, cx = W / 2, rb = W * .34, TW = 512;
+  function bottle3D(cv, o = {}) { // o.h : hauteur virtuelle de la bouteille, o.top : décalage (zoom)
+    const W = cv.width, H = cv.height, VH = o.h || H, OY = o.top || 0, U2 = VH / 2, cx = W / 2, rb = U2 * .34, TW = 512;
     const ctx = cv.getContext('2d'), off = document.createElement('canvas');
     off.width = W; off.height = H;
     const octx = off.getContext('2d'), img = octx.createImageData(W, H), out = img.data;
     // Profil (rayon en px selon la ligne) : bec, bouchon arrondi, joint, corps arrondi en bas
     const round = (d, k) => d >= k ? 1 : Math.sqrt(1 - ((k - d) / k) ** 2);
     const prof = y => {
-      const t = y / H;
+      const t = (y + OY) / VH;
       if (t < .1 || t > .975) return 0;
-      if (t < .15) return rb * .36 * round((t - .1) * H, H * .012);
-      if (t < .3) return rb * .99 * (.86 + .14 * round((t - .15) * H, H * .03));
+      if (t < .15) return rb * .36 * round((t - .1) * VH, VH * .012);
+      if (t < .3) return rb * .99 * (.86 + .14 * round((t - .15) * VH, VH * .03));
       if (t < .313) return rb * .93;
-      return rb * (.9 + .1 * round((t - .313) * H, H * .02)) * round((.975 - t) * H, H * .045);
+      return rb * (.9 + .1 * round((t - .313) * VH, VH * .02)) * round((.975 - t) * VH, VH * .045);
     };
     const R = new Float32Array(H + 2);
     for (let y = 0; y <= H + 1; y++) R[y] = prof(y);
@@ -168,7 +168,7 @@
     function paintTex(c) { // matières : corps satiné, grip vague mat, rainures, languette corail, loquet
       const mix = (a, f) => [a[0] * f, a[1] * f, a[2] * f];
       for (let y = 0; y < H; y++) {
-        const t = y / H;
+        const t = (y + OY) / VH;
         for (let i = 0; i < TW; i++) {
           const u = i / TW, us = u > .5 ? u - 1 : u;
           let col = c, gl = 130;
@@ -199,11 +199,11 @@
       }
       octx.putImageData(img, 0, 0);
       // Anse : arc dans un plan qui tourne avec la bouteille ; la moitié arrière passe derrière le bouchon
-      const a = 2 * Math.PI * rot, rx = Math.abs(rb * .99 * Math.cos(a)), yk = H * .205, hh = H * .19, back = Math.sin(a) > 0;
+      const a = 2 * Math.PI * rot, rx = Math.abs(rb * .99 * Math.cos(a)), yk = VH * .205 - OY, hh = VH * .19, back = Math.sin(a) > 0;
       const arc = (from, to) => {
         ctx.beginPath(); ctx.ellipse(cx, yk, Math.max(rx, .5), hh, 0, from, to);
-        ctx.lineWidth = W * .085; ctx.strokeStyle = '#4A4A50'; ctx.stroke();
-        ctx.lineWidth = W * .022; ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.stroke();
+        ctx.lineWidth = U2 * .085; ctx.strokeStyle = '#4A4A50'; ctx.stroke();
+        ctx.lineWidth = U2 * .022; ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.stroke();
       };
       const left = Math.cos(a) > 0 ? back : !back; // la moitié gauche est-elle derrière ?
       ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
@@ -229,6 +229,7 @@
     $('.buy-media').style.setProperty('--a', LIGHT[active]);
     for (const el of [$('#buyImg'), $('#anatomyImg')]) if (imgs['f' + active]) el.src = imgs['f' + active];
     $('#buyImg').alt = `Bouteille isotherme Scillon 600 ml coloris ${name}, vue de face`;
+    if (cap) { cap.paintTex(BODY[active]); capKick(); }
     $('#anatomyImg').alt = `Bouteille isotherme Scillon ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
   $$('.ghost, .tab, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
@@ -269,7 +270,25 @@
     }, 300);
   }
   try { setupSpin(); } catch (err) { cv.hidden = true; }
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(setupSpin, 200); });
+  const capCv = $('#capCv'), capSec = $('#bouchon');
+  let cap = null, capRot = 0, capDrag = null, capFrame = 0, capSeen = false;
+  const drawCap = () => {
+    capFrame = 0;
+    const r = capSec.getBoundingClientRect(), pr = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+    cap.draw(-.22 + pr * .44 + capRot); // la loupe tourne au fil du défilement
+  };
+  function capKick() { if (cap && !capFrame) capFrame = requestAnimationFrame(drawCap); }
+  function setupCap() {
+    const k = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(capCv.offsetWidth * k);
+    if (!w || (cap && capCv.width === w)) return;
+    capCv.width = capCv.height = w; cap = bottle3D(capCv, { h: w * 2.1, top: -w * .08 }); cap.paintTex(BODY[active]); capKick();
+  }
+  new IntersectionObserver(([e]) => { capSeen = e.isIntersecting; if (capSeen) { try { setupCap(); } catch (err) { capCv.hidden = true; } } }).observe(capCv);
+  addEventListener('scroll', () => { if (capSeen) capKick(); }, { passive: true });
+  capCv.addEventListener('pointerdown', e => { capDrag = { x: e.clientX, r: capRot }; capCv.setPointerCapture(e.pointerId); });
+  capCv.addEventListener('pointermove', e => { if (capDrag) { capRot = capDrag.r - (e.clientX - capDrag.x) / (capCv.offsetWidth * 1.4); capKick(); } });
+  capCv.addEventListener('pointerup', () => { capDrag = null; });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { setupSpin(); if (cap) setupCap(); }, 200); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe($('#stage'));
   cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot, t: e.timeStamp }; vel = 0; cv.setPointerCapture(e.pointerId); kick(); });
   cv.addEventListener('pointermove', e => {

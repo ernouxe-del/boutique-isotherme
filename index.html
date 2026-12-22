@@ -151,29 +151,27 @@
         </ul>
       </div>
     </div>
-    <svg class="wave to-violet" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section>
 
-  <section class="section-block lifestyle-block" id="quotidien" aria-labelledby="quotidien-t">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="sec-title reveal" id="quotidien-t" data-anim="up">Du bureau à la salle, sans changer de bouteille.</h2>
-        <div class="scene-tabs reveal" data-anim="up" role="group" aria-label="Choisir une ambiance">
-          <button type="button" data-go="0" aria-pressed="true">Bureau</button><button type="button" data-go="1" aria-pressed="false">Sport</button><button type="button" data-go="2" aria-pressed="false">Week-end</button>
-        </div>
+  <section class="section-block cap-block" id="bouchon" aria-labelledby="bouchon-t">
+    <div class="container cap-grid">
+      <div class="reveal" data-anim="left">
+        <h2 class="sec-title" id="bouchon-t">Tout se passe en haut.</h2>
+        <p class="sec-lead">Le bouchon, c'est la partie que tu touches du matin au soir. Alors on l'a dessiné pour qu'il se manipule d'une seule main, même avec un sac sur l'épaule.</p>
+        <dl class="details">
+          <div><dt>Le loquet frontal</dt><dd>Un appui du pouce et le bec se libère. Pas de bouchon à dévisser, pas de capuchon qui roule sous le siège du métro. Un clic pour refermer.</dd></div>
+          <div><dt>Le bec</dt><dd>Il dépasse juste assez pour boire sans coller les lèvres au bouchon. L'étanchéité sera testée avant la mise en vente.</dd></div>
+          <div><dt>L'anse souple</dt><dd>Elle pivote sur deux points d'attache : relevée, tu portes la bouteille au bout du doigt ou tu l'accroches au sac ; rabattue, elle ne te gêne pas quand tu bois.</dd></div>
+        </dl>
       </div>
+      <figure class="cap-zoom reveal" data-anim="right">
+        <div class="loupe"><canvas id="capCv" width="440" height="440" role="img" aria-label="Zoom 3D sur le bouchon Scillon : loquet frontal, bec et anse. Faire glisser pour le tourner."></canvas><img class="spin-fallback" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon vue de face, de trois quarts, de côté et de dos" loading="lazy" width="1774" height="887"></div>
+        <figcaption class="note z1">zoom sur le bouchon</figcaption>
+        <span class="note z2" aria-hidden="true">fais-le tourner</span>
+      </figure>
     </div>
-    <div class="scene-track" id="sceneTrack" tabindex="0" aria-label="Ambiances, faire défiler horizontalement">
-      <figure class="scene-panel s-office"><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts, posée sur un bureau (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Elle se glisse partout où ton sac passe.</h3><p>Sa base effilée tient dans un porte-gobelet comme dans la poche latérale d'un sac à dos.</p></figcaption></figure>
-      <figure class="scene-panel s-sport"><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face, ambiance salle de sport (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Un pouce suffit pour l'ouvrir entre deux séries.</h3><p>Le loquet frontal se manipule d'une main et le manchon strié ne glisse pas, même les mains moites.</p></figcaption></figure>
-      <figure class="scene-panel s-city"><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté avec son anse relevée, ambiance ville (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Accroche-la au sac, ou porte-la au bout du doigt.</h3><p>L'anse souple est intégrée au bouchon et se rabat quand tu bois.</p></figcaption></figure>
-    </div>
+    <svg class="wave to-yellow" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section>
-
-  <div class="ribbons" aria-hidden="true">
-    <p class="rb rb-1"><span>Garde le froid · Garde le chaud · Bois plus · Jette moins · Garde le froid · Garde le chaud · Bois plus · Jette moins · Garde le froid · Garde le chaud · Bois plus · Jette moins · Garde le froid · Garde le chaud · Bois plus · Jette moins · </span></p>
-    <p class="rb rb-2"><span>Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · </span></p>
-  </div>
 
   <section class="section-block specs-block" id="conception" aria-labelledby="conception-t">
     <div class="container anatomy-grid">
@@ -186,7 +184,6 @@
       <div class="reveal" data-anim="right">
         <h2 class="sec-title" id="conception-t">Chaque détail a une raison d'être.</h2>
         <dl class="details">
-          <div><dt>Le loquet frontal</dt><dd>Un bouton-poussoir ouvre le bec sans dévisser, et l'anse se rabat pour ne pas te gêner. L'étanchéité sera testée avant la mise en vente.</dd></div>
           <div><dt>La double paroi</dt><dd>Un corps isotherme envisagé en acier inoxydable. Matériaux au contact des aliments et tenue au chaud comme au froid seront validés par la documentation du fabricant.</dd></div>
           <div><dt>Le grip vague</dt><dd>Une gaine en silicone texturée qui épouse la main et protège la bouteille des chocs du quotidien.</dd></div>
         </dl>
@@ -208,8 +205,28 @@
         </details>
       </div>
     </div>
-    <svg class="wave to-blush" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
+    <svg class="wave to-violet" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section>
+
+  <section class="section-block lifestyle-block" id="quotidien" aria-labelledby="quotidien-t">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title reveal" id="quotidien-t" data-anim="up">Du bureau à la salle, sans changer de bouteille.</h2>
+        <div class="scene-tabs reveal" data-anim="up" role="group" aria-label="Choisir une ambiance">
+          <button type="button" data-go="0" aria-pressed="true">Bureau</button><button type="button" data-go="1" aria-pressed="false">Sport</button><button type="button" data-go="2" aria-pressed="false">Week-end</button>
+        </div>
+      </div>
+    </div>
+    <div class="scene-track" id="sceneTrack" tabindex="0" aria-label="Ambiances, faire défiler horizontalement">
+      <figure class="scene-panel s-office"><img class="cut" data-img="s0" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Vanille &amp; Basalte vue de trois quarts, posée sur un bureau (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Elle se glisse partout où ton sac passe.</h3><p>Sa base effilée tient dans un porte-gobelet comme dans la poche latérale d'un sac à dos.</p></figcaption></figure>
+      <figure class="scene-panel s-sport"><img class="cut" data-img="s1" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Menthe Glaciale vue de face, ambiance salle de sport (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Un pouce suffit pour l'ouvrir entre deux séries.</h3><p>Le loquet frontal se manipule d'une main et le manchon strié ne glisse pas, même les mains moites.</p></figcaption></figure>
+      <figure class="scene-panel s-city"><img class="cut" data-img="s2" src="assets/scillon-bouteille.webp" alt="Bouteille Scillon Lilas Chill vue de côté avec son anse relevée, ambiance ville (illustration)" loading="lazy" width="380" height="800"><figcaption><h3>Accroche-la au sac, ou porte-la au bout du doigt.</h3><p>L'anse souple est intégrée au bouchon et se rabat quand tu bois.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="ribbons" aria-hidden="true">
+    <p class="rb rb-2"><span>Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · Vanille · Menthe · Pêche · Lilas · </span></p>
+  </div>
 
   <section class="section-block packs-block" id="packs" aria-labelledby="packs-t">
     <div class="bg-layer" aria-hidden="true"><div class="packs-glow"></div></div>
@@ -238,8 +255,7 @@
       <p class="packs-note">Prix projet en euros TTC, comparés au prix des mêmes bouteilles achetées à l'unité. Tarifs et seuil de livraison offerte encore prévisionnels.</p>
     </div>
     <svg class="wave to-ink" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
-  </section>
-</main>
+  </section></main>
 
 <!-- ================= PAGES (affichées via l'ancre de l'URL : #cgv, #faq…, sans JS) ================= -->
 <div id="pages">
@@ -257,8 +273,7 @@
     <h2>Avant d'ouvrir la boutique</h2>
     <p>Rien ne sera vendu tant que les tests (étanchéité, tenue au chaud et au froid, contact alimentaire), les prestataires et le cadre légal ne sont pas validés. Ce site est une démonstration : tu peux tout explorer, rien n'est débité.</p>
     <a class="btn-primary" href="#acheter">Choisir mon coloris</a>
-  </section>
-</div>
+  </section></div>
 </article>
 
 <article class="page p-yellow" id="faq" aria-labelledby="faq-t">
