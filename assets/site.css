@@ -82,7 +82,7 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .wave-back{animation:waveA 3.1s linear infinite reverse}
 
 /* 6. Hero + carrousel */
-.hero-block{background:var(--pink);padding:150px 0 110px;min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-block{background:var(--pink);padding:150px 0 110px;min-height:min(92vh,840px);display:flex;align-items:center;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:32px;align-items:center}
 @media (max-width:980px){.hero-block{padding:130px 0 90px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:28px}}
 .hero-left{max-width:610px;min-width:0}
