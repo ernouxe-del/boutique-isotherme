@@ -319,9 +319,13 @@
   /* 4. Ambiances : onglets reliés au défilement horizontal */
   const track = $('#sceneTrack'), panels = $$('.scene-panel', track), sceneBtns = $$('[data-go]');
   sceneBtns.forEach(b => { b.onclick = () => track.scrollTo({ left: panels[b.dataset.go].offsetLeft - (track.clientWidth - panels[0].clientWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); });
+  const syncTabs = () => { // l'onglet actif suit le panneau le plus proche du centre
+    const c = track.scrollLeft + track.clientWidth / 2;
+    let k = 0; panels.forEach((p, i) => { if (Math.abs(p.offsetLeft + p.offsetWidth / 2 - c) < Math.abs(panels[k].offsetLeft + panels[k].offsetWidth / 2 - c)) k = i; });
+    sceneBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(syncTabs), { passive: true }); syncTabs();
   if ('IntersectionObserver' in window) {
-    const po = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) sceneBtns.forEach((b, k) => b.setAttribute('aria-pressed', panels[k] === e.target)); }), { root: track, threshold: .6 });
-    panels.forEach(p => po.observe(p));
     // Barre d'achat mobile : visible une fois le bouton principal dépassé
     const bar = $('#stickyBuy');
     new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0 && !pageOpen())).observe($('.btn-buy'));
