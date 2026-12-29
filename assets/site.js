@@ -233,23 +233,53 @@
     $('#anatomyImg').alt = `Bouteille isotherme Heli'Oz ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
   $$('.swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
-  // Changement de coloris fluide dans le haut de page : la bouteille glisse, change de teinte et tourne
-  let want = -1;
-  function swap(i, dir) {
-    i = (i + 4) % 4;
-    if (i === active && want < 0) return;
-    if (reduced || !spin || !seen || !cv.animate) return setColor(i);
-    if (want >= 0) { want = i; return; } // un clic pendant la transition : on garde le dernier choix
-    want = i;
-    const off = dir * 46, ease = 'cubic-bezier(.3,0,.7,1)';
-    $('.ghosts').animate([{ opacity: 1 }, { opacity: .35 }, { opacity: 1 }], { duration: 480, easing: ease });
-    cv.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-off}px) scale(.9)` }], { duration: 170, easing: 'ease-in' }).onfinish = () => {
-      setColor(want); want = -1; vel = dir * .025; kick();
-      cv.animate([{ opacity: 0, transform: `translateX(${off}px) scale(.9)` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+  // Carrousel des coloris : les quatre bouteilles restent visibles et tournent d'une place,
+  // toujours dans l'ordre Vanille, Menthe, Pêche, Lilas (gauche = précédent, centre = actif, droite = suivants)
+  const SLOT_OF = [0, 2, 3]; // fantôme k -> place : 0 gauche, 1 centre, 2 droite proche, 3 droite loin
+  let busy = false, queue = 0;
+  function slotBox(el) {
+    const cs = getComputedStyle(el);
+    return { left: el.offsetLeft + 'px', top: el.offsetTop + 'px', width: el.offsetWidth + 'px', height: el.offsetHeight + 'px', rotate: cs.rotate, translate: cs.translate };
+  }
+  function step(dir) {
+    if (reduced || !spin || !seen || !ghostSrc.length || !cv.animate) return setColor(active + dir);
+    if (busy) { queue += dir; return; }
+    busy = true;
+    const stage = $('#stage'), gs = $('.ghosts');
+    // places actuelles : 0 gauche, 1 centre (canvas), 2 droite proche, 3 droite loin
+    const boxes = [slotBox(ghosts[0]), slotBox(cv), slotBox(ghosts[1]), slotBox(ghosts[2])];
+    const LIT = 'brightness(1) saturate(1) drop-shadow(0 14px 14px rgba(27,16,48,0))', DIM = 'brightness(.84) saturate(.9) drop-shadow(0 14px 14px rgba(27,16,48,.3))';
+    const flyers = [];
+    for (let place = 0; place < 4; place++) {
+      const color = (active + place - 1 + 4) % 4, to = (place - dir + 4) % 4;
+      let el;
+      if (place === 1) { // la bouteille du centre part telle qu'elle est affichée
+        el = document.createElement('canvas'); el.width = cv.width; el.height = cv.height;
+        el.getContext('2d').drawImage(cv, 0, 0);
+      } else { el = new Image(); el.src = ghostSrc[color]; el.alt = ''; }
+      el.className = 'flyer';
+      Object.assign(el.style, boxes[place], { zIndex: to === 1 ? 11 : place === 1 ? 10 : (to === 0 && dir < 0) || (to === 3 && dir > 0) ? 1 : 5 });
+      stage.appendChild(el);
+      const f = place === 1 ? LIT : DIM, t = to === 1 ? LIT : DIM;
+      flyers.push(el.animate([{ ...boxes[place], filter: f }, { ...boxes[to], filter: t }], { duration: 560, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }));
+    }
+    cv.style.visibility = gs.style.visibility = 'hidden';
+    flyers[0].onfinish = () => {
+      const next = (active + dir + 4) % 4;
+      rot = .1 + next * .07; // même angle que l'image qui arrive au centre : aucun saut
+      setColor(next);
+      cv.style.visibility = gs.style.visibility = '';
+      requestAnimationFrame(() => { $$('.flyer', stage).forEach(el => el.remove()); });
+      vel = 0; kick(); busy = false;
+      if (queue) { const d = Math.sign(queue); queue -= d; step(d); }
     };
   }
-  $$('.ghost, .tab').forEach(el => { el.onclick = () => { const i = +el.dataset.idx; swap(i, ((i - active + 4) % 4) <= 2 ? 1 : -1); }; });
-  $$('.spin-arrow').forEach(el => { el.onclick = () => { const d = +el.dataset.step; swap((want >= 0 ? want : active) + d, d); }; });
+  function swap(i) {
+    const d = ((i - active) % 4 + 4) % 4;
+    if (d === 1) step(1); else if (d === 3) step(-1); else if (d === 2) { queue += 1; step(1); }
+  }
+  $$('.ghost, .tab').forEach(el => { el.onclick = () => swap(+el.dataset.idx); });
+  $$('.spin-arrow').forEach(el => { el.onclick = () => step(+el.dataset.step); });
 
   // Rotation : 30 images/s au plus, seulement quand le haut de page est visible ; glisser pour tourner
   const cv = $('#spin'), ghosts = $$('.ghost'), ghostSrc = [];
@@ -270,7 +300,7 @@
     spin.paintTex(BODY[active]); spin.draw(rot);
     cv.setAttribute('aria-label', `Bouteille isotherme Heli'Oz 600 ml coloris ${NAMES[active]}, rendu 3D en rotation : faire glisser pour la tourner`);
     ghosts.forEach((g, k) => {
-      const c = (active + 1 + k) % 4;
+      const c = (active + SLOT_OF[k] - 1 + 4) % 4; // gauche : précédent ; droite : les deux suivants
       g.dataset.idx = c; g.setAttribute('aria-label', `Coloris ${NAMES[c]}`);
       if (ghostSrc[c]) g.firstChild.src = ghostSrc[c];
     });
