@@ -377,15 +377,32 @@
     });
   }, { passive: true });
 
-  /* 4. Ambiances : onglets reliés au défilement horizontal */
-  const track = $('#sceneTrack'), panels = $$('.scene-panel', track), sceneBtns = $$('[data-go]');
-  sceneBtns.forEach(b => { b.onclick = () => track.scrollTo({ left: panels[b.dataset.go].offsetLeft - (track.clientWidth - panels[0].clientWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); });
-  const syncTabs = () => { // l'onglet actif suit le panneau le plus proche du centre
-    const c = track.scrollLeft + track.clientWidth / 2;
-    let k = 0; panels.forEach((p, i) => { if (Math.abs(p.offsetLeft + p.offsetWidth / 2 - c) < Math.abs(panels[k].offsetLeft + panels[k].offsetWidth / 2 - c)) k = i; });
-    sceneBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
-  };
-  track.addEventListener('scroll', () => requestAnimationFrame(syncTabs), { passive: true }); syncTabs();
+  /* 4. Ambiances : carrousel en boucle (flèches, glisser, clavier, clic sur une carte voisine) */
+  const track = $('#sceneTrack'), panels = $$('.scene-panel', track);
+  let scene = 0;
+  function showScene(i, wrapDir = 0) {
+    scene = (i + panels.length) % panels.length;
+    panels.forEach((el, k) => {
+      let pos = (k - scene + panels.length) % panels.length; if (pos === panels.length - 1) pos = -1;
+      el.classList.toggle('is-wrap', wrapDir !== 0 && +el.dataset.pos === -pos && pos !== 0); // la carte qui fait le tour passe derrière
+      el.dataset.pos = pos;
+      el.setAttribute('aria-hidden', pos !== 0);
+    });
+  }
+  const moveScene = d => showScene(scene + d, d);
+  showScene(0);
+  $$('.car-arrow').forEach(b => { b.onclick = () => moveScene(+b.dataset.scene); });
+  let swiped = 0;
+  panels.forEach(el => el.addEventListener('click', () => { const pos = +el.dataset.pos; if (pos && Date.now() - swiped > 400) moveScene(pos); }));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); moveScene(e.key === 'ArrowLeft' ? -1 : 1); } });
+  let swipe = null;
+  track.addEventListener('pointerdown', e => { swipe = { x: e.clientX, y: e.clientY }; });
+  track.addEventListener('pointerup', e => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { swiped = Date.now(); moveScene(dx < 0 ? 1 : -1); } // le clic qui suit le glissement est ignoré
+  });
+  track.addEventListener('pointercancel', () => { swipe = null; });
   if ('IntersectionObserver' in window) {
     // Barre d'achat mobile : visible une fois le bouton principal dépassé
     const bar = $('#stickyBuy');

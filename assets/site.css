@@ -125,14 +125,14 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .bubble{background:#fff;border:var(--edge);border-radius:18px 18px 4px 18px;padding:9px 14px;font-weight:800;font-size:.85rem;max-width:190px;box-shadow:4px 4px 0 var(--ink);margin-top:-6px}
 @media (max-width:600px){.glou-wrap{right:0;top:-6px}.glou{width:62px;height:70px}.bubble{font-size:.75rem;max-width:150px;padding:7px 11px}}
 .color-tabs{display:flex;gap:22px;margin-top:6px;z-index:5}
-.spin-arrow{position:absolute;z-index:14;top:var(--arrow-y,90%);width:54px;height:54px;margin-top:-27px;display:grid;place-items:center;background:#fff;color:var(--ink);border:var(--edge);border-radius:50%;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .25s var(--spring),box-shadow .25s,background .25s}
-.spin-arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.spin-arrow:hover{background:var(--yellow);transform:translateY(-3px)}.spin-arrow:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.spin-arrow,.car-arrow{position:absolute;z-index:14;top:var(--arrow-y,90%);width:54px;height:54px;margin-top:-27px;display:grid;place-items:center;background:#fff;color:var(--ink);border:var(--edge);border-radius:50%;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .25s var(--spring),box-shadow .25s,background .25s}
+.spin-arrow svg,.car-arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.spin-arrow:hover,.car-arrow:hover{background:var(--yellow);transform:translateY(-3px)}.spin-arrow:active,.car-arrow:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 /* flèches au pied de la grande bouteille : position réglable avec --arrow-y, --arrow-l, --arrow-r */
 .spin-arrow.prev{left:var(--arrow-l,23%)}.spin-arrow.next{right:var(--arrow-r,21%)}
 html:not(.js) .spin-arrow{display:none}
 .flyer{position:absolute;pointer-events:none;object-fit:contain}
-@media (max-width:600px){.spin-arrow{width:44px;height:44px;margin-top:-22px}.spin-arrow svg{width:20px;height:20px}}
+@media (max-width:600px){.spin-arrow,.car-arrow{width:44px;height:44px;margin-top:-22px}.spin-arrow svg,.car-arrow svg{width:20px;height:20px}}
 .tab{border:0;font:inherit;font-weight:800;font-size:.95rem;color:var(--ink);cursor:pointer;padding:6px 0;display:flex;align-items:center;gap:7px;background:linear-gradient(var(--ink),var(--ink)) 50% 100%/0 3px no-repeat;transition:background-size .3s var(--fluid)}
 .tab::before{content:'';width:11px;height:21px;background:linear-gradient(115deg,var(--a) 52%,var(--b) 52%);-webkit-mask:var(--bottle) center/contain no-repeat;mask:var(--bottle) center/contain no-repeat}
 .tab:hover,.tab[aria-pressed=true]{background-size:100% 3px}
@@ -177,9 +177,6 @@ html:not(.js) .spin-arrow{display:none}
 /* 9. Ambiances : défilement horizontal */
 .lifestyle-block{background:var(--violet);color:#fff;padding-bottom:40px}
 .lifestyle-block .sec-title{color:#fff}
-.scene-tabs{display:flex;gap:22px}
-.scene-tabs button{background:none;border:0;font:inherit;font-weight:800;cursor:pointer;padding:4px 0;color:rgba(255,255,255,.75);background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/0 3px no-repeat;transition:background-size .3s var(--fluid),color .2s}
-.scene-tabs [aria-pressed=true],.scene-tabs button:hover{color:#fff;background-size:100% 3px}
 .scene-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(24px,calc((100vw - 1172px)/2)) 26px;scrollbar-width:none;overscroll-behavior-x:contain}
 .scene-track::-webkit-scrollbar{display:none}
 .scene-panel{flex:0 0 min(760px,86vw);scroll-snap-align:center;height:460px;border-radius:36px;position:relative;overflow:hidden;color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);rotate:-1deg;display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}
@@ -189,6 +186,18 @@ html:not(.js) .spin-arrow{display:none}
 .scene-panel figcaption{padding:34px;align-self:center}
 .scene-panel h3{font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.12;margin-bottom:12px}
 .scene-panel p{color:rgba(20,20,22,.75);line-height:1.55}
+/* Carrousel en boucle (avec JS) : la carte active au centre, ses voisines dépassent sur les côtés */
+.scene-nav{display:none}
+.js .lifestyle-block{overflow:hidden}
+.js .scene-track{display:grid;justify-items:center;overflow:visible;padding:12px 0 26px;touch-action:pan-y;user-select:none}
+.js .scene-panel{grid-area:1/1;width:min(760px,86vw);transition:transform .6s var(--fluid),filter .6s;cursor:grab}
+.js .scene-panel[data-pos="0"]{z-index:3}
+.js .scene-panel[data-pos="-1"]{transform:translateX(calc(-100% - 36px)) scale(.9);filter:brightness(.8);z-index:2;cursor:pointer}
+.js .scene-panel[data-pos="1"]{transform:translateX(calc(100% + 36px)) scale(.9);filter:brightness(.8);z-index:1;cursor:pointer}
+.js .scene-panel.is-wrap{z-index:0}
+.js .scene-panel .photo{pointer-events:none;-webkit-user-drag:none}
+.js .scene-nav{display:flex;justify-content:center;gap:18px;padding-bottom:20px}
+.car-arrow{position:relative;top:auto;margin:0}
 @media (max-width:700px){.scene-panel{grid-template-columns:1fr;height:auto}.scene-panel .photo{height:250px;border-right:0;border-bottom:3px solid var(--ink)}.s-hand .photo{border:0;-webkit-mask:none;mask:none}.scene-panel figcaption{padding:22px 24px 28px}}
 .s-sport{background:#DDD0FA}
 .s-hand{background:#FEC014}

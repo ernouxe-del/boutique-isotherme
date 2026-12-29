@@ -17,7 +17,7 @@
 <meta property="og:description" content="4 coloris, bouchon à loquet, grip sculpté. 23,90 € TTC. Site de démonstration, ventes non ouvertes.">
 <meta property="og:image" content="https://ernouxe-del.github.io/boutique-isotherme/assets/helioz-bouteille.webp">
 <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2026-12-29e">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-29f">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -215,16 +215,14 @@
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title reveal" id="quotidien-t" data-anim="up">De la salle à la plage, sans changer de bouteille.</h2>
-        <div class="scene-tabs reveal" data-anim="up" role="group" aria-label="Choisir une ambiance">
-          <button type="button" data-go="0" aria-pressed="true">Sport</button><button type="button" data-go="1" aria-pressed="false">D'une main</button><button type="button" data-go="2" aria-pressed="false">En route</button>
-        </div>
       </div>
     </div>
-    <div class="scene-track" id="sceneTrack" tabindex="0" aria-label="Ambiances, faire défiler horizontalement">
+    <div class="scene-track" id="sceneTrack" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Ambiances : flèches ou glisser pour passer d'une scène à l'autre">
       <figure class="scene-panel s-sport"><img class="photo" src="assets/ambiance-sport.webp" alt="Main tenant une bouteille Heli'Oz Lilas Chill dans une salle de sport lumineuse, après l'effort" loading="lazy" width="960" height="640"><figcaption><h3>Dernière série bouclée, elle est déjà dans ta main.</h3><p>Le grip vague épouse la paume et ne glisse pas, même les mains moites. L'anse se rabat pour ne pas te gêner.</p></figcaption></figure>
       <figure class="scene-panel s-hand"><img class="photo" src="assets/ambiance-une-main.webp" alt="Pouce ouvrant le bec d'une bouteille Heli'Oz Menthe Glaciale, sur fond jaune" loading="lazy" width="960" height="640"><figcaption><h3>Un pouce, et c'est ouvert.</h3><p>Le loquet frontal libère le bec d'un seul geste. Tu bois, tu refermes, ton autre main reste libre.</p></figcaption></figure>
       <figure class="scene-panel s-road"><img class="photo" src="assets/ambiance-route.webp" alt="Bouteille Heli'Oz Vanille &amp; Basalte calée dans le porte-gobelet d'une voiture, la mer et un village côtier en arrière-plan" loading="lazy" width="960" height="640"><figcaption><h3>Calée dans le porte-gobelet, cap sur la mer.</h3><p>Sa base effilée tient dans le porte-gobelet de la voiture comme dans la poche d'un sac. Prochain arrêt : la plage.</p></figcaption></figure>
     </div>
+    <div class="scene-nav"><button type="button" class="car-arrow" data-scene="-1" aria-label="Scène précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="car-arrow" data-scene="1" aria-label="Scène suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
   </section>
 
   <div class="ribbons" aria-hidden="true">
@@ -644,6 +642,6 @@
 </aside>
 
 <script src="assets/lenis.min.js"></script>
-<script src="assets/site.js?v=2026-12-29e"></script>
+<script src="assets/site.js?v=2026-12-29f"></script>
 </body>
 </html>
