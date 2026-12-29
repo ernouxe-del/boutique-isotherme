@@ -109,6 +109,7 @@ h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
 .ghost:nth-child(1){left:7%;bottom:15%;rotate:-14deg}
 .ghost:nth-child(2){right:13%;bottom:21%;height:320px;rotate:7deg}
 .ghost:nth-child(3){right:0;bottom:31%;height:235px;rotate:17deg}
+.ghost:nth-child(2){z-index:2}.ghost:nth-child(3){z-index:1} /* la plus petite passe derrière sa voisine */
 .ghost:hover{transform:translateY(-8px)}.ghost:hover img{filter:brightness(.92) drop-shadow(0 14px 14px rgba(27,16,48,.3))}
 .spin-fallback{position:relative;z-index:2;width:100%;height:auto}
 .js .spin-fallback,html:not(.js) .spin,html:not(.js) .ghosts,html:not(.js) .spin-shadow{display:none}
@@ -158,6 +159,7 @@ html:not(.js) .spin-arrow{display:none}
 @media (max-width:880px){.buy-grid{grid-template-columns:1fr;gap:24px}}
 .buy-media{background:var(--a,#F3E1D3);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transform:rotate(-1.5deg);border-radius:40px 40px 40px 140px;height:520px;display:flex;align-items:center;justify-content:center;transition:background .5s}
 .buy-media img{height:86%;max-width:80%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.2))}
+.buy-media.is-photo{overflow:hidden}.buy-media.is-photo img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 68%;filter:none}
 @media (max-width:600px){.buy-media{height:380px}}
 .buy-price{font:800 2rem 'Syne',sans-serif;margin:10px 0 6px}
 .buy-price data{display:inline-block;background:var(--yellow);border:var(--edge);border-radius:14px;padding:0 14px;margin-right:6px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}

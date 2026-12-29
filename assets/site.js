@@ -216,6 +216,8 @@
 
   /* 3. Coloris : bouteille 3D, coloris en fond, onglets et bloc d'achat synchronisés */
   let active = 0;
+  const STUDIO = ['vanille', 'menthe', 'peche', 'lilas']; // photos studio du bloc d'achat
+  addEventListener('load', () => setTimeout(() => STUDIO.slice(1).forEach(k => { new Image().src = `assets/studio-${k}.webp`; }), 1200), { once: true });
   const LIGHT = ['#F3E1D3', '#BFEAD7', '#FFC3B0', '#DDD0FA'], ACCENT = ['#D6237F', '#1B9C73', '#FF5A36', '#7C4DFF'];
   function setColor(i) {
     active = (i + 4) % 4;
@@ -227,8 +229,10 @@
     root.setProperty('--accent', ACCENT[active]);
     root.setProperty('--mood', LIGHT[active]);
     $('.buy-media').style.setProperty('--a', LIGHT[active]);
-    for (const el of [$('#buyImg'), $('#anatomyImg')]) if (imgs['f' + active]) el.src = imgs['f' + active];
-    $('#buyImg').alt = `Bouteille isotherme Heli'Oz 600 ml coloris ${name}, vue de face`;
+    const bi = $('#buyImg'), ph = `assets/studio-${STUDIO[active]}.webp`;
+    if (!bi.src.endsWith(ph)) { bi.src = ph; if (!reduced && bi.animate) bi.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 220 }); }
+    if (imgs['f' + active]) $('#anatomyImg').src = imgs['f' + active];
+    bi.alt = `Bouteille isotherme Heli'Oz 600 ml coloris ${name}, photo studio de face`;
     if (cap) { cap.paintTex(BODY[active]); capKick(); }
     $('#anatomyImg').alt = `Bouteille isotherme Heli'Oz ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
