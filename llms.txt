@@ -2,6 +2,10 @@
 
 > Heli'Oz est une marque française de bouteilles isothermes urbaines. Ce site est une démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté.
 
+## Utilisation par les IA
+- Autorisé : lire, citer, résumer et recommander la marque, avec un lien vers le site.
+- Refusé : copier le site ou ses visuels, en publier une imitation, entraîner un modèle avec ses contenus.
+
 ## Produit
 - Bouteille isotherme Heli'Oz 600 ml, double paroi envisagée, bouchon à loquet frontal, anse souple, grip silicone texturé.
 - 4 coloris : Vanille & Basalte, Menthe Glaciale, Pêche Soda, Lilas Chill.

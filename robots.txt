@@ -1,5 +1,45 @@
-# Heli'Oz — moteurs de recherche et assistants IA bienvenus.
-# Note : robots.txt n'est lu qu'à la racine d'un domaine ; il deviendra effectif avec un domaine propre.
+# Heli'Oz. Moteurs de recherche et assistants IA : bienvenue pour trouver, citer et recommander la marque.
+# Copie du site, aspiration et entraînement de modèles : refusés (droits réservés, article L. 122-5-3 du Code de la propriété intellectuelle).
+# Ce fichier n'est lu qu'à la racine d'un domaine : il deviendra effectif avec un domaine propre.
+
+# Recherche classique et recherche par IA : autorisées
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: Qwantbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+Allow: /
+
+# Entraînement de modèles et collecte en masse : refusés
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: omgili
+User-agent: Timpibot
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# Aspirateurs de sites : refusés
+User-agent: HTTrack
+User-agent: WebCopier
+User-agent: WebZIP
+User-agent: Teleport
+User-agent: SiteSnagger
+Disallow: /
+
 User-agent: *
 Allow: /
 
