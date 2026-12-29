@@ -16,8 +16,11 @@
 <meta property="og:title" content="Heli'Oz — la bouteille isotherme 600 ml qui a du style">
 <meta property="og:description" content="4 coloris, bouchon à loquet, grip sculpté. 23,90 € TTC. Site de démonstration, ventes non ouvertes.">
 <meta property="og:image" content="https://ernouxe-del.github.io/boutique-isotherme/assets/helioz-bouteille.webp">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2026-12-29f">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-29g">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -30,6 +33,7 @@
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Puis-je déjà commander ?","acceptedAnswer":{"@type":"Answer","text":"Non. C'est un site de démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté."}},
   {"@type":"Question","name":"Combien coûte la bouteille Heli'Oz ?","acceptedAnswer":{"@type":"Answer","text":"Prix projet : 23,90 € TTC l'unité, 42,90 € le pack Duo, 61,90 € le pack Trio. Livraison envisagée : 3,90 €, offerte dès 40 €."}},
+  {"@type":"Question","name":"Peut-on mélanger les coloris dans un pack ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le coloris de chaque bouteille du Duo et du Trio se choisit séparément."}},
   {"@type":"Question","name":"Où livrez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Uniquement en France métropolitaine."}},
   {"@type":"Question","name":"Comment me rétracter ?","acceptedAnswer":{"@type":"Answer","text":"Vous disposez de 14 jours après réception, sans motif, via la fonction « Renoncer au contrat ici » de la page Retours & remboursements, par e-mail ou par courrier."}},
   {"@type":"Question","name":"Le site utilise-t-il des cookies ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aucun cookie, aucun traceur et aucun service tiers ne sont utilisés ; c'est pourquoi aucun bandeau de consentement n'est affiché."}}]}
@@ -94,7 +98,18 @@
     <div class="nav-actions">
       <button type="button" class="btn-replay" id="replayBtn">Rejouer l'intro</button>
       <button type="button" class="btn-cart" id="cartBtn" aria-controls="cartDrawer" aria-expanded="false">Panier <span class="cart-badge" id="cartCount">0</span></button>
+      <button type="button" class="btn-menu" id="menuBtn" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span>Menu</span></button>
     </div>
+  </nav>
+  <nav class="m-menu" id="mobileMenu" aria-label="Menu mobile" hidden>
+    <ul>
+      <li><a href="#acheter">La bouteille</a></li>
+      <li><a href="#packs">Packs</a></li>
+      <li><a href="#pourquoi-nous">Notre histoire</a></li>
+      <li><a href="#faq">Aide</a></li>
+      <li><a href="#contact">Nous écrire</a></li>
+    </ul>
+    <a class="btn-primary" href="#ouverture">Préviens-moi à l'ouverture</a>
   </nav>
 </header>
 
@@ -147,6 +162,7 @@
           <button type="button" class="swatch c3" data-idx="3" aria-pressed="false"><span class="sr-only">Lilas Chill</span></button>
         </div>
         <button type="button" class="btn-primary btn-buy" data-add="Heli'Oz Solo" data-price="23.90">Ajouter au panier</button>
+        <a class="btn-promo" href="#packs">Découvre la formule pack, <strong>jusqu'à -13&nbsp;%&#8239;!</strong></a>
         <ul class="buy-facts">
           <li>Livraison en France métropolitaine, offerte dès 40 € d'achat.</li>
           <li>Quatorze jours pour changer d'avis, le <a href="#retours">retour</a> est expliqué pas à pas.</li>
@@ -234,7 +250,7 @@
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title reveal" id="packs-t" data-anim="up">Plus on est nombreux, moins ça coûte.</h2>
-        <p class="sec-sub reveal" data-anim="up">Toutes les bouteilles d'un pack sont dans le coloris choisi plus haut : <strong class="js-color">Vanille &amp; Basalte</strong>.</p>
+        <p class="sec-sub reveal" data-anim="up">Choisis ta formule, puis le coloris de chaque bouteille.</p>
       </div>
       <div class="compare reveal" data-anim="up">
         <table>
@@ -245,15 +261,51 @@
             <tr><th scope="row">Prix TTC</th><td><strong>23,90 €</strong></td><td class="hot"><strong>42,90 €</strong></td><td><strong>61,90 €</strong></td></tr>
             <tr><th scope="row">Soit par bouteille</th><td>23,90 €</td><td class="hot">21,45 €</td><td>20,63 €</td></tr>
             <tr><th scope="row">À l'unité, ça ferait</th><td>23,90 €</td><td class="hot">47,80 €</td><td>71,70 €</td></tr>
+            <tr><th scope="row">Tu économises</th><td>0 €</td><td class="hot">4,90 € (10&nbsp;%)</td><td>9,80 € (13&nbsp;%)</td></tr>
             <tr><th scope="row">Livraison</th><td>3,90 €</td><td class="hot">offerte</td><td>offerte</td></tr>
           </tbody>
           <tfoot><tr><td></td>
-            <td><button type="button" class="btn-pack" data-add="Heli'Oz Solo" data-price="23.90">Ajouter le Solo</button></td>
-            <td class="hot"><button type="button" class="btn-pack" data-add="Heli'Oz Duo (2 bouteilles)" data-price="42.90">Ajouter le Duo</button></td>
-            <td><button type="button" class="btn-pack" data-add="Heli'Oz Trio (3 bouteilles)" data-price="61.90">Ajouter le Trio</button></td></tr></tfoot>
+            <td><button type="button" class="btn-pack" data-pack="1" aria-pressed="false">Choisir le Solo</button></td>
+            <td class="hot"><button type="button" class="btn-pack" data-pack="2" aria-pressed="true">Choisir le Duo</button></td>
+            <td><button type="button" class="btn-pack" data-pack="3" aria-pressed="false">Choisir le Trio</button></td></tr></tfoot>
         </table>
       </div>
+      <div class="composer reveal" id="composer" data-anim="up" role="group" aria-labelledby="composer-t">
+        <div class="composer-head"><h3 id="composer-t">Compose ton <span id="packName">Duo</span></h3><p>Un coloris différent par bouteille, ou le même partout.</p></div>
+        <div class="pack-bottles" id="packBottles"></div>
+        <div class="composer-foot"><p><strong id="packPrice">42,90 €</strong> <span id="packSave"></span></p><button type="button" class="btn-primary" id="packAdd">Ajouter mon Duo au panier</button></div>
+      </div>
       <p class="packs-note">Prix projet en euros TTC, comparés au prix des mêmes bouteilles achetées à l'unité. Tarifs et seuil de livraison offerte encore prévisionnels.</p>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
+  </section>
+
+  <section class="section-block faq-home" id="questions" aria-labelledby="questions-t">
+    <div class="container faq-home-grid">
+      <div class="reveal" data-anim="up"><h2 class="sec-title" id="questions-t">On nous le demande souvent.</h2><p><a class="link-under" href="#faq">Voir toutes les questions</a></p></div>
+      <div class="faq-list reveal" data-anim="up">
+        <details><summary>Je peux mélanger les coloris dans un pack ?</summary><p>Oui. Dans le Duo comme dans le Trio, tu choisis le coloris de chaque bouteille : toutes différentes, ou toutes pareilles.</p></details>
+        <details><summary>Combien coûte la livraison ?</summary><p>3,90 € envisagés en France métropolitaine, et offerte dès 40 € d'achat. Le Duo et le Trio dépassent ce seuil. <a href="#livraison">Tout sur la livraison</a></p></details>
+        <details><summary>Et si je change d'avis ?</summary><p>Tu as 14 jours après la réception pour te rétracter, sans donner de raison. La marche à suivre est sur la page <a href="#retours">Retours et remboursements</a>.</p></details>
+      </div>
+    </div>
+    <svg class="wave to-orange" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
+  </section>
+
+  <section class="section-block open-block" id="ouverture" aria-labelledby="ouverture-t">
+    <div class="container open-grid">
+      <div class="reveal" data-anim="up">
+        <h2 class="sec-title" id="ouverture-t">Préviens-moi à l'ouverture.</h2>
+        <p class="open-lead">Laisse ton e-mail : tu reçois un message le jour où la boutique ouvre. Dis-nous aussi quel coloris te tente, ça nous aide à préparer le bon stock.</p>
+      </div>
+      <form class="open-form reveal" data-anim="up" data-form="ouverture" method="dialog">
+        <div class="field"><label for="op-email">Ton e-mail *</label><input id="op-email" name="email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required></div>
+        <fieldset class="open-colors"><legend>Ton coloris préféré (facultatif)</legend><label><input type="radio" name="coloris" value="Vanille &amp; Basalte"><span class="pick c0" aria-hidden="true"></span><span>Vanille</span></label><label><input type="radio" name="coloris" value="Menthe Glaciale"><span class="pick c1" aria-hidden="true"></span><span>Menthe</span></label><label><input type="radio" name="coloris" value="Pêche Soda"><span class="pick c2" aria-hidden="true"></span><span>Pêche</span></label><label><input type="radio" name="coloris" value="Lilas Chill"><span class="pick c3" aria-hidden="true"></span><span>Lilas</span></label></fieldset>
+        <label class="check"><input type="checkbox" name="accord" required><span>J'accepte de recevoir un e-mail à l'ouverture de la boutique. Je peux me désinscrire à tout moment.</span></label>
+        <button type="submit" class="btn-primary">Préviens-moi</button>
+        <p class="open-note"><span class="demo-only">Démonstration : l'inscription n'est pas encore active, ton adresse ne sera pas enregistrée. </span><a href="#confidentialite">Confidentialité et droits</a></p>
+        <p class="form-feedback" role="status"></p>
+      </form>
     </div>
     <svg class="wave to-ink" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 10 360 10 560 40s420 38 620 4 220-30 260-20V70H0Z"/></svg>
   </section></main>
@@ -283,6 +335,7 @@
   <div class="faq-list">
     <details><summary>Puis-je déjà commander ?</summary><p>Non. C'est un site de démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté.</p></details>
     <details><summary>Combien ça coûte ?</summary><p>Prix projet : 23,90 € TTC l'unité, 42,90 € le Duo, 61,90 € le Trio. Livraison envisagée à 3,90 €, offerte dès 40 € d'achat.</p></details>
+    <details><summary>Je peux mélanger les coloris dans un pack ?</summary><p>Oui, tu choisis le coloris de chaque bouteille du <a href="#packs">Duo ou du Trio</a>.</p></details>
     <details><summary>Où livrez-vous ?</summary><p>Uniquement en France métropolitaine. Tarifs et délais définitifs confirmés avant le lancement (voir <a href="#livraison">Livraison</a>).</p></details>
     <details><summary>Quelles garanties ?</summary><p>Garantie légale de conformité (2 ans) et garantie des vices cachés, sans supplément. Détails sur la page <a href="#sav">SAV &amp; garanties</a>.</p></details>
     <details><summary>Comment me rétracter ?</summary><p>14 jours après réception, sans motif, via « Renoncer au contrat ici » sur la page <a href="#retours">Retours &amp; remboursements</a>, par e-mail ou par courrier.</p></details>
@@ -529,6 +582,7 @@
       <thead><tr><th>Où</th><th>Données</th><th>Pourquoi (base légale)</th><th>Durée</th></tr></thead>
       <tbody>
         <tr><td>Contact</td><td>E-mail, message ; prénom et n° de commande facultatifs</td><td>Te répondre (intérêt légitime)</td><td>12 mois après le dernier échange</td></tr>
+        <tr><td>Inscription à l'ouverture</td><td>E-mail ; coloris préféré facultatif</td><td>T'écrire à l'ouverture de la boutique (consentement, retirable à tout moment)</td><td>Jusqu'à l'e-mail d'ouverture ou ta désinscription, 12 mois au plus</td></tr>
         <tr><td>SAV</td><td>Nom, e-mail, preuve d'achat, description ; photo facultative</td><td>Garanties légales (obligation légale, contrat)</td><td>Durée de la garantie, puis 5 ans en archive (prescription)</td></tr>
         <tr><td>Rétractation</td><td>Nom, e-mail, n° de commande, articles</td><td>Traiter la rétractation et en prouver la date (obligation légale)</td><td>5 ans (prescription)</td></tr>
         <tr><td>Revendeur</td><td>Nom de la boutique, e-mail pro, message</td><td>Répondre à la demande (intérêt légitime)</td><td>3 ans après le dernier échange</td></tr>
@@ -605,7 +659,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a class="logo is-light" href="#accueil" aria-label="Heli'Oz, retour à l'accueil"><span class="logo-text">Hel<span class="logo-i"><svg aria-hidden="true"><use href="#drop"/></svg></span>'Oz</span></a>
-        <p>Des bouteilles isothermes colorées, pensées en France pour les journées qui bougent. La boutique ouvre bientôt.</p>
+        <p>Des bouteilles isothermes colorées, pensées en France pour les journées qui bougent. La boutique ouvre bientôt. <a href="#ouverture">Préviens-moi à l'ouverture</a></p>
       </div>
       <nav class="footer-cols" aria-label="Plan du site">
         <div><h2>Aide</h2><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Nous écrire</a></li><li><a href="#sav">SAV et garanties</a></li><li><a href="#livraison">Livraison</a></li></ul></div>
@@ -638,10 +692,11 @@
     <dl><div><dt>Sous-total TTC</dt><dd id="cartSub">0,00 €</dd></div><div><dt>Livraison France (envisagée)</dt><dd id="cartShip">0,00 €</dd></div><div class="total"><dt>Total TTC</dt><dd id="cartTotal">0,00 €</dd></div></dl>
     <p class="notice">À l'ouverture, seules les informations utiles à la livraison seront demandées, à l'étape de paiement sécurisé. Commander implique l'acceptation des <a href="#cgv">CGV</a> ; voir aussi <a href="#retours">retours</a> et <a href="#confidentialite">confidentialité</a>.</p>
     <button type="button" class="btn-primary" disabled>Ventes non ouvertes</button>
+    <a class="cart-notify" href="#ouverture">Préviens-moi à l'ouverture</a>
   </div>
 </aside>
 
 <script src="assets/lenis.min.js"></script>
-<script src="assets/site.js?v=2026-12-29f"></script>
+<script src="assets/site.js?v=2026-12-29g"></script>
 </body>
 </html>

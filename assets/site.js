@@ -43,6 +43,7 @@
     if (!a) return;
     const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
     if (!el) return;
+    if (a.closest('#cartDrawer')) closeCart();
     if (id === 'haut') { e.preventDefault(); return lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); }
     if (el.closest('.page') || pageOpen()) { closeCart(); return; }
     e.preventDefault();
@@ -234,7 +235,28 @@
     if (imgs['f' + active]) $('#anatomyImg').src = imgs['f' + active];
     bi.alt = `Bouteille isotherme Heli'Oz 600 ml coloris ${name}, photo studio de face`;
     if (cap) { cap.paintTex(BODY[active]); capKick(); }
+    paintPack();
     $('#anatomyImg').alt = `Bouteille isotherme Heli'Oz ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
+  }
+  // Packs : tant qu'une bouteille n'a pas été choisie, elle suit le coloris actif, puis les suivants
+  const PACKS = { 1: { name: 'Solo', price: 23.9 }, 2: { name: 'Duo', price: 42.9 }, 3: { name: 'Trio', price: 61.9 } }, picks = [];
+  let packSize = 2;
+  const colorsOf = () => Array.from({ length: packSize }, (_, n) => picks[n] ?? (active + n) % 4);
+  function paintPack() {
+    const { name, price } = PACKS[packSize], chosen = colorsOf(), save = packSize * PACKS[1].price - price;
+    $$('.pack-item').forEach((li, n) => {
+      li.hidden = n >= packSize;
+      if (li.hidden) return;
+      const c = chosen[n], src = ghostSrc[c] || imgs['f' + c];
+      if (src) $('img', li).src = src;
+      $('strong', li).textContent = NAMES[c];
+      $$('.pick', li).forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === c));
+    });
+    $$('[data-pack]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pack === packSize));
+    $('#packName').textContent = name;
+    $('#packPrice').textContent = euro(price);
+    $('#packSave').textContent = save > .01 ? `soit ${euro(save)} de moins qu'à l'unité` : '';
+    $('#packAdd').textContent = `Ajouter mon ${name} au panier`;
   }
   $$('.swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
   // Carrousel des coloris : les quatre bouteilles restent visibles et tournent d'une place,
@@ -317,7 +339,7 @@
       const c = document.createElement('canvas'); c.width = Math.round(150 * k); c.height = Math.round(300 * k);
       const b = bottle3D(c);
       BODY.forEach((rgb, i) => { b.paintTex(rgb); b.draw(.1 + i * .07); ghostSrc[i] = c.toDataURL(); });
-      paintSpin();
+      paintSpin(); paintPack();
     }, 300);
   }
   try { setupSpin(); } catch (err) { cv.hidden = true; }
@@ -340,7 +362,8 @@
   capCv.addEventListener('pointermove', e => { if (capDrag) { capRot = capDrag.r - (e.clientX - capDrag.x) / (capCv.offsetWidth * 1.4); capKick(); } });
   capCv.addEventListener('pointerup', () => { capDrag = null; });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { setupSpin(); if (cap) setupCap(); }, 200); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe($('#stage'));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { try { setupSpin(); } catch (err) { cv.hidden = true; } kick(); } }) // setupSpin : utile si le visiteur est arrivé par une autre page
+    .observe($('#stage'));
   cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot, t: e.timeStamp }; vel = 0; cv.setPointerCapture(e.pointerId); kick(); });
   cv.addEventListener('pointermove', e => {
     if (!drag) return;
@@ -356,9 +379,17 @@
   addEventListener('scroll', () => {
     const y = scrollY, d = y - lastY;
     if (Math.abs(d) < 8 && y > 0) return;
-    navWrap.classList.toggle('is-hidden', d > 0 && y > 140);
+    navWrap.classList.toggle('is-hidden', d > 0 && y > 140 && menu.hidden);
     lastY = y;
   }, { passive: true });
+
+  /* Menu sur téléphone et tablette */
+  const menu = $('#mobileMenu'), menuBtn = $('#menuBtn');
+  function toggleMenu(open) { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open); }
+  menuBtn.onclick = () => toggleMenu(menu.hidden);
+  document.addEventListener('click', e => { if (!menu.hidden && (e.target.closest('#mobileMenu a') || !e.target.closest('.nav-wrap'))) toggleMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggleMenu(false); menuBtn.focus(); } });
+  matchMedia('(min-width:961px)').addEventListener('change', () => toggleMenu(false));
 
   /* Mascotte Glou : les yeux suivent le pointeur, une astuce à chaque clic */
   const glou = $('#glou'), says = $('#glouSays'), glous = $$('.glou');
@@ -406,7 +437,11 @@
   if ('IntersectionObserver' in window) {
     // Barre d'achat mobile : visible une fois le bouton principal dépassé
     const bar = $('#stickyBuy');
-    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0 && !pageOpen())).observe($('.btn-buy'));
+    let past = false;
+    const below = new Set(), showBar = () => bar.classList.toggle('show', past && !below.size && !pageOpen()); // masquée à partir des packs : ils ont leur propre bouton
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; showBar(); }).observe($('.btn-buy'));
+    const packsIo = new IntersectionObserver(es => { es.forEach(e => below[e.isIntersecting ? 'add' : 'delete'](e.target)); showBar(); }, { rootMargin: '0px 0px -25% 0px' });
+    ['#packs', '#questions', '#ouverture'].forEach(s => packsIo.observe($(s)));
   }
 
   /* 5. Apparitions au défilement */
@@ -456,7 +491,7 @@
 
   /* 7. Panier (démonstration : rien n'est enregistré ni envoyé) */
   const cart = [], FREE = 40, SHIP = 3.9;
-  const openCart = () => { document.body.classList.add('cart-open'); $('#cartBtn').setAttribute('aria-expanded', true); $('#closeCartBtn').focus(); };
+  const openCart = () => { toggleMenu(false); document.body.classList.add('cart-open'); $('#cartBtn').setAttribute('aria-expanded', true); $('#closeCartBtn').focus(); };
   function closeCart() { document.body.classList.remove('cart-open'); $('#cartBtn').setAttribute('aria-expanded', false); }
   $('#cartBtn').onclick = openCart;
   $('#closeCartBtn').onclick = $('#cartOverlay').onclick = closeCart;
@@ -482,12 +517,53 @@
     if (it.qty < 1) cart.splice(b.dataset.q, 1);
     render();
   };
-  $$('[data-add]').forEach(b => { b.onclick = () => {
-    const label = `${b.dataset.add} — ${NAMES[active]}`, it = cart.find(i => i.label === label);
-    it ? it.qty++ : cart.push({ label, price: +b.dataset.price, qty: 1 });
+  function addToCart(label, price) {
+    const it = cart.find(i => i.label === label);
+    it ? it.qty++ : cart.push({ label, price, qty: 1 });
     render(); openCart();
+  }
+  $$('[data-add]').forEach(b => { b.onclick = () => addToCart(`${b.dataset.add} — ${NAMES[active]}`, +b.dataset.price); });
+
+  /* 7 bis. Composer un pack : un coloris par bouteille */
+  $('#packBottles').innerHTML = [0, 1, 2].map(n => `<div class="pack-item" role="group" aria-label="Bouteille ${n + 1}"><img alt="" width="150" height="300"><p>Bouteille ${n + 1}<strong aria-live="polite"></strong></p>
+    <div class="picks">${NAMES.map((c, i) => `<button type="button" class="pick c${i}" data-c="${i}" aria-label="${c}"></button>`).join('')}</div></div>`).join('');
+  $$('.pack-item').forEach((li, n) => { li.onclick = e => {
+    const b = e.target.closest('.pick');
+    if (!b) return;
+    picks[n] = +b.dataset.c;
+    paintPack();
+    if (!reduced) $('img', li).animate([{ transform: 'translateY(-14px) rotate(-5deg)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' });
   }; });
+  $$('[data-pack]').forEach(b => { b.onclick = () => {
+    packSize = +b.dataset.pack;
+    paintPack();
+    const box = $('#composer');
+    if (box.getBoundingClientRect().bottom > innerHeight) lenis ? lenis.scrollTo(box, { offset: -110 }) : box.scrollIntoView({ block: 'center' });
+  }; });
+  $('#packAdd').onclick = () => {
+    const chosen = colorsOf(), list = NAMES.map((c, i) => [c, chosen.filter(x => x === i).length]).filter(x => x[1]);
+    addToCart(`Heli'Oz ${PACKS[packSize].name} — ${list.map(([c, k]) => k > 1 ? `${k} × ${c}` : c).join(', ')}`, PACKS[packSize].price);
+  };
+  paintPack();
   render();
+
+  /* Questions : la réponse se déroule en douceur (sans JS ou animations réduites : ouverture immédiate) */
+  if (!reduced) $$('.faq-list details').forEach(d => {
+    const body = $('p', d);
+    let anim = null, closing = false;
+    $('summary', d).addEventListener('click', e => {
+      if (!body.animate) return;
+      e.preventDefault();
+      const from = d.open ? body.offsetHeight : 0;
+      closing = d.open && !closing;
+      if (anim) anim.cancel();
+      d.open = true;
+      d.classList.toggle('closing', closing);
+      const full = body.offsetHeight, pad = getComputedStyle(body).paddingBottom;
+      anim = body.animate([{ height: from + 'px', paddingBottom: from ? pad : 0, overflow: 'hidden' }, { height: closing ? 0 : full + 'px', paddingBottom: closing ? 0 : pad, overflow: 'hidden' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+      anim.onfinish = () => { anim = null; if (closing) { d.open = closing = false; d.classList.remove('closing'); } };
+    });
+  });
 
   /* 8. Formulaires : en démonstration, aucune donnée n'est transmise ni conservée */
   $$('form[data-form]').forEach(f => f.addEventListener('submit', e => {
