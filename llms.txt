@@ -19,7 +19,7 @@
 - Garanties légales de conformité (2 ans) et des vices cachés.
 
 ## Données personnelles
-- Aucun cookie, aucun traceur, aucun service tiers ; données minimales ; en démonstration, les formulaires n'envoient rien.
+- Aucun cookie, aucun outil de suivi, aucun service tiers ; panier gardé sur l'appareil du visiteur pendant 30 jours ; données minimales ; en démonstration, les formulaires n'envoient rien.
 
 ## Pages
 - [Accueil et produit](https://ernouxe-del.github.io/boutique-isotherme/)
