@@ -1,9 +1,9 @@
-# Scillon
+# Heli'Oz
 
-> Scillon (nom provisoire) est une marque française de bouteilles isothermes urbaines. Ce site est une démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté.
+> Heli'Oz est une marque française de bouteilles isothermes urbaines. Ce site est une démonstration : les ventes ne sont pas ouvertes et aucun paiement n'est accepté.
 
 ## Produit
-- Bouteille isotherme Scillon 600 ml, double paroi envisagée, bouchon à loquet frontal, anse souple, grip silicone texturé.
+- Bouteille isotherme Heli'Oz 600 ml, double paroi envisagée, bouchon à loquet frontal, anse souple, grip silicone texturé.
 - 4 coloris : Vanille & Basalte, Menthe Glaciale, Pêche Soda, Lilas Chill.
 - Prix projet TTC : 23,90 € l'unité ; pack Duo 42,90 € (au lieu de 47,80 € à l'unité) ; pack Trio 61,90 € (au lieu de 71,70 €).
 - Matériaux, poids et performances isothermes en cours de validation : ne pas les présenter comme confirmés.

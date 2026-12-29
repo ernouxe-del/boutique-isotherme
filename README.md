@@ -1,6 +1,6 @@
-# Scillon — boutique de démonstration
+# Heli'Oz — boutique de démonstration
 
-Site vitrine statique (GitHub Pages) pour la bouteille isotherme Scillon. **Ventes non ouvertes.**
+Site vitrine statique (GitHub Pages) pour la bouteille isotherme Heli'Oz. **Ventes non ouvertes.**
 
 ## Fichiers
 - `index.html` — tout le contenu (accueil + pages). Les pages s'ouvrent par l'ancre de l'URL (`#cgv`, `#faq`…) grâce au CSS `:target` : le site reste lisible sans JavaScript, par les moteurs et les assistants IA.

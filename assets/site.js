@@ -1,4 +1,4 @@
-/* Scillon — script unique. Aucun cookie, aucun stockage local, aucune requête vers un tiers. */
+/* Heli'Oz — script unique. Aucun cookie, aucun stockage local, aucune requête vers un tiers. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -52,7 +52,7 @@
   addEventListener('hashchange', () => { if (pageOpen()) toTop(); });
 
   /* 2. Détourage et recoloration de la bouteille (canvas, côté navigateur) */
-  const SRC = 'assets/scillon-bouteille.webp';
+  const SRC = 'assets/helioz-bouteille.webp';
   const COLORS = [null, [176, 232, 206], [255, 190, 170], [216, 200, 250]]; // Vanille, Menthe, Pêche, Lilas
   const NAMES = ['Vanille & Basalte', 'Menthe Glaciale', 'Pêche Soda', 'Lilas Chill'];
   const imgs = {};
@@ -228,9 +228,9 @@
     root.setProperty('--mood', LIGHT[active]);
     $('.buy-media').style.setProperty('--a', LIGHT[active]);
     for (const el of [$('#buyImg'), $('#anatomyImg')]) if (imgs['f' + active]) el.src = imgs['f' + active];
-    $('#buyImg').alt = `Bouteille isotherme Scillon 600 ml coloris ${name}, vue de face`;
+    $('#buyImg').alt = `Bouteille isotherme Heli'Oz 600 ml coloris ${name}, vue de face`;
     if (cap) { cap.paintTex(BODY[active]); capKick(); }
-    $('#anatomyImg').alt = `Bouteille isotherme Scillon ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
+    $('#anatomyImg').alt = `Bouteille isotherme Heli'Oz ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
   $$('.ghost, .tab, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
 
@@ -251,7 +251,7 @@
   function paintSpin() {
     if (!spin) return;
     spin.paintTex(BODY[active]); spin.draw(rot);
-    cv.setAttribute('aria-label', `Bouteille isotherme Scillon 600 ml coloris ${NAMES[active]}, rendu 3D en rotation : faire glisser pour la tourner`);
+    cv.setAttribute('aria-label', `Bouteille isotherme Heli'Oz 600 ml coloris ${NAMES[active]}, rendu 3D en rotation : faire glisser pour la tourner`);
     ghosts.forEach((g, k) => {
       const c = (active + 1 + k) % 4;
       g.dataset.idx = c; g.setAttribute('aria-label', `Coloris ${NAMES[c]}`);
@@ -363,7 +363,7 @@
       const t = Math.min(1, (now - t0) / 1850), e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2, p = Math.round(e * 100);
       liquid.setAttribute('transform', `translate(0 ${Math.round(455 - e * 385)})`);
       pct.textContent = p + '%';
-      status.textContent = p < 40 ? 'Préparation de la maquette…' : p < 85 ? 'Mode démonstration actif…' : 'Bienvenue sur Scillon.';
+      status.textContent = p < 40 ? 'Préparation de la maquette…' : p < 85 ? 'Mode démonstration actif…' : "Bienvenue chez Heli'Oz.";
       if (t < 1) return requestAnimationFrame(tick);
       inner.style.cssText = 'transition:opacity .45s,transform .55s var(--fluid);opacity:0;transform:translateY(55px) scale(.95)';
       curtain.style.cssText = 'transition:transform 1.15s cubic-bezier(.55,.05,.35,.95);transform:translateY(calc(100vh + 150px))';
