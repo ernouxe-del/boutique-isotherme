@@ -232,7 +232,24 @@
     if (cap) { cap.paintTex(BODY[active]); capKick(); }
     $('#anatomyImg').alt = `Bouteille isotherme Heli'Oz ${name} vue de face, annotée : loquet frontal, double paroi, grip vague`;
   }
-  $$('.ghost, .tab, .swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
+  $$('.swatch').forEach(el => { el.onclick = () => setColor(+el.dataset.idx); });
+  // Changement de coloris fluide dans le haut de page : la bouteille glisse, change de teinte et tourne
+  let want = -1;
+  function swap(i, dir) {
+    i = (i + 4) % 4;
+    if (i === active && want < 0) return;
+    if (reduced || !spin || !seen || !cv.animate) return setColor(i);
+    if (want >= 0) { want = i; return; } // un clic pendant la transition : on garde le dernier choix
+    want = i;
+    const off = dir * 46, ease = 'cubic-bezier(.3,0,.7,1)';
+    $('.ghosts').animate([{ opacity: 1 }, { opacity: .35 }, { opacity: 1 }], { duration: 480, easing: ease });
+    cv.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-off}px) scale(.9)` }], { duration: 170, easing: 'ease-in' }).onfinish = () => {
+      setColor(want); want = -1; vel = dir * .025; kick();
+      cv.animate([{ opacity: 0, transform: `translateX(${off}px) scale(.9)` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    };
+  }
+  $$('.ghost, .tab').forEach(el => { el.onclick = () => { const i = +el.dataset.idx; swap(i, ((i - active + 4) % 4) <= 2 ? 1 : -1); }; });
+  $$('.spin-arrow').forEach(el => { el.onclick = () => { const d = +el.dataset.step; swap((want >= 0 ? want : active) + d, d); }; });
 
   // Rotation : 30 images/s au plus, seulement quand le haut de page est visible ; glisser pour tourner
   const cv = $('#spin'), ghosts = $$('.ghost'), ghostSrc = [];
@@ -298,6 +315,16 @@
   });
   const drop = () => { drag = null; kick(); };
   cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+
+  /* Menu du haut : se cache quand on descend, revient dès qu'on remonte */
+  const navWrap = $('.nav-wrap');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) < 8 && y > 0) return;
+    navWrap.classList.toggle('is-hidden', d > 0 && y > 140);
+    lastY = y;
+  }, { passive: true });
 
   /* Mascotte Glou : les yeux suivent le pointeur, une astuce à chaque clic */
   const glou = $('#glou'), says = $('#glouSays'), glous = $$('.glou');
